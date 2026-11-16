@@ -626,6 +626,40 @@ def test_create_a_project_with_the_recommended_mentor_and_invite_a_teammate(demo
     assert "Let's start by listing the labs we know." in visible_text(at)
 
 
+def test_create_project_back_restores_all_answers_and_subsequent_edits():
+    at = sign_in("priya")
+    prefix = "create_project_priya"
+    fields = {
+        "name": "text_input",
+        "description": "text_input",
+        "traction": "radio",
+        "goal": "radio",
+        "stage": "selectbox",
+        "type": "selectbox",
+        "background": "selectbox",
+        "ip": "checkbox",
+    }
+    at.checkbox(key=f"{prefix}_ip").check()
+    for field in ("stage", "type", "background"):
+        widget = at.selectbox(key=f"{prefix}_{field}")
+        widget.select_index(1)
+    create_project(at, "Lab Share", traction=Traction.YES, goal=Goal.IMPROVE)
+    expected = dict(at.session_state[f"{prefix}_pending"])
+    for round_number in range(2):
+        click(at, "Back")
+        for field, widget_type in fields.items():
+            # Fetch the current widget collection after each rerender.
+            collection = getattr(at, widget_type)
+            assert collection(key=f"{prefix}_{field}").value == expected[field]
+        if round_number == 0:
+            expected.update(name="Lab Share revised", description="Updated description", ip=False)
+            at.text_input(key=f"{prefix}_name").input(expected["name"])
+            at.text_input(key=f"{prefix}_description").input(expected["description"])
+            at.checkbox(key=f"{prefix}_ip").uncheck()
+            click(at, "Next: choose your Virtual EIR")
+            assert at.session_state[f"{prefix}_pending"] == expected
+
+
 def test_a_human_eir_brief_is_shared_only_with_consent():
     at = open_campus()
     menu(at, "human")

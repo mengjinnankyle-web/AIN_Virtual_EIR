@@ -98,8 +98,16 @@ def _choose_mentor(account: access.Account, prefix: str) -> None:
                           on_click=_create_workspace, args=(account, prefix, mode))
         st.caption("Your Virtual EIR is an AI advisor that complements AIN’s human EIRs. "
                    "You can switch later and keep your venture’s records.")
-        st.button("Back", key=f"{prefix}_back", icon=":material/arrow_back:", on_click=st.session_state.pop,
-                  args=(f"{prefix}_pending", None))
+        st.button("Back", key=f"{prefix}_back", icon=":material/arrow_back:", on_click=_back_to_form,
+                  args=(prefix,))
+
+
+def _back_to_form(prefix: str) -> None:
+    """Restore widget values cleaned up while the first-step form was hidden."""
+    pending = st.session_state[f"{prefix}_pending"]
+    for field, value in pending.items():
+        st.session_state[f"{prefix}_{field}"] = value
+    st.session_state.pop(f"{prefix}_pending")
 
 
 def _create_workspace(account: access.Account, prefix: str, mode: LeadMode) -> None:
