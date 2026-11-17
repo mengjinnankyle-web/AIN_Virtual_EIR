@@ -2,54 +2,100 @@
 system's recommendation); and explicit invitation acceptance."""
 from __future__ import annotations
 
+import base64
 from html import escape
+from pathlib import Path
 
 import streamlit as st
 
-from eir import access, modes, overview, teams
+from eir import access, modes, teams
 from eir.models import BACKGROUNDS, Goal, LeadMode, Stage, Traction, VentureType
 from ui import state
 from ui.components import chip, chips, md
 
 
 def render(account: access.Account) -> None:
-    st.markdown("<div class='eyebrow'>AIN Center · Virtual Entrepreneur in Residence (Virtual EIR)</div>",
+    css = (Path(__file__).parent / "lobby.css").read_text(encoding="utf-8")
+    logo = base64.b64encode((Path(__file__).parent / "assets/login/rochester-logo.png").read_bytes()).decode("ascii")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    with st.container(key="projects_page"):
+        with st.container(key="projects_header"):
+            brand, profile = st.columns([8, 1], vertical_alignment="center")
+            brand.markdown(
+                '<div class="projects-brand">'
+                f'<img src="data:image/png;base64,{logo}" alt="University of Rochester">'
+                '<div><strong>AIN Center</strong><span>Virtual Entrepreneur in Residence</span></div></div>',
                 unsafe_allow_html=True)
-    a, b = st.columns([4, 1], vertical_alignment="bottom")
-    a.title("My projects")
-    b.button("Sign out", icon=":material/logout:", width="stretch", on_click=state.sign_out)
-    st.write(f"Signed in as **{account.name}** · Account ID: `{account.id}`")
-    st.caption("Prototype: demo data is fictional and saved on this computer. To try joining as a teammate, sign out "
-               "and choose another demo account in the same tab.")
-    ventures = access.visible_ventures(account, state.repo())
-    if not ventures:
-        st.info("Create a project or join one with an invitation code to begin.")
-    for v in ventures:
-        with st.container(border=True):
-            a, b = st.columns([5, 1], vertical_alignment="center")
-            with a:
-                st.markdown(f"#### {escape(v.name)}")
-                chips(chip(modes.NAMES[v.lead_mode]), chip(v.type.value), chip(f"{len(v.members)} members"))
-                st.write(md(v.description) if v.description else "Project description can be added later.")
-                st.caption("Current focus: " + md(overview.status(v).focus))
-                st.caption("Team: " + ", ".join(m.name for m in v.members))
-            b.button("Open", key=f"open_{v.id}", type="primary", width="stretch",
-                     on_click=state.open_venture, args=(v.id,))
-    create_tab, join_tab = st.tabs(["Create a project", "Join a project"])
-    with create_tab:
-        prefix = f"create_project_{account.id}"
-        if st.session_state.get(f"{prefix}_pending"):
-            _choose_mentor(account, prefix)
-        else:
-            _create_form(account, prefix)
-    with join_tab:
-        _join_form(account)
+            with profile.popover("".join(part[0] for part in account.name.split()[:2]), width="stretch"):
+                st.write(account.name)
+                st.button("Sign out", icon=":material/logout:", on_click=state.sign_out)
+        with st.container(key="projects_content"):
+            heading, action = st.columns([4, 1], vertical_alignment="center")
+            heading.markdown('<div class="projects-accent"></div><h1>My Projects</h1>'
+                             '<p class="projects-subtitle">Manage your Virtual EIR projects, get tailored guidance, '
+                             'and make progress on your venture.</p>', unsafe_allow_html=True)
+            with action, st.container(key="projects_new"):
+                st.button("New Project", icon=":material/add:", type="primary", width="stretch",
+                          on_click=state.open_dialog, args=("create_project",))
+            with st.container(key="projects_toolbar"):
+                label, search = st.columns([3, 2], vertical_alignment="bottom")
+                label.markdown('<div class="projects-tab">All Projects</div>', unsafe_allow_html=True)
+                query = search.text_input("Search projects", placeholder="Search projects…",
+                                          label_visibility="collapsed", key=f"project_search_{account.id}")
+            ventures = access.visible_ventures(account, state.repo())
+            visible = [v for v in ventures if not query.strip() or query.strip().casefold() in
+                       f"{v.name} {v.description}".casefold()]
+            if not ventures:
+                st.info("Create a project or join one with an invitation code to begin.")
+            elif not visible:
+                st.info("No projects match your search.")
+            for offset in range(0, len(visible), 2):
+                for col, v in zip(st.columns(2, gap="medium"), visible[offset:offset + 2]):
+                    with col, st.container(border=True, key=f"project_card_{v.id}"):
+                        st.markdown('<div class="project-card-heading">'
+                                    f'<h2>{escape(v.name)}</h2>'
+                                    '</div>', unsafe_allow_html=True)
+                        st.markdown(f'<p class="project-description">{escape(v.description or "Project description can be added later.")}</p>',
+                                    unsafe_allow_html=True)
+                        chips(chip(modes.NAMES[v.lead_mode], "ok"))
+                        members = ", ".join(m.name for m in v.members)
+                        count = len(v.members)
+                        st.markdown(f'<div class="project-team"><strong>Team:</strong> {escape(members)}'
+                                    f'<span>{count} {"member" if count == 1 else "members"}</span></div>', unsafe_allow_html=True)
+                        _, open_col = st.columns([3, 1])
+                        open_col.button("Open", key=f"open_{v.id}", icon=":material/arrow_forward:", type="primary",
+                                        width="stretch", on_click=state.open_venture, args=(v.id,))
+            with st.expander("Join a project", icon=":material/group_add:"):
+                _join_form(account)
+    if state.dialog() == "create_project":
+        _project_dialog(account)
+
+
+@st.dialog("New Project", width="large", on_dismiss=state.close_dialog)
+def _project_dialog(account: access.Account) -> None:
+    # Creation changes the route; a full rerun closes the dialog and opens the workspace.
+    if state.app_state().venture_id:
+        st.rerun()
+    prefix = f"create_project_{account.id}"
+    second = bool(st.session_state.get(f"{prefix}_pending"))
+    st.markdown(
+        '<div class="project-steps" aria-label="Creation progress">'
+        f'<span class="project-step {"done" if second else "current"}"'
+        f' aria-current="{"false" if second else "step"}"><b>1</b> Project details</span>'
+        '<span class="project-step-line"></span>'
+        f'<span class="project-step {"current" if second else ""}"'
+        f' aria-current="{"step" if second else "false"}"><b>2</b> Virtual EIR</span></div>',
+        unsafe_allow_html=True)
+    if st.session_state.get(f"{prefix}_pending"):
+        _choose_mentor(account, prefix)
+    else:
+        _create_form(account, prefix)
 
 
 # ---- create, step 1: the basics and two questions ----
 def _create_form(account: access.Account, prefix: str) -> None:
-    st.caption("Tell us about your venture so we can recommend the right Virtual EIR for you.")
-    with st.form(prefix):
+    st.caption("Tell us about your venture.")
+    with st.form(prefix, border=False):
         st.text_input("Project name", key=f"{prefix}_name")
         st.text_input("One-line description", placeholder="Who do you help, and with what?",
                       key=f"{prefix}_description")
@@ -65,8 +111,10 @@ def _create_form(account: access.Account, prefix: str) -> None:
             st.caption("Background labels, not a required sequence or a progress score.")
             st.selectbox("Your background", BACKGROUNDS, index=len(BACKGROUNDS) - 1, key=f"{prefix}_background")
             st.checkbox("Involves university-owned or other sensitive IP", key=f"{prefix}_ip")
-        st.form_submit_button("Next: choose your Virtual EIR", type="primary", key=f"{prefix}_submit",
-                              on_click=_prepare, args=(prefix,))
+        _, next_col = st.columns([1, 1])
+        with next_col:
+            st.form_submit_button("Next: choose your Virtual EIR", type="primary", key=f"{prefix}_submit",
+                                  width="stretch", on_click=_prepare, args=(prefix,))
     if error := st.session_state.get(f"{prefix}_error"):
         st.error(error)
 
@@ -86,7 +134,7 @@ def _prepare(prefix: str) -> None:
 def _choose_mentor(account: access.Account, prefix: str) -> None:
     p = st.session_state[f"{prefix}_pending"]
     recommended = modes.recommend(p["traction"], p["goal"], p["type"])
-    with st.container(border=True, key="choose_mentor"):
+    with st.container(border=False, key="choose_mentor"):
         st.markdown("#### Choose your Virtual EIR")
         st.markdown(f"We recommend **{modes.SHORT_NAMES[recommended]}** based on your venture’s current stage and goals.")
         for col, mode in zip(st.columns(2), LeadMode):

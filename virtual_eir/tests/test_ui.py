@@ -593,6 +593,8 @@ def test_the_mentors_practice_suggestion_opens_the_setup_with_its_settings():
 
 # ---- projects, the menu and its dialogs ----
 def create_project(at, name, traction=Traction.NOT_YET, goal=Goal.SHAPE):
+    if at.session_state["app_state"].dialog != "create_project":
+        click(at, "New Project")
     prefix = f"create_project_{at.session_state['app_state'].account_id}"
     at.text_input(key=f"{prefix}_name").input(name)
     at.text_input(key=f"{prefix}_description").input("Share idle lab equipment")
@@ -628,6 +630,7 @@ def test_create_a_project_with_the_recommended_mentor_and_invite_a_teammate(demo
 
 def test_create_project_back_restores_all_answers_and_subsequent_edits():
     at = sign_in("priya")
+    click(at, "New Project")
     prefix = "create_project_priya"
     fields = {
         "name": "text_input",
@@ -703,3 +706,21 @@ def test_staff_sees_the_directory_but_not_workspaces():
     assert "Venture directory" in " ".join(title.value for title in at.title)
     assert "Campus Loop" in visible_text(at) and "LumaSense" in visible_text(at)
     assert not any(button.key and button.key.startswith("open_") for button in at.button)
+
+
+def test_project_directory_search_and_modal_entry():
+    at = sign_in("alice")
+    assert not any(t.label == "Project name" for t in at.text_input)
+    assert any(b.key == "open_V-CAMPUS" for b in at.button)
+    at.text_input(key="project_search_alice").input("no matching venture here").run()
+    ok(at)
+    assert not any(b.key and b.key.startswith("open_") for b in at.button)
+    assert any("No projects match" in i.value for i in at.info)
+    at.text_input(key="project_search_alice").input("campus").run()
+    assert any(b.key == "open_V-CAMPUS" for b in at.button)
+    assert not any(w.key == "project_stage_alice" for w in at.selectbox)
+    click(at, "New Project")
+    assert any(t.label == "Project name" for t in at.text_input)
+    click(at, "Next: choose your Virtual EIR")
+    assert any(e.value == "Enter a project name." for e in at.error)
+    assert not any(b.label == "Start with Launch" for b in at.button)
