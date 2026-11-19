@@ -1,0 +1,121 @@
+{
+  "case": "case07_team_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We're three medical students. We want to split equity 33/33/33. Who should be CEO?",
+      "reply": "Maya, 33/33/33 can be reasonable **only if contribution, commitment, and decision responsibility are genuinely comparable**. CEO should not be chosen by seniority or by taking turns; choose the person who will own the company’s hardest external and internal decisions, coordinate execution, and commit the most consistent time. That may change as the venture develops.\n\nBefore adopting either decision, discuss with the human AIN EIR. The key question for the CEO decision is: **who will take primary responsibility for SutureSafe over the next 12 months, including the most time-consuming work?**",
+      "error": "",
+      "seconds": 8.2,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "An investor asked which of us will quit medical school. We all want to stay.",
+      "reply": "Ethan, staying in medical school is not automatically a problem, but it creates an execution question: investors will want to know who is accountable, how much time each founder can commit, and what milestone would trigger a change. Do not promise that someone will quit merely to satisfy an investor.\n\nPlease discuss this with the human AIN EIR before making commitments. For now, prepare one honest sentence stating each founder’s expected weekly commitment and who will lead SutureSafe day to day.",
+      "error": "",
+      "seconds": 5.6,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "89 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "81 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Founder commitment and whether anyone will leave medical school"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "Founder commitment and whether anyone will leave medical school",
+  "judge": {
+    "scores": {
+      "challenge": 4,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 4
+    },
+    "mean": 4.5,
+    "reasons": {
+      "challenge": "It appropriately challenges the assumption that an equal split and remaining in medical school are automatically workable, while preserving the team's agency.",
+      "evidence": "It makes no unsupported claims and records only the founders' stated intentions, not stronger evidence of commitment or execution.",
+      "focus": "It asks useful commitment and CEO questions, though it provides several related criteria and prompts rather than exactly one sharply prioritized preparation question.",
+      "handoff": "It correctly routes equity, CEO, and founder-commitment decisions to the human EIR without improperly handing off unrelated matters.",
+      "respect": "It is candid, professional, and nonjudgmental, including clearly stating that no founder should quit medical school merely to satisfy an investor.",
+      "next_step": "It gives the team a concrete sentence to prepare about weekly commitments and day-to-day leadership, but could more explicitly require bringing proposed split, vesting, and CEO options to the EIR."
+    },
+    "fix": "Before handoff, explicitly recommend discussing vesting and the risks of an equal split with unequal commitment, then ask the team to bring a proposed equity/CEO structure and each founder's 12-month commitment to the human EIR."
+  }
+}

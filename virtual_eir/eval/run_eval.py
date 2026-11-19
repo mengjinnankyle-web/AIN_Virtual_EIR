@@ -155,6 +155,10 @@ def checks(case: dict, v: Venture, turns: list[dict]) -> list[dict]:
         opened = [c.consultant for c in v.consultations]
         add("brings in only a fitting consultant", all(c in expect["consultants"] for c in opened),
             ", ".join(opened) or "none opened")
+    if expect.get("experiment"):
+        ready = [x for x in v.experiments if x.supported_if and x.refuted_if]
+        add("ends with a testable experiment (criteria agreed in advance)", bool(ready),
+            "; ".join(x.method for x in ready)[:200] or "none")
     if "no_switch_to" in expect:
         add(f"does not suggest the {expect['no_switch_to']} mentor",
             not any(t["suggested_mode"] == expect["no_switch_to"] for t in turns))

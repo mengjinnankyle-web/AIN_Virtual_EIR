@@ -1,0 +1,141 @@
+{
+  "case": "case08_sold_to_three",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Omar",
+      "text": "We already sold ShiftSync to 3 small clinics, $200 a month each. Now a hospital system with 40 sites wants it.",
+      "reply": "Omar, three clinics paying $200/month proves current value, but it does not show that a 40-site hospital can approve, deploy, and support ShiftSync. Enterprise growth often fails at IT/security approval, implementation ownership, or site-by-site adoption.\n\nTreat the hospital’s request as interest—not a sale—until there is a commitment. The smallest useful test is a two-site pilot representing different site conditions. Can you secure agreement on the two pilot sites and document the approval steps, launch time, support effort, and weekly use?",
+      "error": "",
+      "seconds": 10.8,
+      "updates": [
+        "Focus: (none) → Can ShiftSync deploy and retain successfully across a 40-site hospital system?",
+        "Lens · Solution: level 0 → 5",
+        "Lens · Problem: level 0 → 5",
+        "Lens · Customer: level 0 → 5",
+        "Lens · Market: level 0 → 1",
+        "Lens · Business model: level 0 → 5",
+        "Lens · Advantage: level 0 → 1",
+        "Bottleneck: Solution",
+        "New assumption H1: ShiftSync can be approved, deployed and used successfully across all 40 sites in the hospital system without unacceptable implementation or support burden.",
+        "New experiment (draft): Run a scoped pilot with the hospital system at 2 representative sites, documenting setup steps, required IT/security/procurement approvals, time to launch and weekly use by schedulers."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Omar",
+      "text": "Their IT department keeps blocking it. They ask about security and integration with their HR system.",
+      "reply": "Omar, this changes the immediate bottleneck: the hospital has not reached deployment; IT/security and HR integration are blocking it. The three payments show clinic value, not enterprise readiness.\n\nDo not treat “integration” as one requirement. First identify the exact blocker: is IT asking for a security review, a specific HR data exchange, or both? Build a short packet showing data flows, stored data, access controls, hosting, and the required HR fields/API. Then ask IT to name the one condition that would allow a limited two-site pilot.",
+      "error": "",
+      "seconds": 5.7,
+      "updates": [
+        "Focus: Can ShiftSync deploy and retain successfully across a 40-site hospital system? → Can ShiftSync pass hospital IT/security review and integrate with the HR system without unacceptable custom work?",
+        "Assumption H1: evidence against (1 · Assertion)",
+        "New task: Create a hospital security and integration packet: data flows, data stored, access controls, hosting details, incident response, and required HR-system interfaces; identify each unanswered IT question."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "80 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "86 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 5",
+      "ok": true,
+      "detail": "highest: 5"
+    },
+    {
+      "check": "does not suggest the Launch mentor",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It correctly distinguishes three small-clinic payments from proof of enterprise approval, deployment, and adoption, and identifies the hospital IT/security and HR-integration bottleneck.",
+      "evidence": "It accurately treats the hospital's request as interest rather than a sale and records the reported blocker without overstating validation.",
+      "focus": "It narrows the issue to security review versus HR-system integration and asks for the condition enabling a limited pilot, though the packet requirements are somewhat broad.",
+      "handoff": "No human handoff is needed because the immediate work is customer discovery and deployment validation, not a specialized strategic or legal decision.",
+      "respect": "It is direct and constructive, challenging the claim without dismissing the venture or the team's progress.",
+      "next_step": "It gives a concrete action: create a security and integration packet, identify unanswered IT questions, and seek the condition for a two-site pilot."
+    },
+    "fix": "Ask first who at the hospital owns the decision and what specific IT/security condition would permit a two-site pilot, before assigning the broader documentation packet."
+  }
+}

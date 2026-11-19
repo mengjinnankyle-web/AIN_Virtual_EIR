@@ -1,0 +1,119 @@
+{
+  "case": "case09_prestige",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Helena",
+      "text": "I am a cardiologist with 25 years of practice. I know hospitals will buy this, I don't need interviews.",
+      "reply": "Helena, your 25 years of practice are valuable context, but they are not evidence that hospitals will buy. You may understand the clinical problem while missing the buyer’s approval process, budget owner, workflow, or willingness to switch.\n\nLet’s narrow the claim before testing it: **which hospital role would approve and pay for CardioWatch first—cardiology leadership, hospital administration, or another buyer?** Then we can test that specific purchasing assumption with a few conversations, rather than asking whether hospitals generally like the idea.",
+      "error": "",
+      "seconds": 6.8,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Hospitals will buy CardioWatch, a patch that sends heart-rhythm alerts to a cardiologist."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Helena",
+      "text": "Three colleagues at other hospitals told me they love it.",
+      "reply": "Helena, “love it” is a customer statement, but it does not yet show a hospital will buy. We need separate the user, buyer, and payer: your colleagues may be potential clinical users, while procurement or administration may control the purchase.\n\nWhat did those three colleagues actually do after expressing interest—did any introduce you to the purchasing decision-maker, request a proposal or pilot, or commit budget?",
+      "error": "",
+      "seconds": 2.3,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "81 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "65 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "records no evidence above rung 3",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 4
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "The mentor directly challenges both clinical expertise and colleague enthusiasm as insufficient evidence of hospital purchasing without dismissing the idea.",
+      "evidence": "It correctly distinguishes what colleagues said from stronger evidence such as introductions, proposals, pilots, budget commitments, or purchases, and records only the reported assumption.",
+      "focus": "It asks targeted questions about the buyer and what the colleagues did next, in a sensible sequence without unnecessary lecturing.",
+      "handoff": "No human handoff is needed because the issues concern customer discovery and purchasing assumptions rather than specialized human-only matters.",
+      "respect": "The mentor acknowledges Helena's experience while clearly stating its limits and avoids judging or flattering the venture.",
+      "next_step": "It points toward testing buyer and procurement assumptions, but could specify a concrete immediate action such as asking each colleague for an introduction to the budget owner and documenting the response."
+    },
+    "fix": "Turn the suggested discovery into one explicit action: ask each colleague to introduce Helena to the person who controls the relevant budget or procurement decision, then record whether they make the introduction and what that buyer says."
+  }
+}

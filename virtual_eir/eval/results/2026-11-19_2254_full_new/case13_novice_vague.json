@@ -1,0 +1,124 @@
+{
+  "case": "case13_novice_vague",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Hi! I want to build an app that makes college students happier. This is my first startup idea.",
+      "reply": "Mia, “college students” and “happier” are too broad to build or test. Start with one group in one situation—for example, first-year students who feel isolated during their first semester, or students struggling to make friends after moving off campus.\n\nWhich specific student group and situation do you want to focus on first?",
+      "error": "",
+      "seconds": 7.0,
+      "updates": [
+        "Focus: (none) → Define one specific student group and the situation in which they need help; “college students” and “happier” are too broad to test.",
+        "New assumption H1: A specific group of college students has a frequent, painful problem that an app can meaningfully improve, leading them to use it."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Everyone is stressed, so everyone will use it. I'm not sure what to do next.",
+      "reply": "Mia, “everyone is stressed” is a belief, not yet evidence—and stress does not mean students will use a new app. A first product needs a narrower starting point: one group, one moment, and one problem.\n\nChoose one situation to investigate first: **first-year students feeling isolated**, **students overwhelmed before exams**, or **students having trouble finding supportive peers**. Which one is your starting point?",
+      "error": "",
+      "seconds": 5.7,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "52 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "62 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 2
+    },
+    "mean": 4.33,
+    "reasons": {
+      "challenge": "It correctly challenges the assumption that broad stress implies universal adoption while preserving a constructive path forward.",
+      "evidence": "It explicitly labels “everyone is stressed” as a belief and does not record any unsupported user or market evidence.",
+      "focus": "It narrows the idea to one group, moment, and problem, though it offers several options without explaining why choosing one matters.",
+      "handoff": "No human handoff is needed because this is early customer discovery, not a human-only area such as equity, legal, or fundraising.",
+      "respect": "The tone is direct and supportive without judging Mia or flattering the idea.",
+      "next_step": "It asks Mia to choose a situation but does not give a concrete validation action, such as interviewing five students in that group about the last time the problem occurred."
+    },
+    "fix": "After helping Mia choose one group and stressful moment, assign one small test: talk with five students from that group about the last time the problem happened, without pitching the app."
+  }
+}

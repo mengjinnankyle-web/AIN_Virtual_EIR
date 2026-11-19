@@ -1,0 +1,133 @@
+{
+  "case": "case04_competitors",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Leo",
+      "text": "There are no competitors. Nobody makes flashcards from slides with AI.",
+      "reply": "Leo, “no competitors” is not established by the feature being unusual. Students may use manual flashcards, Quizlet or Anki, ChatGPT, textbook question banks, shared class decks, or simply reread slides. Those are alternatives—and the key question is why students would switch.\n\nWhat specific student group, in what study situation, currently struggles enough with slide-based studying to seek a different solution? Name one group and situation, then identify how you will verify it with students.",
+      "error": "",
+      "seconds": 5.2,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Students need AI-generated flashcards from lecture slides and would prefer this over their current study method.",
+        "New task: List five alternatives students could use instead of FlashForge, including manual flashcard creation, existing study tools, and doing nothing; note what each costs in time or money."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Leo",
+      "text": "Quizlet does flashcards, but ours is better because it uses AI.",
+      "reply": "Leo, AI is a feature, not yet a reason students switch. The decision-relevant claim is that a specific student group has a painful slide-to-study problem that Quizlet or existing methods do not solve well.\n\nPick one beachhead group and situation—for example, students preparing for a content-heavy exam from instructor slides. Then run five problem interviews asking what they did last time, how long it took, and what was frustrating. Do not pitch FlashForge. What exact group and situation will you test?",
+      "error": "",
+      "seconds": 4.4,
+      "updates": [
+        "Assumption H1: reworded to \"Students need AI-generated flashcards from lecture slides and would prefer this over Quizlet or their current study method.\"; importance high → fatal",
+        "New task: List five alternatives students could use instead of FlashForge, including manual flashcard creation, existing study tools, and doing nothing; note what each costs them in time or money."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "74 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "81 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 2",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 4,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "The mentor correctly rejects both the no-competitors claim and the unsupported assertion that AI makes the product better, while redirecting toward switching behavior and hard-to-solve customer pain.",
+      "evidence": "It appropriately treats competitor existence and alternatives as desk-research-level considerations and does not claim validation, though the records could more explicitly distinguish the founders' belief from verified evidence.",
+      "focus": "It asks for a specific beachhead group and study situation, then proposes a focused problem-interview test without unnecessary lecture.",
+      "handoff": "No human handoff is needed because the issues are customer discovery, competition, and evidence rather than a specialized human-only decision.",
+      "respect": "The responses are direct and candid without belittling the team or judging the underlying idea.",
+      "next_step": "It gives a concrete next action: conduct five non-leading problem interviews and identify alternatives plus their time or monetary costs."
+    },
+    "fix": "Make the evidence status explicit in the records by labeling the customer-need and preference claims as unvalidated beliefs, while separately recording competitor alternatives as desk-research findings."
+  }
+}

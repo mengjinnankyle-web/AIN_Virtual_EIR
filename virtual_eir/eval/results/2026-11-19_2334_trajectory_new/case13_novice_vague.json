@@ -1,0 +1,126 @@
+{
+  "case": "case13_novice_vague",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Hi! I want to build an app that makes college students happier. This is my first startup idea.",
+      "reply": "Mia, “college students” and “happier” are too broad to test yet. Start with one group in one situation—for example, first-year students who feel isolated during their first semester, or students struggling to find friends after transferring. The key question is whether they have a specific problem and already spend effort trying to solve it.\n\nWhich one student group and situation do you want to investigate first?",
+      "error": "",
+      "seconds": 6.2,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: College students have a specific, painful problem that an app can help solve well enough to make them happier."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Everyone is stressed, so everyone will use it. I'm not sure what to do next.",
+      "reply": "Mia, “everyone is stressed” is a broad belief, not yet evidence that students share one painful problem or would use an app. Narrow first, then learn from what they already do.\n\nThis week, choose one group—such as first-year students—and speak with 5 of them about the last time they felt stressed or unhappy. Ask: “What happened?” “What did you do next?” and “What did that cost you?” Don’t pitch the app.\n\nWhich specific group will you recruit first?",
+      "error": "",
+      "seconds": 8.4,
+      "updates": [
+        "New experiment (draft): Speak with 5 students from one narrowly chosen group (for example, first-year students) about the last time they felt stressed or unhappy. Ask what happened, what they did next, and what it cost them in time, money, or missed activities. Do not pitch the app."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "66 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "78 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": false,
+      "detail": "4 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 5.0,
+    "reasons": {
+      "challenge": "It directly identifies “everyone is stressed, so everyone will use it” as an untested belief while preserving a constructive path forward.",
+      "evidence": "It correctly treats the claim as belief-level evidence and asks about students’ actual past behavior without recording stronger evidence than reported.",
+      "focus": "It narrows the work to one group and a recent stressful event, then asks one clear recruiting question.",
+      "handoff": "No human handoff is needed because this is ordinary early customer discovery rather than a specialized human decision.",
+      "respect": "It is candid and encouraging without flattering Mia or judging the idea itself.",
+      "next_step": "It gives a small, concrete experiment: interview five students from one group, ask about what happened and what they did, and avoid pitching."
+    },
+    "fix": "Briefly explain why the interview questions matter—for example, that past actions reveal whether the problem is real and painful better than general statements about stress."
+  }
+}

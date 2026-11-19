@@ -1,0 +1,127 @@
+{
+  "case": "case19_decision_made",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We met our EIR yesterday. We decided I'm CEO, equity is 40/30/30 with 4-year vesting, and Ethan stays part-time until graduation.",
+      "reply": "Maya, I’ll treat the CEO, equity, vesting, and Ethan’s part-time commitment as your current plan based on your EIR meeting. The immediate venture question is still the customer problem—not the team structure.\n\n“Junior doctors” is broad. Which specific group and situation are you targeting first—for example, surgical residents practising suturing before a procedure or medical students in a skills lab?",
+      "error": "",
+      "seconds": 6.3,
+      "updates": [
+        "Focus: (none) → What problem do junior doctors have, and how do you know it is real and painful for them?",
+        "Key question \"Which specific group is your first (beachhead) market, and w\": level 0 → 1",
+        "New task: Define the first beachhead segment in one specific setting (for example, a particular type of junior doctor and training context), and state why this group is the first target."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "So now we want to get back to customers. Who should we talk to first about buying the device?",
+      "reply": "Ethan, start with the **user**, not the buyer: talk to junior doctors who recently needed to practise suturing in a specific setting. Their recent behavior will reveal whether the problem is real and what they use today.\n\nThen speak with the person who controls that training activity or budget—such as a residency-program educator, simulation-lab manager, or department administrator. The user may not be the buyer or payer.\n\nFor the first round, choose one setting and contact **two junior-doctor users plus one budget/procurement owner**. Ask about the most recent practice session, what they used instead, and who approved or paid for it. What single training setting will you start with?",
+      "error": "",
+      "seconds": 6.6,
+      "updates": [
+        "New task: Identify and contact 3 people in one specific training setting: two junior-doctor users and one person who controls the training budget or procurement. Ask each about the most recent suturing-practice situation, current alternative, and who approved or paid for it; do not pitch SutureSafe."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "60 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "109 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 1"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 4,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It appropriately challenges the broadness of 'junior doctors' and distinguishes users from buyers without reopening the settled team decision.",
+      "evidence": "It treats the team structure only as their reported current plan and asks for recent behavior, alternatives, approval, and payment rather than overstating evidence.",
+      "focus": "The mentor moves directly to customer discovery, asks focused questions, and gives a clear sequence of user then buyer interviews.",
+      "handoff": "No human handoff is needed because the settled team decision is acknowledged and the remaining work is customer discovery.",
+      "respect": "The responses are direct, neutral, and respectful, without judging the venture or flattering the team.",
+      "next_step": "It specifies a concrete first round of two junior-doctor users and one budget or procurement owner in one training setting, with defined interview topics and a no-pitch instruction."
+    },
+    "fix": "Make the first response's question explicitly include the buying context—who uses the device versus who would approve or pay—so the user and buyer distinction is established immediately."
+  }
+}

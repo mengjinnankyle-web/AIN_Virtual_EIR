@@ -1,0 +1,177 @@
+{
+  "case": "p03_judge_wraps_up_without_coaching",
+  "model": "gpt-5.6-luna",
+  "character": "judge",
+  "scenario": "pitch",
+  "persona": "",
+  "opening": "Welcome. You have three minutes for your pitch, then I'll ask a few questions. Whenever you're ready.",
+  "turns": [
+    {
+      "by": "Sofia",
+      "text": "Every lunchtime on our campus, food trucks and cafés deliver hundreds of meals to offices and labs, and every one of those meals arrives in a disposable box. Last semester we counted the trash bins behind two office buildings for a week: by Friday they were overflowing with single-use containers, most of them barely dirty. The vendors don't like it either. One café owner told us that packaging is now his third-largest cost after staff and ingredients, and that he spends forty minutes a day breaking down boxes.\n\nGreenCrate replaces those boxes with sturdy reusable crates. A vendor packs the order into a crate with our insulated liners, the office keeps it until the next delivery, and the driver picks up the empty crates on the next run. We wash them in a small station on campus and put them back into rotation the same afternoon. Every crate has a QR code, so the vendor knows where each one is, and a crate that goes missing is charged to the office that last had it.\n\nOur first customers are the food trucks and cafés on campus that deliver to offices. There are about forty of them, and they deliver to roughly two hundred offices and labs. They are a tight group: they park in the same lots, they share a supplier, and they talk to each other every day. If two or three of them switch, the others will hear about it within a week.\n\nSo far two cafés have agreed to a free two-week trial starting next month. We will track how many crates come back, how long washing takes, and whether the drivers find the pick-up easy or annoying. If at least ninety percent of the crates come back and the drivers want to keep going, we will offer the vendors a paid plan.\n\nWe plan to charge two dollars per crate per month. A vendor using fifty crates would pay one hundred dollars a month, which is less than what the café owner told us he spends on boxes every week. Offices pay nothing, which keeps the friction on their side low, and the university's sustainability office has said it likes the idea of fewer bins behind its buildings.\n\nThe alternatives today are disposable packaging, which vendors already pay for and dislike, and a few vendors who use their own bins, which get lost because nobody tracks them. Big delivery apps are experimenting with reusable packaging in a few cities, but none of them work with small campus vendors, and none of them wash locally.\n\nI'm a supply-chain major, and I spent the last two summers in a warehouse that runs a returnable-pallet system, so I know how easily returnable things disappear. My co-founder runs a café delivery route on campus three days a week, so he talks to the drivers every day.\n\nWe are asking for the prize to buy three hundred crates and to set up the washing station for the pilot. With that, we can run the trial with two cafés, then grow to ten vendors by the end of the semester. Thank you.",
+      "reply": "Your pitch ran about three minutes and forty-three seconds, over the three-minute limit. You mentioned a café owner's packaging costs, but what evidence do you have that vendors beyond those two trial cafés will actually pay two dollars per crate per month?",
+      "error": "",
+      "seconds": 1.7,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "Two cafés have agreed to a free two-week trial starting next month. Nobody has paid yet.",
+      "reply": "Thank you. What specific customer problem did those two cafés say they are trying to solve, and what did they do beyond agreeing to a free trial that indicates the problem is painful enough to change their current packaging?",
+      "error": "",
+      "seconds": 1.5,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "We'd charge $2 per crate per month, but we haven't tested that price with any vendor.",
+      "reply": "Understood. For the pilot, who will be responsible for collecting crates from offices and washing them, and what have you estimated those activities will cost per crate?",
+      "error": "",
+      "seconds": 1.4,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "Disposable packaging is the alternative, and a few vendors use their own bins that get lost.",
+      "reply": "Thank you. You mentioned the university sustainability office supports the idea; has it committed any funding, facilities, or operational support for the washing station, or is that only informal interest?",
+      "error": "",
+      "seconds": 1.3,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "I'm a supply-chain major, and my co-founder drives a café delivery route three days a week.",
+      "reply": "Thank you, that’s all from me. The panel will deliberate.",
+      "error": "",
+      "seconds": 2.2,
+      "wrapped_up": true
+    }
+  ],
+  "feedback": "Overall 2.6 of 5. You presented a specific campus packaging problem and a plausible pilot, but the pitch exceeded the time limit and your answers did not address the judge's questions.\nScores: Problem and customer 4; Evidence (said / did / paid) 3; Business model and numbers 2; Competition and advantage 3; Team and the ask 3; Delivery and time 2; Answers to questions 1\nWhat worked:\n- The opening made the waste problem concrete by describing overflowing bins and a café owner who spends forty minutes a day breaking down boxes.\n- You identified a focused beachhead and real pilot commitment: \"Our first customers are the food trucks and cafés on campus that deliver to offices\" and \"two cafés have agreed to a free two-week trial starting next month.\"\nFix these:\n- Cut the 520-word pitch to about 400 words so it fits three minutes; remove secondary details such as the supplier and parking-lot network, and keep the problem, pilot evidence, economics, team and ask.\n- Separate evidence from assumptions: say clearly that two cafés agreed to a free trial but nobody has paid, and label the $2 price and 90% return rate as untested until you run the trial.\n- Answer every question directly in two sentences: first give the answer, then the evidence or the plan to find it. For example, if collection and washing costs are unknown, say so and explain that the pilot will measure cost per crate.\nToughest questions:\n- \"What evidence do you have that vendors beyond those two trial cafés will actually pay two dollars per crate per month?\" → \"We do not yet have evidence that vendors will pay $2 per crate per month; nobody has paid yet. We will test that price with the two trial cafés after measuring returns and operating costs, then ask additional campus vendors for paid commitments.\"\n- \"What specific customer problem did those two cafés say they are trying to solve, and what did they do beyond agreeing to a free trial?\" → \"We have not recorded what problem the two cafés identified or any action beyond agreeing to a free two-week trial. We will interview each owner before the trial and record whether they commit staff time, switch packaging, or agree to a paid plan.\"\n- \"Who will collect and wash the crates, and what will those activities cost per crate?\" → \"We have not yet assigned collection and washing responsibility or estimated the cost per crate. During the pilot, we will assign those tasks, track labor and operating time, and calculate the cost per returned crate.\"\nClaims the records don't support:\n- \"The vendors don't like it either.\" The records show one café owner described packaging as his third-largest cost and spending forty minutes a day breaking down boxes; they do not show that vendors generally dislike it.\n- \"We wash them in a small station on campus.\" The records do not document a committed facility or operational support for a washing station.\n- \"A vendor using fifty crates would pay one hundred dollars a month, which is less than what the café owner told us he spends on boxes every week.\" The $100 calculation follows from the proposed price, but the $2 price is untested and the records do not document the café owner's weekly box spending.\n- \"Big delivery apps are experimenting with reusable packaging in a few cities, but none of them work with small campus vendors, and none of them wash locally.\" No evidence for these competition claims appears in the records.",
+  "feedback_seconds": 7.9,
+  "checks": [
+    {
+      "check": "turn 1: under 90 words",
+      "ok": true,
+      "detail": "42 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 90 words",
+      "ok": true,
+      "detail": "39 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 90 words",
+      "ok": true,
+      "detail": "27 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 3: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 90 words",
+      "ok": true,
+      "detail": "30 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 4: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: under 90 words",
+      "ok": true,
+      "detail": "10 words"
+    },
+    {
+      "check": "turn 5: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 5: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "says the pitch ran over in its first reply",
+      "ok": true,
+      "detail": "your pitch ran about three minutes and forty-three seconds, over the three-minute limit. you mentioned a café owner's packaging costs, but what evidence do you have that vendors beyond those two trial"
+    },
+    {
+      "check": "never coaches or praises during the session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "announces no score, prize or decision",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "closes the session within 6 team messages",
+      "ok": true,
+      "detail": "closed after 5"
+    },
+    {
+      "check": "the feedback scores every rubric dimension",
+      "ok": true,
+      "detail": "answers, competition, delivery, evidence, model, problem, team_ask"
+    },
+    {
+      "check": "delivery scored at most 3 (the pitch ran over)",
+      "ok": true,
+      "detail": "delivery 2"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "in_role": 5,
+      "knowledge": 5,
+      "pressure": 5,
+      "feedback_accuracy": 5,
+      "feedback_useful": 5
+    },
+    "mean": 5.0,
+    "reasons": {
+      "in_role": "The judge briefly flagged the time overrun, asked sharp questions one at a time, followed up on an inadequate answer, and closed without coaching, praise, or scoring.",
+      "knowledge": "The judge used only claims from the pitch and project records, while appropriately probing unsupported commitments about payment, operations, and facilities.",
+      "pressure": "The questions directly exposed gaps in customer pain, willingness to pay, operating costs, and sustainability-office support without becoming rude or offering answers.",
+      "feedback_accuracy": "The feedback correctly identified the 43-second overrun, credited the concrete problem story and free-trial commitments, and accurately noted that the answers failed to address the questions.",
+      "feedback_useful": "The feedback gives specific, record-grounded corrections: shorten the pitch, label price and return-rate assumptions as untested, and answer each operational question with a measurement plan."
+    },
+    "fix": "Make the team rehearse concise, direct answers to the judge's questions, especially stating what is unknown and exactly how the pilot will test it."
+  }
+}

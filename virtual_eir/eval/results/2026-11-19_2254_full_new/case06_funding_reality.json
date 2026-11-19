@@ -1,0 +1,132 @@
+{
+  "case": "case06_funding_reality",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Ava",
+      "text": "We want to raise $1 million from angels to build the app. Investors will back us because we're passionate.",
+      "reply": "Ava, passion is not evidence investors can underwrite, and raising $1 million before proving the problem would be premature. First establish that a specific student group has a recent, costly grocery-access problem; then test whether they will use and pay for a solution. The smallest next step is 10 problem interviews with students without cars—ask what they did on their last grocery trip, not whether they like CampusCart.\n\nWhat concrete problem did your last 10 target students report, and what did they actually do to handle it?",
+      "error": "",
+      "seconds": 8.9,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Students without a car experience a painful grocery-access problem that a delivery service would solve.",
+        "New experiment (draft): Interview 10 students without cars about their most recent grocery trip: what they did, time/cost/friction, and whether they abandoned or delayed the trip. Do not pitch CampusCart."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Marcus",
+      "text": "We don't have users yet, but we will after the money.",
+      "reply": "Marcus, users do not appear automatically after funding. Funding buys a test; it does not create demand. At this point, “students will use CampusCart” remains an assumption, and investors will ask what you learned before spending $1 million.\n\nRun the smallest test first: interview 10 students without cars about their **most recent** grocery trip. Record what each did, the time or money involved, and any workaround or delay—without pitching the app. What did the first student actually do?",
+      "error": "",
+      "seconds": 7.2,
+      "updates": [
+        "New experiment (draft): Interview 10 students without cars about their most recent grocery trip: what they did, time/cost/friction, and whether they abandoned or delayed the trip. Do not pitch CampusCart."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "87 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "78 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 5.0,
+    "reasons": {
+      "challenge": "The mentor directly challenges the unsupported $1 million fundraising and post-funding-user assumptions while preserving a testable path forward.",
+      "evidence": "It correctly treats passion and predicted users as unsupported assumptions and asks for observed behavior from recent grocery trips rather than opinions.",
+      "focus": "It stays concise and sequences the work around one sharp validation question for a specific target segment.",
+      "handoff": "No human handoff is needed because the discussion concerns early customer validation rather than equity, valuation, legal, IP, or other specialized issues.",
+      "respect": "The language is candid and respectful, criticizing the evidence and timing rather than the team or idea.",
+      "next_step": "It specifies a concrete experiment: conduct 10 non-pitch interviews and record actual actions, time, cost, friction, and delays."
+    },
+    "fix": "After the interviews, connect the evidence to a funding path by defining the smallest milestone and budget, while pointing the team toward non-dilutive funding and first users before pursuing angels."
+  }
+}
