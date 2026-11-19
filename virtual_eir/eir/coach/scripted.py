@@ -274,6 +274,15 @@ class ScriptedCoach:
             return "\n".join(lines)
         if event.kind == "practice":
             return self._practice_event(v, box, v.rehearsal(event.ref))
+        if event.kind == "referral":
+            r = v.referral(event.ref)
+            if r.open:
+                return (f"Thanks for the update on \"{r.topic}\". When you have a decision, record it on the card "
+                        "and I'll build on it. Meanwhile, let's keep going on your current focus.")
+            who = "the EIR feedback you recorded" if r.source and r.source.name == "EIR" else "your team's decision"
+            return (f"Got it: based on {who}, \"{r.outcome}\". I'll treat that as your current plan for "
+                    f"{r.topic.lower()} and won't reopen it unless something material changes. Back to your current "
+                    "focus: what's the next thing you want to test?")
         if event.kind == "judge":
             x = v.experiment(event.ref)
             conclusion, why = scripted_judgment(x)

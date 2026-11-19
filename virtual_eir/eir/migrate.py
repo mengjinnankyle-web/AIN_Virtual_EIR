@@ -9,13 +9,18 @@ Legacy fields stay in place so re-saving loses nothing.
 """
 from __future__ import annotations
 
-from .models import Direction, Evidence, EvidenceItem, Experiment, Rung, Venture
+from uuid import uuid4
+
+from .clock import today
+from .models import Direction, Evidence, EvidenceItem, Experiment, Referral, Rung, Venture
 
 CURRENT = 2
 _LABEL_RUNG = {Evidence.STATEMENT: Rung.ASSERTION, Evidence.HYPOTHESIS: Rung.ASSERTION, Evidence.EVIDENCE: Rung.SAID}
 
 
 def upgrade(v: Venture) -> Venture:
+    if v.handoff and not v.referrals:  # before handoff cards (v0.20): the pending topic becomes one card
+        v.referrals.append(Referral(f"R-{uuid4().hex[:6]}", v.handoff, created=today()))
     if v.schema >= CURRENT:
         return v
     for e in v.canvas.values():

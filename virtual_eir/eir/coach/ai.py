@@ -120,6 +120,16 @@ class AICoach:
                     + (f" It was a session with the judge: record where the team practised its pitch and the hardest "
                        f"question as the answer to {PRACTICE_ANSWER} (rung 1)." if pitched else "")
                     + f"\n{access.lead_view_of_practice(v, r)}")
+        if event.kind == "referral":
+            r = v.referral(event.ref)
+            return (f"The team updated the human EIR handoff \"{r.topic}\": {r.status.value}"
+                    + (f"; {r.source.value if r.source else 'note'}: {r.outcome}" if r.outcome else "") + ". "
+                    + ("Take it as the team's current decision (revisit only on material new evidence; an EIR's view "
+                       "on a legal or regulatory question is not a legal determination). In two or three sentences, "
+                       "say how it changes the next step, and keep coaching. Do not hand it off again."
+                       if not r.open else
+                       "They have talked to the EIR. If no decision is recorded yet, ask what was decided, and keep "
+                       "coaching on the rest."))
         if event.kind == "judge":
             x = v.experiment(event.ref)
             return (f"The team asks you to judge experiment {event.ref}. Recorded result: {x.result}. Compare it "

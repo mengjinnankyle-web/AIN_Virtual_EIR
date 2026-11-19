@@ -14,7 +14,7 @@ import streamlit as st
 
 from eir import actions, changes, consult, files, memory, modes, practice, roadmap
 from eir.models import EIR, SYSTEM, ConsultationStatus, LeadMode, Message, MessageKind
-from ui import consult_drawer, state
+from ui import consult_drawer, referrals, state
 from ui.components import avatar, md, mentor_avatar, when
 
 MAX_SUGGESTIONS = 3
@@ -73,14 +73,14 @@ def _briefing(ctx: state.PageContext) -> None:
 
 
 def _handoff(ctx: state.PageContext) -> None:
+    """Human EIR handoff cards: what to bring, where it stands, and what came of it (ui/referrals.py)."""
     v = ctx.venture
-    if not v.handoff:
-        return
-    a, b = st.columns([4, 1.3], vertical_alignment="center")
-    a.info(f"**This needs a human EIR:** {md(v.handoff)}. Suggested expertise: "
-           f"{roadmap.expertise_for(v.handoff).lower()}.", icon=":material/support_agent:")
-    b.button("Prepare a brief", key=f"handoff_{v.id}", icon=":material/description:", width="stretch",
-             on_click=state.open_dialog, args=("human",))
+    referrals.render(ctx, "chat")
+    if v.handoff:
+        st.button("Share a brief with AIN", key=f"handoff_{v.id}", icon=":material/description:",
+                  on_click=state.open_dialog, args=("human",),
+                  help=f"Suggested expertise: {roadmap.expertise_for(v.handoff).lower()}. You review it before "
+                       "anything is shared.")
 
 
 def _earlier_mentors(ctx: state.PageContext) -> None:

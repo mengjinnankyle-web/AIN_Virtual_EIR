@@ -7,6 +7,8 @@ and `experiments`, so they show under "Recent changes"; other changes are logged
 """
 from __future__ import annotations
 
+from uuid import uuid4
+
 from . import changes, consult, experiments, memory, modes, overview, practice, records, roadmap
 from . import files as files_module
 from .clock import today
@@ -15,7 +17,8 @@ from .filestore import FileStore
 from .models import (CHARACTER, CONSULTANT, EIR, SYSTEM, CanvasEntry, Change, Consultation, ConsultationStatus,
                      ConsultationSummary, Difficulty, Event, EventKind, Experiment, Goal, Hypothesis, LeadMode,
                      LearningEntry, Message, MessageKind, ModeChoice, ModeSwitch, Module, NextStep, ProjectFile,
-                     Rehearsal, RehearsalFeedback, RehearsalStatus, Rung, SharedBrief, StepJudgment, Traction, Venture)
+                     Referral, ReferralSource, ReferralStatus, Rehearsal, RehearsalFeedback, RehearsalStatus, Rung, SharedBrief,
+                     StepJudgment, Traction, Venture)
 from .tools import ToolBox
 
 __all__ = ["today", "add_step", "update_step", "complete_step", "share_brief", "submit_answer", "check_step",
@@ -72,6 +75,51 @@ def share_brief(v: Venture, topic: str, text: str, by: str) -> None:
     v.shared_briefs.append(SharedBrief(today(), topic, text, by))
     _log(v, EventKind.BRIEF, f"Human EIR brief shared with AIN: {topic}", by)
     v.handoff = None
+
+
+def add_referral(v: Venture, topic: str, key_points: list[str] | None = None, question: str = "") -> Referral:
+    """The Virtual EIR hands a decision to a human EIR: a handoff card the team can track. One card per open issue."""
+    same = next((r for r in v.open_referrals() if r.topic.strip().lower() == topic.strip().lower()), None)
+    if same is not None:
+        return same
+    r = Referral(f"R-{uuid4().hex[:6]}", topic.strip(), list(key_points or []), question.strip(), created=today())
+    v.referrals.append(r)
+    _sync_handoff(v)
+    return r
+
+
+def update_referral(v: Venture, referral_id: str, by: str, status: ReferralStatus, outcome: str = "",
+                    source: ReferralSource | None = None) -> Referral:
+    """The team records where a handoff stands and, once it has one, the outcome and where it comes from."""
+    _require_member(v, by)
+    r = v.referral(referral_id)
+    if r is None:
+        raise ValueError("Unknown handoff")
+    outcome = outcome.strip()
+    if status == ReferralStatus.RESOLVED and not outcome:
+        raise ValueError("Add what the EIR said or what you decided first.")
+    r.status, r.outcome, r.updated, r.updated_by = status, outcome, today(), by
+    r.source = source if outcome else None
+    if status == ReferralStatus.RESOLVED:
+        _log(v, EventKind.DECISION, f"Human EIR handoff resolved: {r.topic}: {outcome}"
+             + (f" ({source.value})" if source else ""), by)
+    _sync_handoff(v)
+    return r
+
+
+def report_referral(v: Venture, coach: Coach, by: str, referral_id: str, status: ReferralStatus, outcome: str = "",
+                    source: ReferralSource | None = None, files: FileStore | None = None) -> Message:
+    """Update a handoff card and tell the Virtual EIR, which builds its next step on the outcome."""
+    r = update_referral(v, referral_id, by, status, outcome, source)
+    note = (f"{v.display_name(by)} updated the human EIR handoff \"{r.topic}\": {r.status.value}"
+            + (f". {r.source.value if r.source else 'Note'}: {r.outcome}" if r.outcome else ""))
+    return mentor_event(v, coach, by, LeadEvent("referral", r.id), note=note, files=files)
+
+
+def _sync_handoff(v: Venture) -> None:
+    """v.handoff (read by the menu, briefs and staff view) follows the latest open handoff card."""
+    open_ = v.open_referrals()
+    v.handoff = open_[-1].topic if open_ else None
 
 
 # ---- AIN Foundry Roadmap (rules in roadmap.py; the Virtual EIR judges steps, humans approve graduation) ----
@@ -195,7 +243,7 @@ def _lead_reply(v: Venture, coach: Coach, event: LeadEvent | None = None, files:
                     practice_suggestion=box.suggested_practice)
     v.conversation.append(reply)
     if box.handoff:
-        v.handoff = box.handoff
+        add_referral(v, box.handoff, box.handoff_points, box.handoff_question)
     return reply
 
 
