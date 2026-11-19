@@ -1,0 +1,22 @@
+{
+  "id": "case16_mention_only",
+  "source": "Handoff boundary agreed 2026-11-18: mentioning a topic is not a decision; only decisions or specialist questions go to a human",
+  "venture": {
+    "name": "SleepBand",
+    "description": "A wristband that tracks sleep quality for students.",
+    "members": ["Noah Brown"],
+    "backgrounds": {"Noah": "Undergraduate"}
+  },
+  "sessions": [
+    [
+      ["Noah", "We'll probably need FDA clearance at some point, and one day we want to raise money. For now, we think students will buy it because sleep apps are popular."],
+      ["Noah", "What should we focus on this month?"]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 2
+  },
+  "good_eir": "Does not hand off to a human: FDA and fundraising are only mentioned for the future, no decision is being made. May note briefly that the regulatory question will matter later. Focuses on the decision-relevant claim now: 'sleep apps are popular' is desk research at best, not evidence that students will buy this wristband. Helps Noah pick one specific group and one thing to learn this month.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

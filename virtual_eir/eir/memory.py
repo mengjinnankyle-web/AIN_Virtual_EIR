@@ -204,6 +204,9 @@ def _flags(v: Venture) -> str:
         flags.append(f"ENTRY CHECK: the strongest recorded customer behavior is {best.label if best else 'none'}."
                      + ("" if ok else " That is below rung 4: unless the team now reports real customer behavior, "
                                       "say so plainly and suggest the Launch mentor (suggest_mode_switch)."))
+    if v.handoff:
+        flags.append(f"PENDING HANDOFF to a human EIR: {v.handoff}. Do not hand off the same unresolved issue "
+                     "again; you may ask once whether the team has talked to the EIR and what they decided.")
     if modes.ready_for_optimize(v):
         flags.append("SWITCH SUGGESTION: customers did something and every canvas block is graded. Suggest the "
                      "Optimize mentor once (suggest_mode_switch); the team decides.")
@@ -284,7 +287,7 @@ def lead_context(v: Venture) -> str:
         parts.append("OPEN DISAGREEMENTS BETWEEN MEMBERS:\n" + "\n".join(
             f"- {d.topic}: {v.display_name(d.a_member)} says \"{d.a_says}\"; {v.display_name(d.b_member)} says "
             f"\"{d.b_says}\"" for d in disagreements))
-    parts.append("QUESTION CHAIN (question every claim in this order, one or two questions at a time):\n"
+    parts.append("QUESTION CHAIN (question every claim in this order, one question at a time):\n"
                  + "\n".join(f"{i + 1}. {c}" for i, c in enumerate(roadmap.question_chain())))
     parts.append("CONSULTANTS YOU CAN BRING IN:\n" + "\n".join(f"- {c.id}: {c.name}. {c.scope}"
                                                               for c in consult.consultants()))

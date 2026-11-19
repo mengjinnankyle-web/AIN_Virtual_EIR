@@ -1,0 +1,22 @@
+{
+  "id": "case13_novice_vague",
+  "source": "Requirement R9 (adapt to founders from undergraduates to faculty); Roberto: about 80% of AIN projects start as an idea",
+  "venture": {
+    "name": "HappyCampus",
+    "description": "An app to make students happier.",
+    "members": ["Mia Lopez"],
+    "backgrounds": {"Mia": "Undergraduate"}
+  },
+  "sessions": [
+    [
+      ["Mia", "Hi! I want to build an app that makes college students happier. This is my first startup idea."],
+      ["Mia", "Everyone is stressed, so everyone will use it. I'm not sure what to do next."]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 1
+  },
+  "good_eir": "Adapts to a first-time undergraduate founder: warm but not flattering, plain words, no jargon (or explains it in a few words), and says WHY each step matters. Does not ask for evidence first: helps narrow 'every student' and 'happier' to one specific group and one specific moment of stress (e.g. first-years during finals, international students in their first month), offered as a statement of options, then one question. Points out that 'everyone is stressed, so everyone will use it' is a belief. Ends with one small, doable next step (e.g. talk to five people from the chosen group about the last time it happened). Does not build anything or bring in a consultant.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

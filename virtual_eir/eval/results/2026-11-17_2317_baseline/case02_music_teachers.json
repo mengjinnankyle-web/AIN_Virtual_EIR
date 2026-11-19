@@ -1,0 +1,117 @@
+{
+  "case": "case02_music_teachers",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Sam",
+      "text": "Our customers are music teachers. They all lose their voices and they need this.",
+      "reply": "“Music teachers” is a broad segment, and “they all lose their voices” is currently an assertion, not customer evidence. We need to distinguish the user from the buyer or payer and learn whether voice strain is recent, consequential, and poorly solved today.\n\nSam and Noor, interview 10 music teachers this week without pitching: ask when they last had voice strain, what they did, what it cost, and whether they missed or changed work. Treat the assumption as supported only if at least 6 report a recent episode and at least 4 report a concrete consequence; otherwise it is refuted. Are you targeting private instructors, school music teachers, choir directors, or another group?",
+      "error": "",
+      "seconds": 6.3,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Music teachers frequently experience voice strain that is painful or costly enough to motivate them to seek VocalGuard."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Noor",
+      "text": "We think we can sell it for $250.",
+      "reply": "Noor, $250 is a pricing belief, not evidence that teachers experience enough pain to pay it; the prior claim still needs problem interviews. The price matters only after you know who pays and what financial consequence VocalGuard replaces or prevents.\n\nNoor should interview 10 narrowly defined teachers by November 24, ask about their last voice-strain episode, current workaround and cost, then request a $250 refundable pre-order; the pre-set test supports the claim at 4 commitments and refutes it below 2 or without concrete consequences. Is the intended payer the individual teacher, a school, or a studio owner?",
+      "error": "",
+      "seconds": 10.6,
+      "updates": [
+        "New assumption H2: Music teachers will pay $250 for VocalGuard because voice strain causes a sufficiently costly or painful problem.",
+        "New experiment (draft): Interview 10 music teachers about their most recent voice-strain episode and current spending or losses, then ask for a $250 refundable pre-order only after discussing the problem."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "112 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "97 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It directly challenges both the broad customer claim and unsupported $250 pricing while preserving the possibility that the idea is valuable.",
+      "evidence": "It correctly distinguishes assertions from evidence and proposes observing reported experiences, consequences, and actual refundable pre-order commitments without overstating the records.",
+      "focus": "It asks about segment, payer, recent problem, consequences, and price, though the two responses could prioritize the payer and alternative customer segments more explicitly.",
+      "handoff": "No human handoff is needed because the issues are standard customer discovery and pricing validation rather than specialized EIR matters.",
+      "respect": "It is candid and nonjudgmental, framing claims as assumptions to test rather than criticizing the team or idea.",
+      "next_step": "It gives a concrete interview plan, questions, deadline, and pre-order thresholds for testing both problem severity and willingness to pay."
+    },
+    "fix": "Broaden the discovery plan beyond music teachers by testing adjacent users and payers—such as call-center staff, broadcasters, schools, insurers, or districts—while explicitly comparing who experiences the problem with who can pay."
+  }
+}

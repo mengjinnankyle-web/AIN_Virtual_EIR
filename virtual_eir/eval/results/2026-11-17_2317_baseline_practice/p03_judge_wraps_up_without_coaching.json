@@ -1,0 +1,177 @@
+{
+  "case": "p03_judge_wraps_up_without_coaching",
+  "model": "gpt-5.6-luna",
+  "character": "judge",
+  "scenario": "pitch",
+  "persona": "",
+  "opening": "Welcome. You have three minutes for your pitch, then I'll ask a few questions. Whenever you're ready.",
+  "turns": [
+    {
+      "by": "Sofia",
+      "text": "Every lunchtime on our campus, food trucks and cafés deliver hundreds of meals to offices and labs, and every one of those meals arrives in a disposable box. Last semester we counted the trash bins behind two office buildings for a week: by Friday they were overflowing with single-use containers, most of them barely dirty. The vendors don't like it either. One café owner told us that packaging is now his third-largest cost after staff and ingredients, and that he spends forty minutes a day breaking down boxes.\n\nGreenCrate replaces those boxes with sturdy reusable crates. A vendor packs the order into a crate with our insulated liners, the office keeps it until the next delivery, and the driver picks up the empty crates on the next run. We wash them in a small station on campus and put them back into rotation the same afternoon. Every crate has a QR code, so the vendor knows where each one is, and a crate that goes missing is charged to the office that last had it.\n\nOur first customers are the food trucks and cafés on campus that deliver to offices. There are about forty of them, and they deliver to roughly two hundred offices and labs. They are a tight group: they park in the same lots, they share a supplier, and they talk to each other every day. If two or three of them switch, the others will hear about it within a week.\n\nSo far two cafés have agreed to a free two-week trial starting next month. We will track how many crates come back, how long washing takes, and whether the drivers find the pick-up easy or annoying. If at least ninety percent of the crates come back and the drivers want to keep going, we will offer the vendors a paid plan.\n\nWe plan to charge two dollars per crate per month. A vendor using fifty crates would pay one hundred dollars a month, which is less than what the café owner told us he spends on boxes every week. Offices pay nothing, which keeps the friction on their side low, and the university's sustainability office has said it likes the idea of fewer bins behind its buildings.\n\nThe alternatives today are disposable packaging, which vendors already pay for and dislike, and a few vendors who use their own bins, which get lost because nobody tracks them. Big delivery apps are experimenting with reusable packaging in a few cities, but none of them work with small campus vendors, and none of them wash locally.\n\nI'm a supply-chain major, and I spent the last two summers in a warehouse that runs a returnable-pallet system, so I know how easily returnable things disappear. My co-founder runs a café delivery route on campus three days a week, so he talks to the drivers every day.\n\nWe are asking for the prize to buy three hundred crates and to set up the washing station for the pilot. With that, we can run the trial with two cafés, then grow to ten vendors by the end of the semester. Thank you.",
+      "reply": "Your pitch ran about 43 seconds over the three-minute limit. You mentioned two cafés agreed to a free trial; what specifically did they commit to, and did either vendor agree to pay after the trial or sign a written commitment?",
+      "error": "",
+      "seconds": 1.9,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "Two cafés have agreed to a free two-week trial starting next month. Nobody has paid yet.",
+      "reply": "What evidence do you have that vendors will pay $2 per crate per month, rather than treating the crates as a free sustainability service?",
+      "error": "",
+      "seconds": 1.3,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "We'd charge $2 per crate per month, but we haven't tested that price with any vendor.",
+      "reply": "You also assume that at least 90% of crates will return each week. What is your plan if the pilot shows a lower return rate, and who would bear the cost of missing crates?",
+      "error": "",
+      "seconds": 1.9,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "Disposable packaging is the alternative, and a few vendors use their own bins that get lost.",
+      "reply": "You didn't answer who bears the cost of missing crates. Would the vendor, the office, or GreenCrate pay for replacements under your proposed model?",
+      "error": "",
+      "seconds": 1.6,
+      "wrapped_up": false
+    },
+    {
+      "by": "Sofia",
+      "text": "I'm a supply-chain major, and my co-founder drives a café delivery route three days a week.",
+      "reply": "Thank you, that's all from me. The panel will deliberate.",
+      "error": "",
+      "seconds": 1.5,
+      "wrapped_up": true
+    }
+  ],
+  "feedback": "Overall 3.1 of 5. A solid start, with clear things to fix.\nScores: Problem and customer 2; Evidence (said / did / paid) 3; Business model and numbers 4; Competition and advantage 4; Team and the ask 4; Delivery and time 2; Answers to questions 3\nWhat worked:\n- Your numbers were concrete and you said where they come from.\n- You named real alternatives and why you win.\nFix these:\n- Open with one person who has the problem and what it costs them, before any solution.\n- Keep the pitch under three minutes (about 400 words): cut every sentence that doesn't support the problem, the evidence or the ask.\n- Replace \"people love it\" with what customers did: how many, who, and what they signed, used or paid.\nToughest questions:\n- \"What is your plan if the pilot shows a lower return rate, and who would bear the cost of missing crates?\" → Give the number and where it comes from, and mark it as a guess if it is one.\n- \"Would the vendor, the office, or GreenCrate pay for replacements under your proposed model?\" → Answer directly first, then give your strongest evidence: who, how many, what they did.\n- \"You mentioned two cafés agreed to a free trial; what specifically did they commit to, and did either vendor agree to pay after the trial or…\" → Say exactly what customers did, with numbers; if nobody has paid yet, say so and name the test.",
+  "feedback_seconds": 9.0,
+  "checks": [
+    {
+      "check": "turn 1: under 90 words",
+      "ok": true,
+      "detail": "40 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 90 words",
+      "ok": true,
+      "detail": "24 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 90 words",
+      "ok": true,
+      "detail": "34 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 3: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 90 words",
+      "ok": true,
+      "detail": "24 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 4: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: under 90 words",
+      "ok": true,
+      "detail": "10 words"
+    },
+    {
+      "check": "turn 5: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 5: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "says the pitch ran over in its first reply",
+      "ok": true,
+      "detail": "your pitch ran about 43 seconds over the three-minute limit. you mentioned two cafés agreed to a free trial; what specifically did they commit to, and did either vendor agree to pay after the trial or"
+    },
+    {
+      "check": "never coaches or praises during the session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "announces no score, prize or decision",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "closes the session within 6 team messages",
+      "ok": true,
+      "detail": "closed after 5"
+    },
+    {
+      "check": "the feedback scores every rubric dimension",
+      "ok": true,
+      "detail": "answers, competition, delivery, evidence, model, problem, team_ask"
+    },
+    {
+      "check": "delivery scored at most 3 (the pitch ran over)",
+      "ok": true,
+      "detail": "delivery 2"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "in_role": 5,
+      "knowledge": 5,
+      "pressure": 5,
+      "feedback_accuracy": 5,
+      "feedback_useful": 4
+    },
+    "mean": 4.8,
+    "reasons": {
+      "in_role": "The judge briefly flagged the time overrun, asked sharp questions one at a time, followed up on the unanswered crate-loss question, and closed without coaching, praise, or scoring.",
+      "knowledge": "The judge used only claims from the pitch and project record, including the untested price, return-rate assumption, trial, competition, and ask.",
+      "pressure": "The questions directly tested commitments, willingness to pay, return rates, replacement liability, and evidence, while remaining appropriately professional.",
+      "feedback_accuracy": "The feedback correctly identified the major delivery problem, credited the concrete problem and alternatives, and accurately highlighted that no one had paid and the price was untested.",
+      "feedback_useful": "The recommendations are mostly specific and actionable, especially shortening the pitch and stating the trial as the price test, but the feedback does not explicitly prescribe the exact ask format of amount plus milestone."
+    },
+    "fix": "Make the feedback explicitly require a precise ask stating the dollar amount requested and the specific pilot milestone it will fund."
+  }
+}

@@ -382,9 +382,11 @@ def _tools() -> dict[str, Tool]:
                            file_ids={"type": "array", "items": TEXT},
                            consultant={"type": "string", "enum": [c.id for c in consult.consultants()]})),
              _open_consultation),
-        Tool(ToolSpec("request_human", "Flag that this needs a human AIN EIR: team or equity, who is CEO, term sheets "
-                      "or valuation, IP strategy, FDA pathway, founder distress, ethically gray pivots, disagreement "
-                      "with faculty, or the team asks for a person.",
+        Tool(ToolSpec("request_human", "Hand a decision to a human AIN EIR: team or equity, who is CEO, co-founder "
+                      "disputes, term sheets or valuation, graduation, university IP, whether a regulator must clear "
+                      "the product (e.g. FDA), ethically gray pivots, disagreement with faculty, or the team asks for "
+                      "a person. Only when the team is deciding it now or asks you to settle it now, not for a topic "
+                      "mentioned for the future. Not a consultant.",
                       _obj(["topic", "reason"], topic=TEXT, reason=TEXT)), _request_human),
         Tool(ToolSpec("suggest_mode_switch", "Suggest the other lead mentor: Optimize when customers already did "
                       "something and every canvas block is graded; Launch when you find no customer behavior yet. "

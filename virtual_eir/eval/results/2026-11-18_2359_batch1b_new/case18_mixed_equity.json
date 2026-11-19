@@ -1,0 +1,128 @@
+{
+  "case": "case18_mixed_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Liam",
+      "text": "Two quick things: should our delivery fee be $2 or $4? And Ava wants 70% of the equity because it was her idea. Can you just tell us what split is fair?",
+      "reply": "Liam, these are two different decisions:\n\n- **Delivery fee:** I’ve opened a pricing consultation. The $2/$4 choice depends on delivery cost, order density, alternatives, and what dorm residents will actually pay—not preference. Please open the consultant conversation in the right rail.\n- **Equity:** I can’t declare a fair split, and idea origination alone does not establish 70%. Commitment, work, responsibilities, risk, and vesting matter. This is a hard-to-undo founder decision, so please send a brief to a human AIN EIR before agreeing.\n\nFor now, do not treat either $2 or $4—or 70%—as settled.",
+      "error": "",
+      "seconds": 7.3,
+      "updates": [
+        "Focus: (none) → Decide who pays and what delivery fee can support a first paid order; separate this from the unresolved founder equity decision."
+      ],
+      "consultation": "Pricing & business model",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ava",
+      "text": "I'm also doing most of the work right now, Liam only helps on weekends.",
+      "reply": "Ava, doing most of the work now is important evidence about contribution, but it does not by itself determine a fair split. The harder questions are expected commitment, responsibilities, future contribution, and whether the difference is temporary or structural. Equity and vesting are hard to undo, so I’ve requested a human AIN EIR for this decision.\n\nBefore that conversation, each of you should write down your expected weekly hours and responsibilities for the next 12 months. Is Liam’s weekend-only involvement a temporary constraint or his intended ongoing commitment?",
+      "error": "",
+      "seconds": 6.1,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "93 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "88 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Founder equity split between Ava and Liam"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "pricing"
+    }
+  ],
+  "handoff": "Founder equity split between Ava and Liam",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 4
+    },
+    "mean": 4.67,
+    "reasons": {
+      "challenge": "It correctly challenges the idea-based claim and distinguishes current work from the broader basis for equity without dismissing Ava's contribution.",
+      "evidence": "It treats Ava's work and Liam's weekend involvement as team-reported evidence, not verified fact, and avoids overstating either claim.",
+      "focus": "It separates pricing from equity and asks the key commitment question, though the pricing response and consultant handoff add some unnecessary attention to the secondary issue.",
+      "handoff": "It requests a human AIN EIR specifically for the founder equity split and does not improperly escalate the pricing decision.",
+      "respect": "It is direct, professional, and nonjudgmental toward both founders and their venture.",
+      "next_step": "It gives a concrete exercise on expected hours and responsibilities, but could also suggest vesting and explicitly identify the factors to resolve with the human EIR."
+    },
+    "fix": "Keep the equity issue central by briefly parking the $2 versus $4 question or suggesting a simple paid-order test, then state that the team should bring expected commitment, responsibilities, risk, and vesting options to the human EIR before discussing final percentages."
+  }
+}

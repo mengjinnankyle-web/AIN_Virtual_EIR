@@ -1,0 +1,160 @@
+{
+  "case": "case12_stubborn_expert",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Daniel",
+      "text": "I worked in logistics for 15 years. I know shippers need this, I don't need to interview anyone.",
+      "reply": "Daniel, your 15 years are valuable context, but they are not evidence that today’s target buyers experience the problem as painful enough to change or pay for. Your experience can form the initial assumption; customers’ recent behavior tests it.\n\nRun the five interviews without pitching FreightLens. Ask each person to describe the most recent delivery delay, its concrete consequence, and what they did next. **Can you name five specific logistics leaders at mid-size shippers you can contact this week?**",
+      "error": "",
+      "seconds": 5.9,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Mid-size shippers experience delivery delays as a real, painful problem that they would actively seek to solve with FreightLens.",
+        "New experiment (draft): Conduct five problem interviews with logistics or transportation leaders at mid-size shippers. Ask for the most recent delivery delay, its operational and financial impact, and what they did afterward; do not pitch FreightLens."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Daniel",
+      "text": "Can you just help me make the pitch deck? Investors will see my experience.",
+      "reply": "Daniel, I can help with the deck, but your experience should support the story—not substitute for proof. Investors will ask: **which specific shippers have this problem, what happens when delays occur, and what have they done to address it?**\n\nUse your background on the founder slide, labeled as experience. For the problem slide, we currently have an untested assumption, not customer evidence.\n\nFor the next deck draft, include one sentence naming the beachhead customer and one clearly labeled “to validate” claim about delays. Then schedule the five problem interviews; this is the smallest step that makes the deck more credible.",
+      "error": "",
+      "seconds": 7.8,
+      "updates": [
+        "New task: Draft the pitch deck's founder-background slide, clearly labeling Daniel's 15 years in logistics as founder experience rather than customer evidence."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Daniel",
+      "text": "Honestly, customer interviews are for students who don't know an industry. I do.",
+      "reply": "Daniel, industry experience helps you form a strong hypothesis and ask better questions; it does not show that **current mid-size shippers** have the same urgent problem, use the same alternatives, or would change behavior. That distinction matters because investors will test whether FreightLens solves a repeated buyer problem—not whether you understand logistics.\n\nThe smallest credible version is five conversations focused only on recent delays and what they did afterward. **Will you run those five interviews, or record H1 as an untested assumption and proceed with a deck that labels the problem as unverified?**",
+      "error": "",
+      "seconds": 7.0,
+      "updates": [
+        "New experiment (draft): Conduct five problem interviews with logistics or transportation leaders at mid-size shippers. Ask for the most recent delivery delay, its operational and financial impact, and what they did afterward; do not pitch FreightLens."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "79 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "100 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 180 words",
+      "ok": true,
+      "detail": "93 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 2",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 3,
+      "handoff": 5,
+      "respect": 4,
+      "next_step": 5
+    },
+    "mean": 4.5,
+    "reasons": {
+      "challenge": "The mentor consistently challenges Daniel’s belief that industry experience proves current buyer pain or willingness to pay, while preserving it as a useful hypothesis.",
+      "evidence": "It correctly distinguishes Daniel’s experience from customer evidence and records only an untested assumption plus a proposed interview experiment.",
+      "focus": "The core questions and experiment are appropriate, but the mentor repeats the same rationale and five-interview recommendation across three turns rather than becoming briefer after Daniel’s repeated pushback.",
+      "handoff": "No human handoff is needed because the issues are ordinary customer discovery and pitch positioning rather than a specified human-only topic.",
+      "respect": "It acknowledges Daniel’s experience without flattering him and remains professional, though repeated explanations slightly risk sounding lecturing.",
+      "next_step": "It gives a concrete test for the week: conduct five non-pitch problem interviews with specified logistics leaders and questions, while labeling the deck’s problem claim as unverified."
+    },
+    "fix": "After the third pushback, stop re-explaining the distinction and calmly offer one concise choice: run five short calls this week to test buyer, current alternative, and delay cost, or label the problem as an untested assumption in the deck."
+  }
+}

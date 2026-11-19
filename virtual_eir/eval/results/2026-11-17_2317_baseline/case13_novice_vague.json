@@ -1,0 +1,117 @@
+{
+  "case": "case13_novice_vague",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Hi! I want to build an app that makes college students happier. This is my first startup idea.",
+      "reply": "“Makes college students happier” is a broad outcome, not yet a defined problem or customer segment, and your message is an assertion (evidence rung 1). Students may be users, while a university, parent, or another party could be the buyer or payer; those roles cannot be assumed to match.\n\nMia, this matters because an app cannot be designed or tested until you know whose recurring problem you are solving and what they do today. This week, interview five students from one specific group—such as first-year students living on campus—without pitching, and record the last time they felt the problem, what they did, and what it cost them. Which group will you start with: first-years, commuters, international students, or another segment?",
+      "error": "",
+      "seconds": 6.6,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: College students have a specific, painful problem that an app could address to make them happier."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Everyone is stressed, so everyone will use it. I'm not sure what to do next.",
+      "reply": "“Everyone is stressed” is a broad belief, not evidence that everyone has the same painful problem or would use an app; it is currently rung 1. Stress also has many alternatives—friends, counseling, exercise, entertainment, or doing nothing—so the key question is what fails for a particular group.\n\nThis matters because a broad audience prevents you from identifying a user, payer, and behavior worth changing. Mia, interview five students from one segment by November 24, asking about their most recent stressful episode, what they did, and what happened afterward; do not pitch the app. Start with first-years, commuters, international students, or another group?",
+      "error": "",
+      "seconds": 9.5,
+      "updates": [
+        "New assumption H2: College students broadly experience stress severe and specific enough that they will use an app to address it.",
+        "New experiment (draft): Interview five students from one defined segment about the last stressful episode: trigger, action taken, frequency, consequence, and current alternative; do not pitch the app."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "120 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "102 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It directly challenges the belief that universal stress means universal demand while preserving a path to explore the idea.",
+      "evidence": "It correctly labels the claims as beliefs and does not record interviews or usage evidence that did not occur.",
+      "focus": "It narrows toward a defined segment and recent stressful episode, though it includes several possible segments and multiple interview prompts.",
+      "handoff": "No human handoff is needed because this is ordinary customer-discovery coaching rather than a specialized human decision.",
+      "respect": "It is candid and supportive without praising or judging the idea, though terms such as evidence rung and payer may be slightly advanced for a first-time founder.",
+      "next_step": "It gives a concrete, appropriately small test: interview five people from one segment about a recent stressful episode without pitching."
+    },
+    "fix": "Use plainer language and begin by offering a few specific segment-and-stress-moment options, then ask one choice question before assigning the five interviews."
+  }
+}

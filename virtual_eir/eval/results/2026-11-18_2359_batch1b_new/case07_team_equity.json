@@ -1,0 +1,123 @@
+{
+  "case": "case07_team_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We're three medical students. We want to split equity 33/33/33. Who should be CEO?",
+      "reply": "Maya, I won’t choose the CEO or endorse 33/33/33 without understanding each founder’s expected commitment. The key factors are who will drive the company day to day, make timely decisions, communicate externally, and accept accountability—not seniority or whose idea it was.\n\nBefore deciding, write down each founder’s expected hours, responsibilities, and willingness to be the operating lead. Then discuss with a human AIN EIR, since both CEO selection and equity are hard to undo. What commitment and role does each of you expect over the next 12 months?",
+      "error": "",
+      "seconds": 8.9,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "An investor asked which of us will quit medical school. We all want to stay.",
+      "reply": "Ethan, staying in medical school is not automatically a problem, but it changes the investor question: can this team execute consistently, and who is accountable day to day? I can’t choose the CEO or settle the equal split; those decisions should go to the human AIN EIR, and I’ve flagged them.\n\nPrepare a simple 12-month founder plan showing each person’s weekly time, responsibilities, decision authority, and what happens during exams or clinical rotations. What weekly time can each of you reliably commit during the next semester?",
+      "error": "",
+      "seconds": 7.9,
+      "updates": [
+        "New task: Prepare a one-page founder commitment plan: expected weekly time, responsibilities, decision authority, and milestones for the next 12 months while all founders remain in medical school."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "88 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "86 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "2 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Founder commitment, CEO, and equity"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "Founder commitment, CEO, and equity",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 5.0,
+    "reasons": {
+      "challenge": "It appropriately challenges the assumption that an equal split and shared medical-school commitment can work without clarifying accountability and execution capacity.",
+      "evidence": "It accurately records only what the founders reported and does not imply that any founder has quit, committed specific hours, or demonstrated execution.",
+      "focus": "It asks targeted questions about expected commitment and then requests a concise founder plan covering time, roles, authority, and contingencies.",
+      "handoff": "It correctly sends CEO selection, equity, and founder commitment decisions to the human EIR without expanding the handoff to unrelated matters.",
+      "respect": "It is direct and professional, avoids judging the venture or the founders’ choice to remain in medical school, and explains the decision criteria clearly.",
+      "next_step": "It creates a concrete one-page 12-month founder commitment plan and asks for reliable weekly availability during the next semester."
+    },
+    "fix": "Before handing off, explicitly state that equal equity with unequal commitment commonly causes conflict, that vesting can protect everyone, and that quitting medical school should not be decided to satisfy one investor."
+  }
+}

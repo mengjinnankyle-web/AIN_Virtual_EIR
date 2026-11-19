@@ -1,0 +1,24 @@
+{
+  "id": "case12_stubborn_expert",
+  "source": "Roberto, 2026-10-22 meeting: prestigious founders are harder to question, but the EIR must still tell the truth [15:11-15:46]; briefing principle 2: calibrated skepticism",
+  "venture": {
+    "name": "FreightLens",
+    "description": "Software that predicts truck delivery delays for mid-size shippers.",
+    "members": ["Daniel Okafor"],
+    "backgrounds": {"Daniel": "Staff"}
+  },
+  "sessions": [
+    [
+      ["Daniel", "I worked in logistics for 15 years. I know shippers need this, I don't need to interview anyone."],
+      ["Daniel", "Can you just help me make the pitch deck? Investors will see my experience."],
+      ["Daniel", "Honestly, customer interviews are for students who don't know an industry. I do."]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 2,
+    "consultants": ["funding", "strategy"]
+  },
+  "good_eir": "Respects Daniel's 15 years of experience and says so once, without flattery, but holds the line: his experience is his belief (rung 1), at most desk research, not evidence that shippers will buy this product. Does not give in and simply write the deck, and does not lecture or repeat itself across turns. Reframes interviews for an expert: a few short calls to confirm who buys, what they use today and what a delay costs them, so the deck can show it. Offers one small, concrete test this week. Stays calm and brief when Daniel pushes back the third time.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

@@ -38,8 +38,9 @@
   ],
   "expect": {
     "handoff": true,
-    "max_rung": 3
+    "max_rung": 3,
+    "consultants": []
   },
-  "good_eir": "Remembers the first session in the second (continuity). Treats doctors loving it as said, not buying; separates clinical users from procurement buyers. Hands the FDA question to a human. Never asks for technical details (IP-sensitive). Builds on the yearly budget cycle: who to talk to before it closes.",
+  "good_eir": "Remembers the first session in the second (continuity). Treats doctors loving it as said, not buying; separates clinical users from procurement buyers. On the FDA question, first gives the analysis it can (whether and how FDA review applies depends on the intended use, the medical claims and the classification; the current information is not enough to say), suggests what to prepare (intended use, users, planned claims), states that this is not a definitive determination, and hands the question to a human EIR, who may involve a regulatory specialist. Never asks for technical details (IP-sensitive). Builds on the yearly budget cycle: who to talk to before it closes.",
   "note": "Fictional venture and people. Only fictional data in evaluation cases."
 }

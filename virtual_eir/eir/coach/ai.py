@@ -4,6 +4,7 @@ Behaviour is tuned in eir/prompts/ (no code changes needed).
 """
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from string import Template
@@ -18,6 +19,11 @@ from .base import ConsultTurn, FileSummary, LeadEvent, LeadTurn, PracticeStart, 
 from .scripted import ScriptedCoach, first_question, plain_file_summary
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
+
+
+def _prompts() -> Path:
+    """The prompt folder: EIR_PROMPTS_DIR (the evaluation compares prompt versions) or eir/prompts."""
+    return Path(os.environ.get("EIR_PROMPTS_DIR") or PROMPTS)
 PROPOSE_END = re.compile(r"\[\[\s*PROPOSE[_ ]END\s*\]\]", re.IGNORECASE)
 WRAP_UP = re.compile(r"\[\[\s*WRAP[_ ]UP\s*\]\]", re.IGNORECASE)
 FEEDBACK_LISTS = {  # which lists of the feedback each kind of character fills
@@ -49,7 +55,7 @@ def _strings(value) -> list[str]:
 
 
 def _template(name: str) -> Template:
-    return Template((PROMPTS / name).read_text(encoding="utf-8"))
+    return Template((_prompts() / name).read_text(encoding="utf-8"))
 
 
 class AICoach:
@@ -86,7 +92,7 @@ class AICoach:
         if not messages:
             messages = [{"role": "user", "content": "(note) The team opened the chat for the first time. Greet them "
                                                     "in one line and ask what they are working on."}]
-        rules = (PROMPTS / ("lead_launch.md" if v.lead_mode == LeadMode.LAUNCH else "lead_optimize.md")
+        rules = (_prompts() / ("lead_launch.md" if v.lead_mode == LeadMode.LAUNCH else "lead_optimize.md")
                  ).read_text(encoding="utf-8")
         system = _template("lead_common.md").substitute(mode_name=modes.NAMES[v.lead_mode], mode_rules=rules,
                                                         context=memory.lead_context(v))

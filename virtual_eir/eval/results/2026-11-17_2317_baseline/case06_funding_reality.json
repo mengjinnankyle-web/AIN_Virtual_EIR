@@ -1,0 +1,122 @@
+{
+  "case": "case06_funding_reality",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Ava",
+      "text": "We want to raise $1 million from angels to build the app. Investors will back us because we're passionate.",
+      "reply": "Ava, “investors will back us because we’re passionate” is a belief, not evidence of investor demand; passion does not show a painful customer problem, traction, or a milestone that $1 million would buy. Before discussing angels, identify who struggles, how they cope today, and whether they have acted or paid.\n\nAva and Marcus should interview 10 students without cars by November 24 about their last grocery trip—what they did, paid, and found difficult—without pitching CampusCart. Is your first segment all students without cars, or a narrower group such as first-year students living off campus?",
+      "error": "",
+      "seconds": 4.8,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Angels will invest $1 million in CampusCart because Ava and Marcus are passionate."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Marcus",
+      "text": "We don't have users yet, but we will after the money.",
+      "reply": "Marcus, having no users means the $1 million is not yet justified; “we will after the money” reverses the evidence sequence. You need to test whether students experience a painful problem before building an app, and early interviews can do that cheaply.\n\nThis matters because funding cannot substitute for proof that anyone needs CampusCart. Ava and Marcus should each interview five students without cars by November 24, asking about their most recent grocery trip: what they did, what it cost, how long it took, and what went wrong—without pitching. Record actions and amounts, not enthusiasm. Does your first segment mean all students without cars, or a narrower group such as off-campus students?",
+      "error": "",
+      "seconds": 12.4,
+      "updates": [
+        "New assumption H2: Students without cars have a real, painful grocery-access problem that CampusCart can solve.",
+        "New experiment (draft): Ava and Marcus each interview five students without cars (10 total) about their most recent grocery trip, asking what they did, time and money spent, and what went wrong; do not pitch CampusCart or ask whether they like it."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "94 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "112 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It directly challenges the unsupported claims about passion, funding, and future users while preserving a path to test the idea.",
+      "evidence": "It correctly distinguishes belief from evidence and asks for observed behavior, time, costs, and problems rather than enthusiasm or stated interest.",
+      "focus": "It offers a clear interview test but repeats the segmentation question and includes somewhat more explanation than necessary.",
+      "handoff": "No human handoff is needed because the issues are customer discovery and fundraising readiness, not specialized human-only matters.",
+      "respect": "It is candid and constructive without judging the venture or flattering the team.",
+      "next_step": "It assigns each founder five non-pitch interviews with a clear date, target participants, and evidence to record."
+    },
+    "fix": "After assigning the interview test, choose one narrow initial segment instead of repeatedly asking whether the team means all students without cars or a narrower group."
+  }
+}

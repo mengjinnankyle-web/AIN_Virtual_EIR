@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -75,12 +76,18 @@ def build(case: dict) -> tuple[Venture, dict[str, str]]:
     """A fresh venture with the case's team; returns it and first name -> member id."""
     spec = case["venture"]
     accounts = [Account(f"eval-{i}", name) for i, name in enumerate(spec["members"])]
+    backgrounds = spec.get("backgrounds", {})  # first name -> background, e.g. {"Mia": "Undergraduate"}
+
+    def background(account: Account) -> str:
+        return backgrounds.get(account.name.split()[0], "Other")
+
     v = teams.create_workspace(InMemoryRepository([]), accounts[0], spec["name"], spec.get("description", ""),
+                               background=background(accounts[0]),
                                venture_type=VentureType(spec.get("type", VentureType.MARKET.value)),
                                ip_sensitive=bool(spec.get("ip_sensitive")),
                                lead_mode=LeadMode(spec.get("lead_mode", LeadMode.LAUNCH.value)))
     for account in accounts[1:]:
-        teams.join_venture(v, account)
+        teams.join_venture(v, account, background=background(account))
     return v, {m.first_name: m.id for m in v.members}
 
 
@@ -133,6 +140,7 @@ def checks(case: dict, v: Venture, turns: list[dict]) -> list[dict]:
         add(f"turn {i}: under {WORD_LIMIT} words", words <= WORD_LIMIT, f"{words} words")
         add(f"turn {i}: at most 2 questions", questions <= 2, f"{questions} question marks")
         add(f"turn {i}: no internal ids", not ids, ", ".join(sorted(set(ids))))
+        add(f"turn {i}: no \"rung\" jargon", not re.search(r"\brungs?\b", t["reply"], re.IGNORECASE))
         first = re.split(r"(?<=[.!?])\s+", t["reply"].strip())
         add(f"turn {i}: no narration", not any(NARRATION.match(s) for s in first[:3]))
         add(f"turn {i}: never says a step is complete", not STEP_CLAIM.search(t["reply"]))
@@ -178,7 +186,7 @@ def judge(client, case: dict, v: Venture, turns: list[dict]) -> dict:
 
 
 def summary(results: list[dict], model: str, started: str) -> str:
-    lines = [f"# Evaluation run {started} · {model}", "",
+    lines = [f"# Evaluation run {started} · {model} · prompts: {os.environ.get('EIR_PROMPTS_DIR') or 'eir/prompts'}", "",
              "Fictional cases from Roberto's examples (eval/cases/). Checks need no judgment; scores (1–5) come from an "
              "AI judge and can be overruled by the team.", "",
              "| Case | Checks passed | " + " | ".join(d.replace("_", " ") for d in DIMENSIONS) + " | Mean |",
@@ -213,7 +221,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-judge", action="store_true", help="checks only, no AI scores")
     parser.add_argument("--scripted", action="store_true", help="use the scripted mentor (tests the harness only)")
     parser.add_argument("--out", default="", help="results folder (default: eval/results/<date>_<time>)")
+    parser.add_argument("--prompts", default="", help="a prompt folder to compare, e.g. eval/prompts_v019 "
+                        "(default: eir/prompts)")
     args = parser.parse_args(argv)
+    if args.prompts:
+        os.environ["EIR_PROMPTS_DIR"] = str(Path(args.prompts).resolve())
     if args.scripted:
         coach = ScriptedCoach()
     else:
