@@ -13,17 +13,39 @@ import streamlit as st
 from eir.models import (EIR, SYSTEM, Conclusion, ExperimentStatus, HypothesisStatus, Importance, LeadMode, Rung,
                         Venture)
 
-AVATAR_COLORS = ("#216451", "#3b5b92", "#9a5b2e", "#7a4a8c", "#2f7f86")
-MENTOR_COLORS = {LeadMode.LAUNCH: "#1f2d2a", LeadMode.OPTIMIZE: "#2f4f7a"}
+AVATAR_COLORS = ("#001E5F", "#405e9a", "#6b84b9", "#526783", "#8a6b53")
+MENTOR_COLORS = {LeadMode.LAUNCH: "#405e9a", LeadMode.OPTIMIZE: "#001E5F"}
 
 
-def inject_css() -> None:
-    st.markdown(f"<style>{_css()}</style>", unsafe_allow_html=True)
+def inject_css(route: str = "") -> None:
+    # Style-only HTML is mounted outside the content tree. It does not get
+    # replaced by a project card or disappear when the route changes.
+    st.html(f"<style>{_css()}</style>")
+    changed = st.session_state.get("_styled_route", route) != route
+    st.session_state["_styled_route"] = route
+    transition = ".stApp [data-stale='true']{visibility:hidden} " if changed else ""
+    st.html("<style>" + transition + "</style>")
+    # The project menu is portalled outside the scrolling page. Keep its
+    # presentation within the visible area below the fixed brand banner.
+    script = Path(__file__).with_name("menu_positioning.js")
+    with st.container(key="menu_positioning"):
+        st.html("<script>" + _read_ui_asset(str(script), script.stat().st_mtime_ns,
+                                          script.stat().st_size) + "</script>",
+                unsafe_allow_javascript=True)
 
 
-@lru_cache
+@lru_cache(maxsize=16)
+def _read_ui_asset(path: str, modified_ns: int, size: int) -> str:
+    return Path(path).read_text(encoding="utf-8")
+
+
 def _css() -> str:
-    return (Path(__file__).parent / "theme.css").read_text(encoding="utf-8")
+    root = Path(__file__).parent
+    paths = [root / name for name in ("theme.css", "lobby.css", "workspace.css")]
+    fonts = root.parent / "static/fonts/fonts.css"
+    if fonts.exists():
+        paths.insert(0, fonts)
+    return "\n".join(_read_ui_asset(str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in paths)
 
 
 @lru_cache
@@ -41,12 +63,17 @@ def mentor_avatar(mode: LeadMode | None) -> str:
 
 
 def consultant_avatar(initials: str, color: str) -> str:
-    return _avatar_svg(initials, color)
+    return _avatar_svg(initials, {"P": "#001E5F", "S": "#405e9a", "F": "#6b84b9"}.get(initials, color))
 
 
 def character_avatar(spec) -> str:
     """A practice character's badge (eir.practice.CharacterSpec)."""
-    return _avatar_svg(spec.initials, spec.color)
+    return _avatar_svg(spec.initials, character_color(spec))
+
+
+def character_color(spec) -> str:
+    """Presentation palette, independent of practice behavior and stored data."""
+    return {"customer": "#001E5F", "judge": "#405e9a", "challenger": "#6b84b9"}.get(spec.id, "#405e9a")
 
 
 def score_bars(spec, feedback) -> str:

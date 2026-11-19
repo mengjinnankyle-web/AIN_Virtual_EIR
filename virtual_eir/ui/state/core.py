@@ -48,7 +48,12 @@ class PageContext:
     files: FileStore  # project files (the venture record keeps only names, versions and summaries)
 
     def save(self) -> None:
-        self.repo.save(self.venture)
+        try:
+            self.repo.save(self.venture)
+        except KeyError:
+            leave_venture()
+            flash("info", "This project is no longer available.", "projects")
+            st.rerun()
 
 
 def app_state() -> AppState:
@@ -73,9 +78,7 @@ def repo() -> VentureRepository:
             st.session_state["repo"] = InMemoryRepository(demo_ventures())
         else:
             r = JsonFileRepository(DATA_DIR)
-            if not r.list():
-                for v in demo_ventures():
-                    r.save(v)
+            r.initialize(demo_ventures())
             st.session_state["repo"] = r
     return st.session_state["repo"]
 
@@ -136,7 +139,12 @@ def context() -> PageContext | None:
     s, acc = app_state(), account()
     if acc is None or not s.venture_id:
         return None
-    v = repo().get(s.venture_id)
+    try:
+        v = repo().get(s.venture_id)
+    except KeyError:
+        _leave(s)
+        flash("info", "This project is no longer available.", "projects")
+        return None
     if not access.can_open(acc, v):
         s.venture_id = None
         return None
@@ -303,8 +311,8 @@ def reset() -> None:
     """Back to the demo data: removes the saved ventures and their project files (file storage), and the session."""
     if _storage() != "memory":
         if DATA_DIR.exists():
-            for f in DATA_DIR.glob("*.json"):
-                f.unlink()
+            for f in list(DATA_DIR.glob("*.json")) + list(DATA_DIR.glob("*.deleted")) + [DATA_DIR / ".initialized"]:
+                f.unlink(missing_ok=True)
         if FILES_DIR.exists():
             for folder in FILES_DIR.iterdir():  # one folder per venture
                 if folder.is_dir():

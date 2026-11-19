@@ -707,6 +707,7 @@ class Venture:
     day_summaries: list[DaySummary] = field(default_factory=list)
     files: list[ProjectFile] = field(default_factory=list)  # project files: names, versions and summaries only
     rehearsals: list[Rehearsal] = field(default_factory=list)  # practice sessions: the team's own
+    owner_account_id: str = ""  # stable account identity; never inferred from member order after migration
     schema: int = 1  # data version; eir/migrate.py upgrades older data on load
 
     # ---- lookups ----

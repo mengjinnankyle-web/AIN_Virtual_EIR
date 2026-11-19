@@ -2,9 +2,7 @@
 system's recommendation); and explicit invitation acceptance."""
 from __future__ import annotations
 
-import base64
 from html import escape
-from pathlib import Path
 
 import streamlit as st
 
@@ -15,21 +13,10 @@ from ui.components import chip, chips, md
 
 
 def render(account: access.Account) -> None:
-    css = (Path(__file__).parent / "lobby.css").read_text(encoding="utf-8")
-    logo = base64.b64encode((Path(__file__).parent / "assets/login/rochester-logo.png").read_bytes()).decode("ascii")
-    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
     with st.container(key="projects_page"):
-        with st.container(key="projects_header"):
-            brand, profile = st.columns([8, 1], vertical_alignment="center")
-            brand.markdown(
-                '<div class="projects-brand">'
-                f'<img src="data:image/png;base64,{logo}" alt="University of Rochester">'
-                '<div><strong>AIN Center</strong><span>Virtual Entrepreneur in Residence</span></div></div>',
-                unsafe_allow_html=True)
-            with profile.popover("".join(part[0] for part in account.name.split()[:2]), width="stretch"):
-                st.write(account.name)
-                st.button("Sign out", icon=":material/logout:", on_click=state.sign_out)
         with st.container(key="projects_content"):
+            if notice := state.pop_flash("projects"):
+                getattr(st, notice[0])(notice[1])
             heading, action = st.columns([4, 1], vertical_alignment="center")
             heading.markdown('<div class="projects-accent"></div><h1>My Projects</h1>'
                              '<p class="projects-subtitle">Manage your Virtual EIR projects, get tailored guidance, '
@@ -52,9 +39,17 @@ def render(account: access.Account) -> None:
             for offset in range(0, len(visible), 2):
                 for col, v in zip(st.columns(2, gap="medium"), visible[offset:offset + 2]):
                     with col, st.container(border=True, key=f"project_card_{v.id}"):
-                        st.markdown('<div class="project-card-heading">'
-                                    f'<h2>{escape(v.name)}</h2>'
-                                    '</div>', unsafe_allow_html=True)
+                        title_col, options_col = st.columns([6, 1])
+                        title_col.markdown('<div class="project-card-heading">'
+                                           f'<h2>{escape(v.name)}</h2></div>', unsafe_allow_html=True)
+                        if access.is_owner(account, v):
+                            with options_col.popover("", icon=":material/more_horiz:",
+                                                     help="Project options", key=f"project_options_{v.id}", on_change="rerun"):
+                                st.button("Delete project", key=f"delete_project_{v.id}",
+                                          icon=":material/delete:", on_click=_open_delete,
+                                          args=(v.id,))
+                        owner = v.member_for_account(v.owner_account_id) if v.owner_account_id else None
+                        st.caption(f"Owner: {owner.name}" if owner else "Owner: not assigned")
                         st.markdown(f'<p class="project-description">{escape(v.description or "Project description can be added later.")}</p>',
                                     unsafe_allow_html=True)
                         chips(chip(modes.NAMES[v.lead_mode], "ok"))
@@ -69,6 +64,45 @@ def render(account: access.Account) -> None:
                 _join_form(account)
     if state.dialog() == "create_project":
         _project_dialog(account)
+    elif state.dialog().startswith("delete_project:"):
+        _delete_project_dialog(account, state.dialog().split(":", 1)[1])
+
+
+def _open_delete(venture_id: str) -> None:
+    st.session_state[f"project_options_{venture_id}"] = False
+    state.open_dialog(f"delete_project:{venture_id}")
+
+
+@st.dialog("Delete project", width="medium", on_dismiss=state.close_dialog)
+def _delete_project_dialog(account: access.Account, venture_id: str) -> None:
+    try:
+        v = state.repo().get(venture_id)
+    except KeyError:
+        state.close_dialog()
+        st.rerun()
+    if not access.is_owner(account, v):
+        st.error("Only the project owner can delete this project.")
+        return
+    with st.container(key="delete_project_confirmation"):
+        st.write(f"Permanently delete **{md(v.name)}**?")
+        st.warning("This deletes the project, conversations, plans, practice records and uploaded files for all "
+                   "members. It cannot be undone.")
+        confirmation = st.text_input("Type the project name to confirm", key=f"delete_name_{venture_id}")
+        cancel, delete = st.columns(2)
+        if cancel.button("Cancel", width="stretch"):
+            state.close_dialog()
+            st.rerun()
+        if delete.button("Delete permanently", type="primary", disabled=confirmation != v.name,
+                         key=f"confirm_delete_{venture_id}", width="stretch"):
+            try:
+                teams.delete_workspace(state.repo(), state.filestore(), account, venture_id, confirmation)
+            except (PermissionError, ValueError, OSError, KeyError):
+                st.error("Deletion could not finish. Refresh the project list and try again. "
+                         "If cleanup partially completed, some uploaded files may already be removed.")
+                return
+            state.close_dialog()
+            state.flash("success", "Project deleted.", "projects")
+            st.rerun()
 
 
 @st.dialog("New Project", width="large", on_dismiss=state.close_dialog)

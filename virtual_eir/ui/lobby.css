@@ -4,13 +4,6 @@
 .stApp:has(.st-key-projects_page) [data-testid="stHeader"] { display: none; }
 .stApp:has(.st-key-projects_page) [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 0; }
 .st-key-projects_page { min-height: 100svh; gap: 0; background: linear-gradient(160deg, #f7f9fd 75%, #edf2fa 75%, #f5f8fc 90%); }
-.st-key-projects_header { background: #001E5F; padding: 12px clamp(24px, 3.5vw, 64px); }
-.projects-brand { display: flex; gap: 24px; align-items: center; color: white; }
-.projects-brand img { width: 160px; height: auto; filter: grayscale(1) invert(1); mix-blend-mode: screen; }
-.projects-brand > div { border-left: 1px solid #9aaac8; padding-left: 24px; }
-.projects-brand strong { display: block; font-size: 18px; line-height: 1.2; }
-.projects-brand span { display: block; font-size: 12px; opacity: .9; }
-.st-key-projects_header [data-testid="stPopover"] button { background: #fff; color: #001E5F; border: none; border-radius: 24px; min-height: 34px; }
 .st-key-projects_content { max-width: 1440px; width: 100%; margin: 0 auto; padding: 32px clamp(24px, 3.5vw, 64px) 48px; gap: 24px; }
 .projects-accent { width: 46px; height: 4px; background: #ffd326; border-radius: 4px; margin-bottom: 8px; }
 .st-key-projects_content h1 { color: #001E5F; font-size: 30px; line-height: 1.2; padding: 0; margin: 0 0 6px; }
@@ -32,14 +25,6 @@
 [class*="st-key-project_card_"] button p { font-size: 13px; }
 .st-key-projects_content h1 a, .st-key-projects_content h2 a { display: none; }
 @media(max-width: 760px) {
-  .st-key-projects_header > [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; }
-  .st-key-projects_header [data-testid="stColumn"]:first-child { width: 78%; flex: 1; }
-  .st-key-projects_header [data-testid="stColumn"]:last-child { width: 65px; flex: none; }
-  .projects-brand { gap: 12px; }
-  .projects-brand img { width: 115px; }
-  .projects-brand > div { padding-left: 12px; }
-  .projects-brand strong { font-size: 15px; }
-  .projects-brand span { font-size: 10px; }
   .st-key-projects_content { padding: 24px 20px; }
   .st-key-projects_content h1 { font-size: 27px; }
   .project-card-heading h2 { font-size: 19px; }
@@ -133,4 +118,30 @@
 .st-key-projects_content [data-testid="stExpander"] [data-testid="stCaptionContainer"] p { color: #65738c; }
 .st-key-projects_content [data-testid="stExpander"] [data-testid="stTextInputRootElement"]:focus-within {
   border-color: #001E5F; box-shadow: 0 0 0 2px #001e5f14;
+}
+
+/* Project ownership and destructive-action controls. */
+[class*="st-key-project_card_"] [data-testid="stPopover"] button { background: transparent; color: #001E5F; border: none; }
+.st-key-delete_project_confirmation button[kind="primary"] { background: #b42318; border-color: #b42318; color: white; }
+.st-key-delete_project_confirmation button[kind="primary"]:disabled { opacity: .45; }
+
+[data-testid="stDialog"]:has(.st-key-delete_project_confirmation) > div { background: white; border: 1px solid #d5ddeb; border-radius: 16px; }
+[data-testid="stDialog"]:has(.st-key-delete_project_confirmation) h2 p { color: #001E5F; font-size: 24px; }
+.st-key-delete_project_confirmation [data-testid="stTextInputRootElement"] { background: white; border: 1px solid #cbd6e7; border-radius: 8px; }
+.st-key-delete_project_confirmation input { color: #001E5F; }
+.st-key-delete_project_confirmation button[kind="secondary"] { background: white; color: #001E5F; border-color: #cbd6e7; }
+
+/* Project action menus render in a portal, outside the project card. */
+[data-testid="stPopoverBody"]:has([class*="st-key-delete_project_"]) {
+  background: #fff; border: 1px solid #d5ddeb; border-radius: 12px;
+  box-shadow: 0 8px 28px #001e5f14;
+}
+[class*="st-key-delete_project_"] [data-testid="stButton"] button[kind="secondary"] {
+  background: #fff; color: #001E5F; border: 1px solid #cbd6e7; border-radius: 8px;
+}
+[class*="st-key-delete_project_"] [data-testid="stButton"] button[kind="secondary"]:hover {
+  background: #e9f2ff; color: #001E5F; border-color: #aabedc;
+}
+[class*="st-key-delete_project_"] [data-testid="stButton"] button[kind="secondary"]:focus-visible {
+  background: #e9f2ff; outline: 2px solid #001E5F; outline-offset: 2px;
 }

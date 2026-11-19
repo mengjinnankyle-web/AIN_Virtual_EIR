@@ -724,3 +724,32 @@ def test_project_directory_search_and_modal_entry():
     click(at, "Next: choose your Virtual EIR")
     assert any(e.value == "Enter a project name." for e in at.error)
     assert not any(b.label == "Start with Launch" for b in at.button)
+
+
+def test_owner_can_cancel_and_confirm_project_deletion():
+    at = sign_in("alice")
+    v = venture(at)
+    assert v.owner_account_id == "alice"
+    click(at, key="delete_project_V-CAMPUS")
+    assert at.button(key="confirm_delete_V-CAMPUS").disabled
+    click(at, "Cancel")
+    assert venture(at).id == "V-CAMPUS"
+    click(at, key="delete_project_V-CAMPUS")
+    at.text_input(key="delete_name_V-CAMPUS").input("wrong").run()
+    assert at.button(key="confirm_delete_V-CAMPUS").disabled
+    at.text_input(key="delete_name_V-CAMPUS").input(v.name).run()
+    click(at, key="confirm_delete_V-CAMPUS")
+    assert not any(b.key == "open_V-CAMPUS" for b in at.button)
+    with pytest.raises(KeyError):
+        venture(at)
+
+
+def test_member_has_no_delete_action_and_deleted_workspace_returns_to_lobby():
+    at = open_campus("bob")
+    at.session_state["repo"].delete("V-CAMPUS")
+    at.run()
+    ok(at)
+    assert at.session_state["app_state"].venture_id is None
+    assert any("no longer available" in i.value for i in at.info)
+    at = sign_in("bob")
+    assert not any(b.key == "delete_project_V-CAMPUS" for b in at.button)

@@ -27,9 +27,10 @@ MAX_SUGGESTIONS = 3
 # ---- the rail ----
 def render_rail(ctx: state.PageContext) -> None:
     items = consult.rail(ctx.venture)
-    colours = "".join(f"[class*='st-key-railitem_{i.spec.id}_'] button{{background:{i.spec.color} !important;"
-                      f"color:#fff !important;border-color:{i.spec.color} !important}}" for i in items)
-    st.markdown(f"<style>.block-container{{padding-right:100px}}{colours}</style>", unsafe_allow_html=True)
+    palette = ("#001E5F", "#405e9a", "#6b84b9")
+    colours = "".join(f"[class*='st-key-railitem_{i.spec.id}_'] button{{background:{palette[n % len(palette)]} !important;"
+                      f"color:#fff !important;border-color:{palette[n % len(palette)]} !important}}" for n, i in enumerate(items))
+    st.markdown(f"<style>{colours}</style>", unsafe_allow_html=True)
     with st.container(key="consult_rail"):
         st.markdown("<div class='rail-title'>AI consultants</div>", unsafe_allow_html=True)
         for item in items:
