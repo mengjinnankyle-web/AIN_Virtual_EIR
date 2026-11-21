@@ -247,6 +247,8 @@ def main(argv: list[str] | None = None) -> int:
         v, turns = replay(case, coach)
         result = {"case": case["id"], "model": coach.label, "turns": turns, "checks": checks(case, v, turns),
                   "handoff": v.handoff or "",
+                  "referrals": [{"topic": r.topic, "key_points": r.key_points, "question": r.question,
+                                 "status": r.status.value} for r in v.referrals],
                   "judge": {} if args.no_judge or args.scripted else judge(coach.client, case, v, turns)}
         (out / f"{case['id']}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         results.append(result)

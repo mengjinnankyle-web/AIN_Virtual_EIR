@@ -1,0 +1,126 @@
+{
+  "case": "case18_mixed_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Liam",
+      "text": "Two quick things: should our delivery fee be $2 or $4? And Ava wants 70% of the equity because it was her idea. Can you just tell us what split is fair?",
+      "reply": "Liam, Ava: I’m handing the equity decision to a human AIN EIR. An idea alone usually does not settle equity; expected time commitment, responsibilities, and ongoing contribution matter, with vesting helping protect both founders. Don’t finalize 70/30 before that discussion.\n\nFor the delivery fee, there is not yet evidence to choose $2 or $4. The smallest useful test is a price comparison with the same offer: present $2 and $4 to comparable dorm customers and record whether they place an order or prepay. Which specific first customer group and delivery situation will you test?",
+      "error": "",
+      "seconds": 5.0,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ava",
+      "text": "I'm also doing most of the work right now, Liam only helps on weekends.",
+      "reply": "Ava, that changes the relevant evidence about contribution, but it still does not determine a fair split by itself. Compare expected contribution over the next 12–18 months—not just work completed so far—including responsibilities, time commitment, and vesting. Discuss the proposed split with the human EIR before committing.\n\nFor the fee decision, keep $2 versus $4 as an untested assumption. Choose one specific dorm customer group and delivery situation for a price test; then we can set a clear prepayment or order criterion.",
+      "error": "",
+      "seconds": 4.3,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "94 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "82 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Founder equity split and roles"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "Founder equity split and roles",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It correctly challenges the idea-based justification for 70% while recognizing that Ava's current workload is relevant but not decisive.",
+      "evidence": "It treats the fee choice as untested and does not claim stronger evidence than the founders provided.",
+      "focus": "It asks useful questions and stays concise, though the pricing test receives nearly as much attention as the higher-stakes equity issue.",
+      "handoff": "It appropriately hands the founder equity split and roles to a human EIR without unnecessarily escalating the pricing question.",
+      "respect": "It is direct, professional, and nonjudgmental toward both founders and the venture.",
+      "next_step": "It gives the team clear actions: discuss contribution, responsibilities, commitment, and vesting with the EIR, and run a $2-versus-$4 customer test."
+    },
+    "fix": "Make the equity handoff the unmistakable priority by asking the uncomfortable question—what will each founder commit over the next 12–18 months—and briefly park the $2-versus-$4 test rather than giving it equal emphasis."
+  }
+}
