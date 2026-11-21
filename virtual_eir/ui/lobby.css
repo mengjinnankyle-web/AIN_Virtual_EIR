@@ -39,7 +39,7 @@
 [class*="st-key-project_card_"] button:hover { background: #123775; border-color: #123775; color: white; }
 .st-key-projects_content [data-testid="stExpander"] { border-color: #d5ddeb; border-radius: 10px; background: #fff; }
 .st-key-projects_content [data-testid="stExpander"] summary { color: #001E5F; font-size: 14px; }
-[data-testid="stDialog"]:has(.project-steps) [role="dialog"] { width: min(760px, calc(100vw - 32px)); max-width: 760px; background: #fff; border: 1px solid #e1e7f0; border-radius: 18px; box-shadow: 0 20px 70px #001e5f26; }
+[data-testid="stDialog"]:has(.project-steps) [role="dialog"] { max-width: 760px; background: #fff; border: 1px solid #e1e7f0; border-radius: 18px; box-shadow: 0 20px 70px #001e5f26; }
 [data-testid="stDialog"]:has(.project-steps) h2 { color: #001E5F; font-size: 26px; }
 [data-testid="stDialog"]:has(.project-steps) h4 { color: #001E5F; font-size: 20px; }
 [data-testid="stDialog"]:has(.project-steps) h4 a { display: none; }

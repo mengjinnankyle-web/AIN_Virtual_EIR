@@ -124,9 +124,6 @@ body:has(.st-key-projects_page) :is(p,h1,h2,h3,h4,h5,h6,input,textarea,button,se
 }
 .st-key-ov_focus h3, .st-key-ov_start h3 { color: var(--ink); }
 .src.team { background: #f0f1f4; color: #5a6375; }
-.src.eir, .chip.ai { background: #edf1f9; color: #405e9a; }
-.ov-step.now { background: #001e5f; }
-.ov-draft { color: #405e9a; }
 .st-key-ov_add [data-testid="stFileUploaderDropzone"] { border: 1px dashed #a6b6d0; background: #f7f8fb; }
 .st-key-ov_saved, .st-key-practice_wrapped { background: #f1f4fa; }
 [class*="st-key-ap_assumption_"], [class*="st-key-exp_"], [class*="st-key-task_"],

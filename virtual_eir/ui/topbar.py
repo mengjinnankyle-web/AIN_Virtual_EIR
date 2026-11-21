@@ -9,8 +9,6 @@ from eir import modes
 from ui import menu, state
 from ui.pages import PAGES
 
-ICONS = {p.title: p.icon for p in PAGES}
-
 
 def render(ctx: state.PageContext) -> None:
     v = ctx.venture

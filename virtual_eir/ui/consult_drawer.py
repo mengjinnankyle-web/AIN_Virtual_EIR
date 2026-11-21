@@ -17,7 +17,7 @@ import streamlit as st
 from eir import actions, consult
 from eir.models import CONSULTANT, Consultation, ConsultationStatus, ConsultationSummary, Message
 from ui import state
-from ui.components import avatar, consultant_avatar, md, when
+from ui.components import avatar, consultant_avatar, consultant_color, md, when
 
 STATE_HELP = {"unused": "not used yet: click to ask your Virtual EIR to bring them in", "open": "in progress",
               "done": "done: click to see the summary"}
@@ -27,10 +27,12 @@ MAX_SUGGESTIONS = 3
 # ---- the rail ----
 def render_rail(ctx: state.PageContext) -> None:
     items = consult.rail(ctx.venture)
-    palette = ("#001E5F", "#405e9a", "#6b84b9")
-    colours = "".join(f"[class*='st-key-railitem_{i.spec.id}_'] button{{background:{palette[n % len(palette)]} !important;"
-                      f"color:#fff !important;border-color:{palette[n % len(palette)]} !important}}" for n, i in enumerate(items))
-    st.markdown(f"<style>{colours}</style>", unsafe_allow_html=True)
+    colours = []
+    for item in items:
+        color = consultant_color(item.spec.initials, item.spec.color)
+        colours.append(f"[class*='st-key-railitem_{item.spec.id}_'] button{{background:{color} !important;"
+                       f"color:#fff !important;border-color:{color} !important}}")
+    st.markdown(f"<style>{''.join(colours)}</style>", unsafe_allow_html=True)
     with st.container(key="consult_rail"):
         st.markdown("<div class='rail-title'>AI consultants</div>", unsafe_allow_html=True)
         for item in items:

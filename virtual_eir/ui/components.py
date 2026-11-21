@@ -62,8 +62,12 @@ def mentor_avatar(mode: LeadMode | None) -> str:
     return _avatar_svg("EIR", MENTOR_COLORS[mode or LeadMode.LAUNCH])
 
 
+def consultant_color(initials: str, color: str) -> str:
+    return {"P": "#001E5F", "S": "#405e9a", "F": "#6b84b9"}.get(initials, color)
+
+
 def consultant_avatar(initials: str, color: str) -> str:
-    return _avatar_svg(initials, {"P": "#001E5F", "S": "#405e9a", "F": "#6b84b9"}.get(initials, color))
+    return _avatar_svg(initials, consultant_color(initials, color))
 
 
 def character_avatar(spec) -> str:
