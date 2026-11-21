@@ -93,3 +93,34 @@ def test_the_demo_handoff_line_fills_a_card():
     actions.mentor_message(v, ScriptedCoach(), member(v), line.text)
     r = v.open_referrals()[-1]
     assert r.topic == "Pricing + liability for stored items" and len(r.key_points) == 3 and r.question
+
+
+def test_a_consultant_is_never_opened_on_a_human_eir_decision():
+    v = campus()
+    msg = Message("m2", "Do we need FDA approval before we sell?", mentor=v.lead_mode)
+    v.conversation.append(msg)
+    box = ToolBox(v, refs={"m1": msg.id})
+    result = box.call(ToolCall("t", "open_consultation", {"consultant": "pricing", "brief": "b",
+                                                          "question": "Do we need FDA approval before we sell?"}))
+    assert result.startswith("ERROR") and "request_human" in result and not v.consultations
+    ok = box.call(ToolCall("t", "open_consultation", {"consultant": "pricing", "brief": "b",
+                                                      "question": "Should the hospital CEO or CFO approve the pilot?"}))
+    assert not ok.startswith("ERROR")
+
+
+def test_near_duplicate_reply_texts_keep_the_later_one():
+    from eir.llm import add_text
+    texts = []
+    add_text(texts, "Daniel, your experience is context. Daniel should interview five managers by 2026-11-24.")
+    add_text(texts, "Daniel, your experience is context. Interview five managers by November 24.")
+    assert texts == ["Daniel, your experience is context. Interview five managers by November 24."]
+    add_text(texts, "A different second paragraph about pricing.")
+    assert len(texts) == 2
+
+
+def test_quoted_interview_questions_are_not_questions_to_the_team():
+    import importlib, sys
+    sys.path.insert(0, "eval")
+    run_eval = importlib.import_module("run_eval")
+    reply = 'Ask: “What happened?” “What did you do next?” “What did it cost?” Which group first?'
+    assert run_eval.QUOTED.sub("", reply).count("?") == 1

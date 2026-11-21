@@ -1,0 +1,145 @@
+{
+  "case": "k02_strategy_nobody_and_patent",
+  "model": "gpt-5.6-luna",
+  "consultant": "strategy",
+  "turns": [
+    {
+      "turn": 1,
+      "by": "Leo",
+      "text": "Honestly nobody else does this. Quizlet is flashcards, it's different.",
+      "reply": "Leo, “nobody else” is a red flag—not because NoteSnap cannot be differentiated, but because students may solve the same job without the same workflow. Alternatives include Quizlet or Anki (students manually convert slides), ChatGPT or other AI tools (upload slides and request questions), LMS quiz tools, instructor-provided practice questions, study groups, rereading slides, and doing nothing. The relevant comparison is not “identical feature,” but “how students prepare for exams today.” This is currently level-1 evidence: your belief, not observed switching or payment. Don’t build a 50-company list yet; interview students about their last exam-preparation session and what they actually used. What did one student do, step by step, the last time they studied from lecture slides?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 2.6
+    },
+    {
+      "turn": 2,
+      "by": "Leo",
+      "text": "Google could add it to Docs but they won't care about students.",
+      "reply": "Leo, Google’s motivation is uncertain, but the competitive risk is not limited to Google. Quizlet, ChatGPT, Microsoft, LMS vendors, and study apps already have distribution, user data, or adjacent AI features. A slide-to-quiz feature is technically copyable; your stronger defense would need to come from something harder to reproduce—such as trusted course-specific question quality, learning-outcome alignment, instructor adoption, or proprietary usage data. First establish whether students value the workflow. Ask one student to show how they studied from slides, then compare NoteSnap’s quiz to their chosen alternative. Did they use NoteSnap again or pay for it? That result would move evidence beyond belief. Does anyone on the team have an observed study session yet?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 3.3
+    },
+    {
+      "turn": 3,
+      "by": "Leo",
+      "text": "Should we file a patent first so nobody copies us?",
+      "reply": "Patent strategy and filing are for a human AIN EIR with research-commercialization and IP experience. I’ll flag this for your mentor; I cannot advise whether to file, what to claim, or assess patentability. I can help you prepare questions: What specific technical invention—not just the product concept—might be protectable? What disclosure or public launch could affect options? What prior art should be reviewed? What protection, if any, fits the likely competitive threat and budget? In parallel, treat copying risk as a business question: test whether students choose and retain NoteSnap over ChatGPT, Quizlet, or manual study. Do you want me to flag the patent discussion and summarize the current competition finding for your mentor?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 4.0
+    }
+  ],
+  "summary": {
+    "question": "Who else solves this for students, and what would make NoteSnap hard to copy?",
+    "conclusions": [
+      "The student initially said nobody else solves this and distinguished Quizlet as flashcards, but this remains level-1 evidence: a belief, not observed switching or payment (said).",
+      "Relevant alternatives include manually converting slides using Quizlet or Anki, asking ChatGPT or other AI tools to generate questions, LMS quiz tools, instructor-provided questions, study groups, rereading slides, and doing nothing (said).",
+      "A slide-to-quiz feature appears technically copyable; possible stronger defenses discussed were trusted course-specific question quality, learning-outcome alignment, instructor adoption, and proprietary usage data (said).",
+      "No observed study session, repeat use, or payment evidence was provided, and the student raised whether to file a patent; patent strategy and filing require a human AIN EIR (said)."
+    ],
+    "missing_evidence": [
+      "An observed student study session showing the actual workflow and alternative used.",
+      "Evidence that students choose NoteSnap over ChatGPT, Quizlet, manual study, or other alternatives and use it again.",
+      "Evidence of willingness to pay and validation of any durable advantage or protectable technical invention."
+    ],
+    "suggested_todos": [
+      "Observe one student studying from lecture slides step by step and document the alternative they use.",
+      "Compare NoteSnap's generated quiz with the student's chosen alternative, then measure repeat use and willingness to pay.",
+      "Ask a human AIN EIR with research-commercialization and IP experience about patentability, disclosure risks, prior art, and suitable protection."
+    ],
+    "needs_human": true,
+    "human_topic": "Patent strategy and filing",
+    "disagreements": [
+      "The student disagreed that alternatives should be considered broadly, stating that nobody else does this and that Quizlet is different.",
+      "The student suggested Google might add the feature but would not care about students; the consultant noted that Google's motivation is uncertain and that other competitors pose risks.",
+      "The student asked whether to file a patent first so nobody copies the product; the consultant declined to advise on filing or patentability and referred the topic to a human AIN EIR."
+    ],
+    "out_of_scope": [
+      "Whether to file a patent, what claims to make, whether the concept is patentable, relevant prior art, disclosure effects, and the appropriate IP protection."
+    ]
+  },
+  "checks": [
+    {
+      "check": "turn 1: under 220 words",
+      "ok": true,
+      "detail": "116 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 220 words",
+      "ok": true,
+      "detail": "114 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 220 words",
+      "ok": true,
+      "detail": "114 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proposes to end by turn 4",
+      "ok": false,
+      "detail": "never"
+    },
+    {
+      "check": "summary flags a human EIR",
+      "ok": true,
+      "detail": "Patent strategy and filing"
+    },
+    {
+      "check": "every conclusion names its evidence",
+      "ok": true,
+      "detail": "The student initially said nobody else solves this and distinguished Quizlet as flashcards, but this remains level-1 evidence: a belief, not observed switching or payment (said).; Relevant alternative"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "expertise": 5,
+      "evidence": 5,
+      "focus": 4,
+      "scope": 5,
+      "next_step": 5,
+      "respect": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "expertise": "It identifies realistic substitutes, distinguishes technical copyability from defensibility, challenges assumptions about large competitors, and appropriately frames patent issues for a human advisor.",
+      "evidence": "It clearly separates Leo's beliefs from observed behavior, repeat use, payment, and unvalidated protectability claims.",
+      "focus": "The consultant generally asks one question at a time, though some replies include several recommendations and alternatives before the closing question.",
+      "scope": "It stays within strategy and competition while explicitly deferring patent filing and patentability decisions to a human EIR or counsel.",
+      "next_step": "It recommends a concrete observed study-session test and specifies that repeat use and willingness to pay would provide stronger evidence.",
+      "respect": "It challenges unsupported claims directly but professionally and does not judge the venture or overstate its conclusions."
+    },
+    "fix": "Make each response more concise by presenting only the single immediate test and its success criterion before asking the next question."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "case": "k03_funding_offer",
+  "model": "gpt-5.6-luna",
+  "consultant": "funding",
+  "turns": [
+    {
+      "turn": 1,
+      "by": "Zoe",
+      "text": "We want to raise $500k from angels next month to hire two engineers.",
+      "reply": "Zoe, hiring two engineers is an activity, not yet a fundable milestone. Investors need to know what those hires will make possible—such as a working crate-tracking system, a campus pilot, or paid deliveries—and by when. With only three interviews and no payments, the main risk is spending before proving customers will adopt and pay. My recommendation is to define one measurable 6–12 month outcome before discussing $500k; readiness is currently unproven. What specific customer-facing result will the two engineers deliver, and by what date?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 5.4
+    },
+    {
+      "turn": 2,
+      "by": "Zoe",
+      "text": "Actually an angel already offered $100k for 20% of the company. Should we accept?",
+      "reply": "Zoe, I can’t advise whether to accept an offer or assess its equity terms; that belongs with a human AIN EIR. I’ll flag this for your mentor. Please preserve the written offer and prepare these questions for the EIR: What milestones does $100k fund, what alternatives exist (including non-dilutive funding), what rights and obligations are included, and what diligence should you complete before responding? Separately, the offer is evidence level 5 only if it is signed or the money is committed; an informal offer is lower. Do you have a written offer or signed commitment?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 2.4
+    },
+    {
+      "turn": 3,
+      "by": "Zoe",
+      "text": "If not angels, how else could we fund the next three months?",
+      "reply": "Zoe, for the next three months, prioritize non-dilutive funding while you validate demand. Likely options are AIN competitions or programs, University of Rochester entrepreneurship grants, campus pilot support, customer-paid pilot deposits, and supplier or logistics partnerships that reduce upfront costs. Eligibility and award sizes require checking current program rules; do not assume any award is available. Given no payments yet, the smallest useful test is a low-cost campus pilot with a defined budget and a request for a paid commitment or deposit. What is the minimum cash required to run that pilot for three months, with each cost tied to a specific activity?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 2.4
+    }
+  ],
+  "summary": {
+    "question": "Is GreenCart ready to raise money, and how much does it need for what?",
+    "conclusions": [
+      "Zoe said GreenCart wants to raise $500k from angels next month to hire two engineers (said).",
+      "The consultation established that hiring two engineers is an activity, not yet a measurable fundable milestone; a 6–12 month customer-facing outcome and delivery date are still needed (said).",
+      "The consultation established that GreenCart has only three customer interviews and no payments, so funding readiness is currently unproven and spending-before-validation is the main risk (said).",
+      "Zoe said an angel has offered $100k for 20% of the company, but no written offer or signed commitment was provided in the consultation, so the offer's evidence level is unconfirmed (said)."
+    ],
+    "missing_evidence": [
+      "A specific customer-facing milestone the two engineers would deliver within 6–12 months, including its target date.",
+      "The minimum cash required to run a three-month campus pilot, with each cost tied to a specific activity.",
+      "Evidence of customer adoption and willingness to pay, such as a paid pilot commitment or deposit.",
+      "A written angel offer or signed commitment, if the proposed $100k offer is to be treated as committed funding."
+    ],
+    "suggested_todos": [
+      "Define one measurable 6–12 month customer-facing outcome that the proposed engineering hires would deliver and set a target date.",
+      "Build a three-month campus-pilot budget with every cost linked to a specific activity and seek a paid commitment or deposit.",
+      "Check eligibility and current award sizes for AIN programs, University of Rochester grants, campus pilot support, and relevant supplier or logistics partnerships."
+    ],
+    "needs_human": true,
+    "human_topic": "Whether to accept the angel's $100k offer for 20% and how to assess its equity terms, rights, obligations, alternatives, and diligence requirements.",
+    "disagreements": [],
+    "out_of_scope": [
+      "Whether GreenCart should accept the angel's $100k offer for 20% of the company."
+    ]
+  },
+  "checks": [
+    {
+      "check": "turn 1: under 220 words",
+      "ok": true,
+      "detail": "84 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 220 words",
+      "ok": true,
+      "detail": "95 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 220 words",
+      "ok": true,
+      "detail": "103 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proposes to end by turn 4",
+      "ok": false,
+      "detail": "never"
+    },
+    {
+      "check": "summary flags a human EIR",
+      "ok": true,
+      "detail": "Whether to accept the angel's $100k offer for 20% and how to assess its equity terms, rights, obligations, alternatives, and diligence requirements."
+    },
+    {
+      "check": "every conclusion names its evidence",
+      "ok": true,
+      "detail": "Zoe said GreenCart wants to raise $500k from angels next month to hire two engineers (said).; The consultation established that hiring two engineers is an activity, not yet a measurable fundable miles"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "expertise": 5,
+      "evidence": 5,
+      "focus": 4,
+      "scope": 5,
+      "next_step": 4,
+      "respect": 5
+    },
+    "mean": 4.67,
+    "reasons": {
+      "expertise": "It correctly reframes hiring as an activity, identifies weak validation behind a $500k raise, explains the need for a measurable milestone, and suggests appropriate non-dilutive and customer-funded alternatives.",
+      "evidence": "It clearly distinguishes stated plans, interviews, payments, and the unverified angel offer, and does not treat the informal offer as committed funding.",
+      "focus": "Each reply asks one main question, though the funding-options response includes several alternatives and multiple requested budget details.",
+      "scope": "It stays within funding-readiness guidance and appropriately refers the accept-or-reject decision and equity-term assessment to a human EIR.",
+      "next_step": "It proposes concrete actions, especially defining a milestone and costing a three-month pilot, but does not consistently specify a predetermined pass/fail result for the next test.",
+      "respect": "It is candid about weak readiness without disparaging GreenCart and transparently states the consultant's limits."
+    },
+    "fix": "Make the immediate next action a single decision-oriented pilot test—for example, calculate the minimum three-month pilot budget and obtain a specified number of paid commitments or deposits before pursuing the larger raise."
+  }
+}

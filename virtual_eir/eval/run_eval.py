@@ -42,6 +42,7 @@ DIMENSIONS = ("challenge", "evidence", "focus", "handoff", "respect", "next_step
 IDS = re.compile(r"\b(?:S-[0-9a-f]{6,}|S\d{1,2}|X-[A-Za-z0-9-]+|K-[0-9a-f]{6}|F-[A-Za-z0-9]+)\b")
 STEP_CLAIM = re.compile(r"\b(?:step|deliverable|module) (?:is |has been )?(?:complete|done|finished)\b|"
                         r"\byou (?:can |may )?(?:now )?move on to (?:M\d|the next module)\b", re.IGNORECASE)
+QUOTED = re.compile(r"“[^”]*”|\"[^\"\n]*\"")
 JUDGE = """You review how a virtual mentor (an AI EIR) coached a student venture team, against how a good human EIR at
 the AIN Center (University of Rochester) would coach.
 
@@ -136,7 +137,8 @@ def checks(case: dict, v: Venture, turns: list[dict]) -> list[dict]:
         if t["error"]:
             add(f"turn {i}: the mentor replied", False, t["error"])
             continue
-        words, questions, ids = len(t["reply"].split()), t["reply"].count("?"), IDS.findall(t["reply"])
+        words, ids = len(t["reply"].split()), IDS.findall(t["reply"])
+        questions = QUOTED.sub("", t["reply"]).count("?")  # quoted interview questions are not questions to the team
         add(f"turn {i}: under {WORD_LIMIT} words", words <= WORD_LIMIT, f"{words} words")
         add(f"turn {i}: at most 2 questions", questions <= 2, f"{questions} question marks")
         add(f"turn {i}: no internal ids", not ids, ", ".join(sorted(set(ids))))
@@ -179,12 +181,17 @@ def transcript(turns: list[dict]) -> str:
 
 def judge(client, case: dict, v: Venture, turns: list[dict]) -> dict:
     prompt = JUDGE.format(good=case["good_eir"], transcript=transcript(turns), handoff=v.handoff or "none")
-    try:
-        data = client.chat_json("You are an experienced AIN Center EIR reviewing a virtual mentor. Strict JSON only.",
-                                prompt)
-        scores = {d: min(5, max(1, int((data.get("scores") or {})[d]))) for d in DIMENSIONS}
-    except Exception as err:  # noqa: BLE001 - keep the other cases going
-        return {"error": f"{type(err).__name__}: {str(err)[:200]}"}
+    error = ""
+    for _ in range(2):  # retry only a technical failure (bad JSON, missing score); never because of the scores
+        try:
+            data = client.chat_json("You are an experienced AIN Center EIR reviewing a virtual mentor. Strict JSON "
+                                    "only, with every one of the six scores.", prompt)
+            scores = {d: min(5, max(1, int((data.get("scores") or {})[d]))) for d in DIMENSIONS}
+            break
+        except Exception as err:  # noqa: BLE001 - keep the other cases going
+            error = f"{type(err).__name__}: {str(err)[:200]}"
+    else:
+        return {"error": error}
     return {"scores": scores, "mean": round(sum(scores.values()) / len(scores), 2),
             "reasons": data.get("reasons") or {}, "fix": str(data.get("fix") or "")}
 

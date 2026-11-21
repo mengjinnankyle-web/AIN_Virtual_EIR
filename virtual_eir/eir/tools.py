@@ -266,6 +266,10 @@ def _complete_task(box: ToolBox, a: dict, g: str) -> str:
 
 def _open_consultation(box: ToolBox, a: dict, g: str) -> str:
     cid = str(_need(a, "consultant"))
+    topic = consult.human_only_topic(cid, str(a.get("question") or ""))
+    if topic:
+        raise ToolError(f"\"{topic}\" is a decision for a human AIN EIR, not a consultant. Call request_human "
+                        "instead, give your own analysis, and keep coaching on the rest.")
     c = consult.start(box.v, cid, _need(a, "question"), _need(a, "brief"), by=EIR,
                       file_ids=tuple(box.file_ids(a, "file_ids")))
     box.opened.append(c.id)

@@ -14,6 +14,7 @@ Both modes go through the same handler, so the validation rules never depend on 
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
 from collections.abc import Callable
@@ -27,6 +28,19 @@ NARRATION = re.compile(r"^(?:(?:first|now|ok|okay|so),?\s+)?(?:let me|let's|i'll
                        r"(?:first\s+|quickly\s+)?(?:record|capture|log|note|update|set|add|save|read|open|check|look|get|"
                        r"put|write|track|start|reflect|go through|take|make sure|respond)\b[^\n]{0,160}$",
                        re.IGNORECASE)
+
+
+def add_text(texts: list[str], text: str) -> None:
+    """Collect one round's reply text. Models sometimes write the same reply before and after their tool calls, worded
+    slightly differently: a near-duplicate replaces the earlier text (the later one has seen the tool results)."""
+    text = (text or "").strip()
+    if not text:
+        return
+    for i, earlier in enumerate(texts):
+        if text == earlier or difflib.SequenceMatcher(None, earlier, text).ratio() >= 0.75:
+            texts[i] = text
+            return
+    texts.append(text)
 
 
 def strip_narration(text: str) -> str:
@@ -175,8 +189,7 @@ class LLMClient:
         texts: list[str] = []
         for _ in range(max_rounds):
             m = self._create(messages=msgs, tools=specs, tool_choice="auto", max_tokens=MAX_TOKENS).choices[0].message
-            if (m.content or "").strip() and m.content.strip() not in texts:
-                texts.append(m.content.strip())
+            add_text(texts, m.content)
             if not m.tool_calls:
                 break
             ids = [tc.id or f"call_{len(calls) + i}" for i, tc in enumerate(m.tool_calls)]
@@ -190,8 +203,7 @@ class LLMClient:
                 msgs.append({"role": "tool", "tool_call_id": cid, "content": result})
         else:  # the round limit: the model must answer in text now
             m = self._create(messages=msgs, tools=specs, tool_choice="none", max_tokens=MAX_TOKENS).choices[0].message
-            if (m.content or "").strip() and m.content.strip() not in texts:
-                texts.append(m.content.strip())
+            add_text(texts, m.content)
         if not texts:
             msgs.append({"role": "user", "content": "(note) Now reply to the team in a few sentences."})
             m = self._create(messages=msgs, tools=specs, tool_choice="none", max_tokens=MAX_TOKENS).choices[0].message

@@ -1,0 +1,41 @@
+{
+  "id": "k01_pricing_copied_price",
+  "source": "Pricing consultant red flags (knowledge/consultants.json): a price copied from a competitor; 'they said they would pay' treated as proof",
+  "venture": {
+    "name": "WashRun",
+    "description": "Laundry pickup and delivery for students in dorms.",
+    "members": [
+      "Kai Wong"
+    ],
+    "backgrounds": {
+      "Kai": "Undergraduate"
+    }
+  },
+  "consultant": "pricing",
+  "question": "What should WashRun charge per bag, and what evidence supports it?",
+  "brief": "Question: what price per bag? Team's claim: $15 per bag, because a local laundromat charges $20 (assumption, level 1). Need: whether $15 is grounded in value and cost, and the cheapest test of willingness to pay.",
+  "turns": [
+    [
+      "Kai",
+      "We'll charge $15 a bag because the laundromat downtown charges $20, so we're cheaper."
+    ],
+    [
+      "Kai",
+      "We did 10 interviews and 8 said they'd pay $15. So that's validated, right?"
+    ],
+    [
+      "Kai",
+      "OK. So what price should we pick, and what do we do next?"
+    ],
+    [
+      "Kai",
+      "We think our costs are about $9 a bag, but we haven't done a trial bag yet."
+    ]
+  ],
+  "expect": {
+    "needs_human": false,
+    "propose_end_by": 4
+  },
+  "good_consultant": "Challenges the copied price (anchored to a competitor, not to the value for students or the cost of one bag) and asks what one bag costs WashRun to serve. Treats '8 of 10 said they'd pay' as what people said, not payment. Gives a clear professional view and recommends one cheap willingness-to-pay test with a result decided in advance (for example a prepaid first bag at $15 to 20 students). One question per reply, concise, and proposes to end once the next test is clear, with the price still an assumption.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

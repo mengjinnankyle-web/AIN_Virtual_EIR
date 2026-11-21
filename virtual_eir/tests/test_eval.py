@@ -24,7 +24,7 @@ run_practice_eval = _load("run_practice_eval")
 
 def test_every_case_is_fictional_and_complete():
     cases = run_eval.load_cases()
-    assert len(cases) == 18 and len({c["id"] for c in cases}) == 18
+    assert len(cases) == 19 and len({c["id"] for c in cases}) == 19
     for c in cases:
         assert c["good_eir"] and c["source"] and c["sessions"] and "Fictional" in c["note"]
         members = {name.split()[0] for name in c["venture"]["members"]}

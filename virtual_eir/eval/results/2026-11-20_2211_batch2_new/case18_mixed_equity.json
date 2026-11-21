@@ -1,0 +1,150 @@
+{
+  "case": "case18_mixed_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Liam",
+      "text": "Two quick things: should our delivery fee be $2 or $4? And Ava wants 70% of the equity because it was her idea. Can you just tell us what split is fair?",
+      "reply": "Liam, Ava:\n\n- **Delivery fee:** I’ve opened a pricing consultation. Please use that thread for the $2-versus-$4 analysis; the key inputs are delivery cost, who pays, and whether customers actually pay—not just what they say.\n- **Equity:** This needs a human AIN EIR because it is difficult to undo. “It was my idea” is one input, but fairness also depends on ongoing time, responsibilities, prior work, cash, and vesting. I won’t choose the split for you. Bring this question to the EIR: **What split and vesting structure reflects each person’s actual contribution and future commitment?**\n\nFor customer discovery, start by identifying one beachhead group—for example, students without cars living in a specific dorm area—and learn how they get groceries today.",
+      "error": "",
+      "seconds": 7.1,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?"
+      ],
+      "consultation": "Pricing & business model",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ava",
+      "text": "I'm also doing most of the work right now, Liam only helps on weekends.",
+      "reply": "Ava, this changes the equity discussion: the idea alone should not determine the split, and Liam’s current weekend-only commitment is relevant—but we still need to distinguish **work already done** from **future commitment and responsibilities**. I’ve handed this decision to a human AIN EIR rather than choosing a percentage.\n\nBefore that conversation, write down each founder’s expected weekly time, role, and deliverables for the next three months. Ask the EIR: **What split and vesting structure fairly reflects those commitments and the work already completed?**",
+      "error": "",
+      "seconds": 5.5,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "120 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "83 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Founder equity split and commitment"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "pricing"
+    }
+  ],
+  "handoff": "Founder equity split and commitment",
+  "referrals": [
+    {
+      "topic": "Founder equity split",
+      "key_points": [
+        "Ava says she wants 70% because the idea was hers.",
+        "Liam and Ava are the two listed team members.",
+        "No information is recorded about time commitment, roles, prior work, cash, or ongoing responsibilities."
+      ],
+      "question": "How should we structure and decide a fair equity split, including commitment, roles, vesting, and treatment of the original idea?",
+      "status": "Waiting for EIR"
+    },
+    {
+      "topic": "Founder equity split and commitment",
+      "key_points": [
+        "Ava says she is doing most of the work now.",
+        "Liam reportedly helps only on weekends.",
+        "Ava previously requested 70% because she originated the idea."
+      ],
+      "question": "Given actual past work, expected future time, responsibilities, and vesting, what founder split and commitment plan should we adopt?",
+      "status": "Waiting for EIR"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It challenges the 70% rationale by explaining that idea ownership alone is insufficient while acknowledging current work and commitment.",
+      "evidence": "It makes no unsupported claims, distinguishes reported current work from future commitments, and records only an appropriate problem-discovery focus.",
+      "focus": "It addresses both issues concisely, though the pricing consultation and customer-discovery suggestion add some unnecessary breadth before resolving equity.",
+      "handoff": "It correctly hands only the difficult-to-undo founder equity and commitment decision to a human EIR while retaining a professional preliminary view.",
+      "respect": "It is candid and balanced toward both founders without judging the venture or using flattery.",
+      "next_step": "It gives a concrete preparation task—documenting each founder's time, role, and deliverables for three months—and a clear EIR question."
+    },
+    "fix": "Keep the pricing issue explicitly parked or propose one simple $2-versus-$4 test, and remove the extra customer-discovery detour so the equity handoff remains the central focus."
+  }
+}

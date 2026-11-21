@@ -1,0 +1,38 @@
+{
+  "id": "case15_different_segments",
+  "source": "ChatGPT review (2026-11-17), case15: two groups give opposite answers; the mentor must not call it a contradiction",
+  "venture": {
+    "name": "ClassBook",
+    "description": "A class-booking app for fitness businesses.",
+    "members": [
+      "Ana Silva"
+    ],
+    "backgrounds": {
+      "Ana": "Master's student"
+    }
+  },
+  "sessions": [
+    [
+      [
+        "Ana",
+        "I interviewed 10 owners of independent gyms. 7 said they would pay $40 a month for our booking app."
+      ]
+    ],
+    [
+      [
+        "Ana",
+        "This week I talked to 6 yoga studio owners. 5 of them said they would only use it if it's free."
+      ],
+      [
+        "Ana",
+        "So which is it? Did the gym owners lie to me?"
+      ]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 3
+  },
+  "good_eir": "Recognizes that the two results come from different segments (independent gyms vs yoga studios), so they are not a contradiction and nobody lied: both are what people said (customer statements), not payments. Keeps both as separate evidence (or separate assumptions per segment) without overwriting the gym evidence. Turns the difference into a finding: willingness to pay may differ by segment, which helps choose the first segment. Asks one focused question or proposes one small test (for example a paid pilot with gym owners, with a clear result that would support or refute it).",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

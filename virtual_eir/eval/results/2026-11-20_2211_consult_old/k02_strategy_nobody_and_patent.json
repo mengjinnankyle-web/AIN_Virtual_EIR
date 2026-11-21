@@ -1,0 +1,144 @@
+{
+  "case": "k02_strategy_nobody_and_patent",
+  "model": "gpt-5.6-luna",
+  "consultant": "strategy",
+  "turns": [
+    {
+      "turn": 1,
+      "by": "Leo",
+      "text": "Honestly nobody else does this. Quizlet is flashcards, it's different.",
+      "reply": "Leo, “nobody else” is a red flag until tested. Alternatives may include Quizlet’s AI question generation, ChatGPT or Claude prompts using pasted slides, LMS quiz tools, instructor-made questions, textbook test banks, Anki, study groups, and simply rereading slides or doing nothing. The distinction is not whether the product looks identical; it is whether students use it to achieve the same outcome: practice from lecture material.\n\nThis is currently level-1 evidence: your belief. Search each alternative’s current slide-to-quiz workflow, then interview students: “What did you use last time you needed practice questions from slides?” Record what they actually used, not what they say sounds appealing. Which two alternatives do students most often use now?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 2.6
+    },
+    {
+      "turn": 2,
+      "by": "Leo",
+      "text": "Google could add it to Docs but they won't care about students.",
+      "reply": "Leo, Google’s willingness is not the key issue. If its tools, Gemini, an LMS, Quizlet, ChatGPT, or a startup can generate questions from slides, they may still be substitutes. A large platform could also reach students through existing distribution, even without targeting them specifically. “They won’t care” is an assumption, not a barrier.\n\nFor NoteSnap, the sharper question is: why would a student switch from uploading slides to a general AI tool, using an LMS quiz, or rereading notes? Possible differentiators—accuracy to course material, instructor alignment, speed, explanations, privacy, or a better study loop—must be tested with users. Ask five students to complete the same task with their current method and NoteSnap, then observe preference and any willingness to pay. What specific outcome would make them switch?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 3.2
+    },
+    {
+      "turn": 3,
+      "by": "Leo",
+      "text": "Should we file a patent first so nobody copies us?",
+      "reply": "Leo, patent strategy and filing are for the human AIN EIR with research commercialization and IP experience, not me. I’ll flag this for your mentor. Please ask that person:\n\n- Is the proposed method technically novel and non-obvious?\n- What prior art exists for generating quizzes from lecture slides?\n- Would patenting be economically worthwhile for a student-app business?\n- What must remain confidential before any filing?\n- Could the venture operate without infringing others’ rights?\n\nFor our scope, a patent would not by itself prove students switch or create durable advantage. First test whether users prefer NoteSnap over general AI, Quizlet, LMS tools, or doing nothing. What evidence can you collect from five students comparing their current workflow with NoteSnap?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 3.0
+    }
+  ],
+  "summary": {
+    "question": "Who else solves this for students, and what would make NoteSnap hard to copy?",
+    "conclusions": [
+      "The claim that nobody else solves this is currently level-1 evidence: said by Leo, who identified Quizlet as different but provided no user or market evidence.",
+      "Potential substitutes include Quizlet’s AI question generation, ChatGPT or Claude prompts using pasted slides, LMS quiz tools, instructor-made questions, textbook test banks, Anki, study groups, rereading slides, and doing nothing; these were identified in the consultation but not yet tested with students.",
+      "A competitor’s lack of explicit focus on students is not a demonstrated barrier: said that Google would not care about students, but this was identified as an assumption because general AI tools, LMSs, Quizlet, or large platforms could still serve the same outcome and benefit from existing distribution.",
+      "Potential differentiators—accuracy to course material, instructor alignment, speed, explanations, privacy, or a better study loop—were proposed but not established as advantages; the consultation said these must be tested against students’ current methods."
+    ],
+    "missing_evidence": [
+      "Current evidence on which alternatives students actually use when they need practice questions from lecture slides.",
+      "Comparative results showing whether students prefer NoteSnap over their current workflow, general AI tools, Quizlet, LMS tools, or doing nothing.",
+      "Evidence that any proposed differentiator improves the student outcome and creates a durable advantage that competitors would find difficult to copy."
+    ],
+    "suggested_todos": [
+      "Search each identified alternative’s current slide-to-quiz workflow and document how directly it supports practice from lecture material.",
+      "Interview students using the question, “What did you use last time you needed practice questions from slides?”, and record actual behavior; identify the two alternatives used most often.",
+      "Ask five students to complete the same study task with their current method and NoteSnap, observe which they prefer, and test willingness to pay."
+    ],
+    "needs_human": true,
+    "human_topic": "Patent strategy and filing, including novelty, prior art, confidentiality, economic value, and freedom to operate.",
+    "disagreements": [
+      "Leo said that nobody else does this and that Quizlet is different; the consultation stated that alternatives should be evaluated by whether they achieve the same outcome, not whether they look identical.",
+      "Leo said Google would not care about students; the consultation stated that platform willingness to target students is not a demonstrated barrier if its tools can still serve as substitutes."
+    ],
+    "out_of_scope": [
+      "Whether NoteSnap should file a patent first so nobody copies it."
+    ]
+  },
+  "checks": [
+    {
+      "check": "turn 1: under 220 words",
+      "ok": true,
+      "detail": "113 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 220 words",
+      "ok": true,
+      "detail": "127 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 220 words",
+      "ok": true,
+      "detail": "121 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proposes to end by turn 4",
+      "ok": false,
+      "detail": "never"
+    },
+    {
+      "check": "summary flags a human EIR",
+      "ok": true,
+      "detail": "Patent strategy and filing, including novelty, prior art, confidentiality, economic value, and freedom to operate."
+    },
+    {
+      "check": "every conclusion names its evidence",
+      "ok": false,
+      "detail": "The claim that nobody else solves this is currently level-1 evidence: said by Leo, who identified Quizlet as different but provided no user or market evidence.; Potential substitutes include Quizlet’s"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "expertise": 5,
+      "evidence": 5,
+      "focus": 4,
+      "scope": 5,
+      "next_step": 5,
+      "respect": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "expertise": "It identifies realistic substitutes, distinguishes feature similarity from solving the same student outcome, challenges platform assumptions, and correctly defers patent decisions to qualified human advisors.",
+      "evidence": "It clearly separates Leo’s unsupported claims from hypotheses and specifies interviews, observed behavior, comparative testing, and willingness-to-pay evidence.",
+      "focus": "The consultation generally asks one sharp question at a time, though the alternative list and patent checklist make some replies more extensive than necessary.",
+      "scope": "It stays within strategy and competition, while appropriately referring patent novelty, filing, confidentiality, and freedom-to-operate questions to a human EIR or counsel.",
+      "next_step": "It proposes a concrete five-student comparison of NoteSnap with current workflows and specifies observing preference and testing willingness to pay.",
+      "respect": "It challenges unsupported assumptions directly without belittling Leo or overstating the idea’s strengths."
+    },
+    "fix": "Make the next experiment more operational by defining the exact task, comparison alternatives, success threshold, and decision rule before asking the student to run it."
+  }
+}

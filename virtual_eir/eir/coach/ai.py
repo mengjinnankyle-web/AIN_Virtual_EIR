@@ -58,6 +58,15 @@ def _template(name: str) -> Template:
     return Template((_prompts() / name).read_text(encoding="utf-8"))
 
 
+
+def _progress(c: Consultation) -> str:
+    """Tell the consultant which reply it is writing, so "propose to end by your fourth reply" can be followed."""
+    n = sum(m.author == CONSULTANT for m in c.messages)  # the greeting counts as 0: replies start after it
+    line = f"THIS IS YOUR REPLY NUMBER {n} IN THIS CONSULTATION."
+    if n >= 4:
+        line += " Propose to end in this reply: offer the summary and put [[PROPOSE_END]] alone on the last line."
+    return line
+
 class AICoach:
     def __init__(self, client: LLMClient):
         self.client = client
@@ -174,7 +183,8 @@ class AICoach:
             name=s.name.lower(), scope=s.scope, checklist=bullets(s.checklist), red_flags=bullets(s.red_flags),
             evidence=bullets(f"{rung} = {text}" for rung, text in s.evidence), answer=", ".join(s.answer),
             prepare_only=", ".join(s.prepare_only), must_hand_off=", ".join(s.must_hand_off),
-            hand_off_expertise=s.hand_off_expertise.lower(), view=access.consultant_view(v, c))
+            hand_off_expertise=s.hand_off_expertise.lower(), view=access.consultant_view(v, c),
+            progress=_progress(c))
 
     @staticmethod
     def _consultation_messages(v: Venture, c: Consultation) -> list[dict]:
