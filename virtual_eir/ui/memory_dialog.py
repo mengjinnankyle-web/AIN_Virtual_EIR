@@ -34,13 +34,7 @@ def render(ctx: state.PageContext) -> None:
                     st.caption(hit.source_label)
                     st.text(hit.text)
                     st.caption(f"Source: {hit.source_id}")
-    with st.expander("Daily summaries"):
-        days = sorted(v.day_summaries, key=lambda d: d.day, reverse=True)
-        if not days:
-            st.caption("A summary is prepared when your team returns on a later day.")
-        for day in days:
-            st.markdown(f"**{day.day}**")
-            st.write(day.summary)
+
     st.download_button("Export project records", json.dumps(to_dict(v), ensure_ascii=False, indent=2),
                        file_name=f"project_records_{v.id}.json", mime="application/json",
                        key=f"memory_export_{v.id}")
