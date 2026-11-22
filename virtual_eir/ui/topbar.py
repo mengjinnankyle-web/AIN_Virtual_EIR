@@ -9,15 +9,13 @@ from eir import modes
 from ui import menu, state
 from ui.pages import PAGES
 
-ICONS = {p.title: p.icon for p in PAGES}
-
 
 def render(ctx: state.PageContext) -> None:
     v = ctx.venture
     with st.container(key="topbar"):
-        name, nav, more = st.columns([3, 4, 1], vertical_alignment="center")
-        name.markdown(f"<div class='eyebrow'>AIN · Virtual EIR</div><div class='venture-name'>{escape(v.name)}</div>"
-                      f"<div class='muted'>{escape(modes.NAMES[v.lead_mode])} · AI</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='venture-name'>{escape(v.name)}</div>"
+                    f"<div class='muted'>{escape(modes.NAMES[v.lead_mode])} · AI</div>", unsafe_allow_html=True)
+        nav, more = st.columns([9, 1], vertical_alignment="center")
         with nav:
             _navigation(ctx)
         with more:
@@ -31,7 +29,7 @@ def _navigation(ctx: state.PageContext) -> None:
     if key not in st.session_state:
         st.session_state[key] = state.app_state().page
     st.segmented_control("Pages", [p.title for p in PAGES], key=key, required=True, label_visibility="collapsed",
-                         format_func=lambda title: f"{ICONS[title]} {'Virtual EIR' if title == state.HOME else title}",
+                         format_func=lambda title: "Virtual EIR" if title == state.HOME else title,
                          on_change=_navigate, args=(key,))
 
 

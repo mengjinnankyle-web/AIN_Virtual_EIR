@@ -8,12 +8,13 @@ from __future__ import annotations
 from hashlib import sha256
 from uuid import uuid4
 
-from .access import Account, Role
+from .access import Account, Role, is_owner
 from .clock import today
 from .migrate import CURRENT
 from .models import Event, EventKind, Goal, LeadMode, Member, ModeChoice, Stage, Traction, Venture, VentureType
 from .modes import recommend
 from .repository import VentureRepository
+from .filestore import FileStore
 
 
 def _founder(account: Account) -> None:
@@ -35,7 +36,7 @@ def create_workspace(repo: VentureRepository, creator: Account, name: str, descr
     choice = ModeChoice(traction, goal, recommend(traction, goal, venture_type), lead_mode, member.id, today())
     venture = Venture(id=f"venture-{uuid4().hex}", name=name.strip(), description=description.strip(),
                       stage=stage, type=venture_type, members=[member], ip_sensitive=ip_sensitive,
-                      lead_mode=lead_mode, mode_choice=choice, schema=CURRENT)
+                      lead_mode=lead_mode, mode_choice=choice, schema=CURRENT, owner_account_id=creator.id)
     venture.profile.one_liner = description.strip()
     venture.profile.need = challenge.strip()  # the profile stays a draft until a member confirms it
     venture.timeline.append(Event(today(), EventKind.MILESTONE, "Project workspace created", member.id))
@@ -124,3 +125,16 @@ def save_project_essentials(venture: Venture, by: str, *, customer: str | None =
     if _set_profile(venture, customer=customer, problem=problem, solution=solution, revenue=revenue):
         _confirm(venture, by)
         venture.timeline.append(Event(today(), EventKind.UPDATE, "Project essentials edited", by))
+
+
+def delete_workspace(repo: VentureRepository, store: FileStore, actor: Account,
+                     venture_id: str, confirmation: str) -> None:
+    """Re-read authoritative data and enforce ownership before any deletion."""
+    v = repo.get(venture_id)
+    if not is_owner(actor, v):
+        raise PermissionError("Only the project owner can delete this project.")
+    if confirmation != v.name:
+        raise ValueError("Type the project name exactly to confirm deletion.")
+    # Cleanup is retryable. If it fails, retain the record so the owner can retry.
+    store.delete_project(v.id)
+    repo.delete(v.id)

@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import re
 from html import escape
 
 import streamlit as st
@@ -69,7 +70,25 @@ def _parts(value) -> tuple[str, list]:
 def _briefing(ctx: state.PageContext) -> None:
     with st.container(border=True, key="mentor_briefing"):
         st.markdown("<div class='eyebrow'>Briefing</div>", unsafe_allow_html=True)
-        st.markdown("  \n".join(md(line) for line in memory.briefing(ctx.venture)))
+        for line in memory.briefing(ctx.venture):
+            match = re.match(r"\*\*(.+?):\*\* (.*)", line, re.DOTALL)
+            if not match:
+                st.markdown(md(line))
+                continue
+            label, content = match.groups()
+            badge = ""
+            if label == "Current focus":
+                focus = re.match(r"(.*) _\((.*?)\)_$", content, re.DOTALL)
+                if focus:
+                    content, rung = focus.groups()
+                    badge = f"<span class='briefing-rung'>{escape(rung)}</span>"
+            detail = ""
+            if label == "Next" and ": " in content:
+                content, detail = content.split(": ", 1)
+            st.markdown(f"<div class='briefing-row'><span class='briefing-label'>{escape(label)}:</span>"
+                        f"<span class='briefing-value'>{escape(content)}</span>{badge}</div>"
+                        + (f"<div class='briefing-detail'>{escape(detail)}</div>" if detail else ""),
+                        unsafe_allow_html=True)
 
 
 def _handoff(ctx: state.PageContext) -> None:
@@ -107,17 +126,18 @@ def _message(ctx: state.PageContext, m: Message, live: bool = True, offer: bool 
         name = modes.NAMES[m.mentor or LeadMode.LAUNCH] if mentor else (member.name if member else m.author)
         typed = (f" · typed by {v.display_name(m.entered_by)}" if m.entered_by and m.entered_by != m.author else "")
         st.caption(f"{name} · {when(m.created_at)}{typed}")
-        st.markdown(md(m.text))
-        if m.file_id:
-            f = v.file(m.file_id)
-            st.caption(f":material/attach_file: {f.name} · version {m.file_version}" if f
-                       else ":material/attach_file: a file that was later removed")
-        if mentor and live:
-            _consultation(ctx, m)
-            _practice(ctx, m)
-            _record_updates(ctx, m)
-            if offer:
-                _switch_offer(ctx, m)
+        with st.container(key=f"{'reply' if mentor else 'user'}_bubble_{m.id}_{live}"):
+            st.markdown(md(m.text))
+            if m.file_id:
+                f = v.file(m.file_id)
+                st.caption(f":material/attach_file: {f.name} · version {m.file_version}" if f
+                           else ":material/attach_file: a file that was later removed")
+            if mentor and live:
+                _consultation(ctx, m)
+                _practice(ctx, m)
+                _record_updates(ctx, m)
+                if offer:
+                    _switch_offer(ctx, m)
 
 
 def _record_updates(ctx: state.PageContext, m: Message) -> None:

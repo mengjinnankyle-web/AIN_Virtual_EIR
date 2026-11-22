@@ -7,15 +7,20 @@ Routing: not signed in → login · AIN staff → directory · founder → own v
 import streamlit as st
 
 from eir.access import Role
-from ui import lobby, login, menu, staff, state, topbar
+from ui import banner, lobby, login, menu, staff, state, topbar
 from ui.components import inject_css
 from ui.pages import BY_TITLE
 
 st.set_page_config(page_title="AIN Virtual EIR", page_icon="🌱", layout="wide", initial_sidebar_state="collapsed")
-inject_css()
+# Load the same complete styles before any route content is emitted.
+s = state.app_state()
+route = "login" if not s.account_id else (f"workspace:{s.venture_id}:{s.page}" if s.venture_id else "projects")
+inject_css(route)
 
 account = state.account()
 ctx = state.context()
+if account is not None and account.role != Role.STAFF:
+    banner.render(account)
 if account is None:
     login.render()
 elif account.role == Role.STAFF:

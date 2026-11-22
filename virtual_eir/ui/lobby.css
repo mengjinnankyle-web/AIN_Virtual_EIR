@@ -1,0 +1,147 @@
+/* Scope the project directory styling to the lobby, leaving workspaces untouched. */
+.stApp:has(.st-key-projects_page) { background: #f6f8fc; }
+.stApp:has(.st-key-projects_page) .block-container { max-width: none; padding: 0; }
+.stApp:has(.st-key-projects_page) [data-testid="stHeader"] { display: none; }
+.stApp:has(.st-key-projects_page) [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 0; }
+.st-key-projects_page { min-height: 100svh; gap: 0; background: linear-gradient(160deg, #f7f9fd 75%, #edf2fa 75%, #f5f8fc 90%); }
+.st-key-projects_content { max-width: 1440px; width: 100%; margin: 0 auto; padding: 32px clamp(24px, 3.5vw, 64px) 48px; gap: 24px; }
+.projects-accent { width: 46px; height: 4px; background: #ffd326; border-radius: 4px; margin-bottom: 8px; }
+.st-key-projects_content h1 { color: #001E5F; font-size: 30px; line-height: 1.2; padding: 0; margin: 0 0 6px; }
+.projects-subtitle { color: #55617b; font-size: 14px; margin: 0; }
+.st-key-projects_new button { background: #ffd326; color: #001E5F; border: none; border-radius: 9px; min-height: 42px; }
+.st-key-projects_new button p { font-size: 14px; font-weight: 650; }
+.st-key-projects_new button:hover { background: #ffe16a; color: #001E5F; }
+.st-key-projects_toolbar { border-bottom: 1px solid #dae1ee; padding-bottom: 10px; }
+.projects-tab { display: inline-block; color: #001E5F; font-size: 15px; font-weight: 700; border-bottom: 4px solid #ffd326; padding: 9px 8px; margin-bottom: -11px; }
+.st-key-projects_toolbar input { font-size: 13px; }
+[class*="st-key-project_card_"] { border: 1px solid #dce3ef; border-radius: 13px; background: rgba(255,255,255,.9); padding: 20px; box-shadow: 0 3px 10px #001e5f08; gap: 12px; height: 100%; }
+.project-card-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.project-card-heading h2 { color: #001E5F; font-size: 21px; line-height: 1.3; padding: 0; margin: 0; overflow-wrap: anywhere; }
+.project-description { color: #536079; font-size: 13px; line-height: 1.6; min-height: 42px; margin: 0; overflow-wrap: anywhere; }
+.project-team { font-size: 12px; color: #536079; line-height: 1.7; overflow-wrap: anywhere; }
+.project-team span { display: inline-block; border-left: 1px solid #d5dce7; margin-left: 16px; padding-left: 16px; white-space: nowrap; }
+[class*="st-key-project_card_"] .chip { font-size: 11px; }
+[class*="st-key-project_card_"] button { border-radius: 8px; min-height: 34px; }
+[class*="st-key-project_card_"] button p { font-size: 13px; }
+.st-key-projects_content h1 a, .st-key-projects_content h2 a { display: none; }
+@media(max-width: 760px) {
+  .st-key-projects_content { padding: 24px 20px; }
+  .st-key-projects_content h1 { font-size: 27px; }
+  .project-card-heading h2 { font-size: 19px; }
+}
+
+.st-key-projects_toolbar [role="group"] { background: #fff; border: 1px solid #d5ddeb; border-radius: 8px; }
+.st-key-projects_toolbar [data-testid="stTextInput"] input { background: #fff; }
+
+/* The project directory and its creation dialog share the navy/yellow palette. */
+[class*="st-key-project_card_"] .chip.ok { color: #001E5F; background: #e3efff; }
+[class*="st-key-project_card_"] button { background: #001E5F; border-color: #001E5F; color: white; }
+[class*="st-key-project_card_"] button:hover { background: #123775; border-color: #123775; color: white; }
+.st-key-projects_content [data-testid="stExpander"] { border-color: #d5ddeb; border-radius: 10px; background: #fff; }
+.st-key-projects_content [data-testid="stExpander"] summary { color: #001E5F; font-size: 14px; }
+[data-testid="stDialog"]:has(.project-steps) [role="dialog"] { max-width: 760px; background: #fff; border: 1px solid #e1e7f0; border-radius: 18px; box-shadow: 0 20px 70px #001e5f26; }
+[data-testid="stDialog"]:has(.project-steps) h2 { color: #001E5F; font-size: 26px; }
+[data-testid="stDialog"]:has(.project-steps) h4 { color: #001E5F; font-size: 20px; }
+[data-testid="stDialog"]:has(.project-steps) h4 a { display: none; }
+.project-steps { display: flex; align-items: center; gap: 20px; margin: 6px 0 18px; font-size: 13px; color: #65738c; }
+.project-step { display: flex; align-items: center; gap: 10px; }
+.project-step b { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ccd6e6; border-radius: 50%; font-weight: 600; }
+.project-step.current { color: #001E5F; font-weight: 600; }
+.project-step.current b, .project-step.done b { color: #fff; background: #001E5F; border-color: #001E5F; }
+.project-step-line { width: 36px; height: 3px; background: #ffd326; }
+[data-testid="stDialog"]:has(.project-steps) p { font-size: 14px; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stCaptionContainer"] p { color: #65738c; font-size: 13px; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stWidgetLabel"] p { color: #132b50; font-size: 13px; font-weight: 600; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stTextInput"] > .react-aria-TextField,
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stSelectbox"] [role="group"] { background: #fff; border: 1px solid #cbd6e7; border-radius: 8px; min-height: 42px; }
+[data-testid="stDialog"]:has(.project-steps) input { background: transparent; color: #001E5F; font-size: 14px; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stTextInput"] > .react-aria-TextField:focus-within { border-color: #001E5F; box-shadow: 0 0 0 2px #001e5f14; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stRadio"] label { color: #243654; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stRadio"] label:has(input:checked) > div:first-child { background-color: #001E5F; border-color: #001E5F; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stExpander"] { background: #fff; border: 1px solid #cbd6e7; border-radius: 9px; }
+[data-testid="stDialog"]:has(.project-steps) button[kind="primaryFormSubmit"],
+[data-testid="stDialog"]:has(.project-steps) button[kind="primary"] { background: #ffd326; color: #001E5F; border-color: #ffd326; min-height: 42px; border-radius: 8px; }
+[data-testid="stDialog"]:has(.project-steps) button[kind="secondary"] { color: #001E5F; background: white; border-color: #cbd6e7; border-radius: 8px; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stFormSubmitButton"] { display: flex; justify-content: flex-end; margin-top: 12px; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stFormSubmitButton"] button p { font-weight: 600; }
+[data-testid="stDialog"]:has(.project-steps) button:focus-visible { outline: 2px solid #001E5F; outline-offset: 3px; }
+[data-testid="stDialog"]:has(.project-steps) .st-key-choose_mentor { gap: 18px; }
+@media(max-width: 480px) {
+  .project-steps { gap: 10px; font-size: 12px; }
+  .project-step { gap: 6px; }
+  .project-step-line { width: 20px; }
+}
+/* React Aria modal shell and controls used by the pinned Streamlit version. */
+[data-testid="stDialog"]:has(.project-steps) > div { width: min(760px, calc(100vw - 32px)); max-width: 760px; background: white; border-radius: 18px; }
+[data-testid="stDialog"]:has(.project-steps) [role="dialog"] { width: 100%; box-sizing: border-box; }
+[data-testid="stDialog"]:has(.project-steps) h2 p { color: #001E5F; font-size: 26px; font-weight: 700; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stTextInputRootElement"] { background: white; border: none; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stRadioOption"][data-selected="true"] > div > div:first-child { background: #001E5F; border-color: #001E5F; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stRadio"]:has([aria-label="What do you need first?"]) [data-testid="stRadioOption"] { border: 1px solid #ccd6e6; border-radius: 8px; padding: 9px 12px; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stRadio"]:has([aria-label="What do you need first?"]) [data-testid="stRadioOption"][data-selected="true"] { background: #e9f2ff; border-color: #001E5F; }
+[data-testid="stDialog"]:has(.project-steps) [data-testid="stElementContainer"]:has([data-testid="stFormSubmitButton"]) { display: flex; justify-content: flex-end; }
+[data-testid="stDialog"]:has(.project-steps) div:has(> [data-testid="stFormSubmitButton"]) { width: 100%; justify-content: flex-end; }
+
+/* Match the directory palette in pointer and keyboard interaction states. */
+.st-key-projects_content [data-testid="stExpander"] summary:hover,
+.st-key-projects_content [data-testid="stExpander"] summary:focus-visible,
+.st-key-projects_content [data-testid="stExpander"] button[aria-expanded]:hover,
+.st-key-projects_content [data-testid="stExpander"] button[aria-expanded]:focus-visible {
+  background: #e9f2ff; color: #001E5F;
+}
+
+/* Expanded panels must not inherit the application's original green theme. */
+:is(.st-key-projects_content, [data-testid="stDialog"]:has(.project-steps)) [data-testid="stExpander"] details {
+  background: #fff; border-color: #cbd6e7; border-radius: 9px; overflow: hidden;
+}
+:is(.st-key-projects_content, [data-testid="stDialog"]:has(.project-steps)) [data-testid="stExpander"] summary {
+  background: #fff; color: #001E5F;
+}
+:is(.st-key-projects_content, [data-testid="stDialog"]:has(.project-steps)) [data-testid="stExpander"] details[open] > summary,
+:is(.st-key-projects_content, [data-testid="stDialog"]:has(.project-steps)) [data-testid="stExpander"] summary:hover,
+:is(.st-key-projects_content, [data-testid="stDialog"]:has(.project-steps)) [data-testid="stExpander"] summary:focus-visible {
+  background: #e9f2ff; color: #001E5F; border-color: #cbd6e7;
+}
+:is(.st-key-projects_content, [data-testid="stDialog"]:has(.project-steps)) [data-testid="stExpanderDetails"] {
+  background: #fff; border-color: #cbd6e7;
+}
+.st-key-projects_content [data-testid="stExpander"] [data-testid="stTextInputRootElement"],
+.st-key-projects_content [data-testid="stExpander"] [data-testid="stSelectbox"] [role="group"] {
+  background: #fff; border: 1px solid #cbd6e7; border-radius: 8px; min-height: 42px;
+}
+.st-key-projects_content [data-testid="stExpander"] input {
+  background: transparent; color: #001E5F; font-size: 14px;
+}
+.st-key-projects_content [data-testid="stExpander"] [data-testid="stWidgetLabel"] p {
+  color: #132b50; font-size: 13px; font-weight: 600;
+}
+.st-key-projects_content [data-testid="stExpander"] [data-testid="stCaptionContainer"] p { color: #65738c; }
+.st-key-projects_content [data-testid="stExpander"] [data-testid="stTextInputRootElement"]:focus-within {
+  border-color: #001E5F; box-shadow: 0 0 0 2px #001e5f14;
+}
+
+/* Project ownership and destructive-action controls. */
+[class*="st-key-project_card_"] [data-testid="stPopover"] button { background: transparent; color: #001E5F; border: none; }
+.st-key-delete_project_confirmation button[kind="primary"] { background: #b42318; border-color: #b42318; color: white; }
+.st-key-delete_project_confirmation button[kind="primary"]:disabled { opacity: .45; }
+
+[data-testid="stDialog"]:has(.st-key-delete_project_confirmation) > div { background: white; border: 1px solid #d5ddeb; border-radius: 16px; }
+[data-testid="stDialog"]:has(.st-key-delete_project_confirmation) h2 p { color: #001E5F; font-size: 24px; }
+.st-key-delete_project_confirmation [data-testid="stTextInputRootElement"] { background: white; border: 1px solid #cbd6e7; border-radius: 8px; }
+.st-key-delete_project_confirmation input { color: #001E5F; }
+.st-key-delete_project_confirmation button[kind="secondary"] { background: white; color: #001E5F; border-color: #cbd6e7; }
+
+/* Project action menus render in a portal, outside the project card. */
+[data-testid="stPopoverBody"]:has([class*="st-key-delete_project_"]) {
+  background: #fff; border: 1px solid #d5ddeb; border-radius: 12px;
+  box-shadow: 0 8px 28px #001e5f14;
+}
+[class*="st-key-delete_project_"] [data-testid="stButton"] button[kind="secondary"] {
+  background: #fff; color: #001E5F; border: 1px solid #cbd6e7; border-radius: 8px;
+}
+[class*="st-key-delete_project_"] [data-testid="stButton"] button[kind="secondary"]:hover {
+  background: #e9f2ff; color: #001E5F; border-color: #aabedc;
+}
+[class*="st-key-delete_project_"] [data-testid="stButton"] button[kind="secondary"]:focus-visible {
+  background: #e9f2ff; outline: 2px solid #001E5F; outline-offset: 2px;
+}

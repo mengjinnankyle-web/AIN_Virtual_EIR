@@ -1,10 +1,10 @@
 /* Visual tokens for the prototype. Theme colors themselves live in .streamlit/config.toml. */
 :root {
-  --ink: #163d33;
-  --muted: #6b7a75;
-  --line: #e3e8e6;
-  --chip-bg: #e9efec;
-  --chip-fg: #2c3e38;
+  --ink: #001e5f;
+  --muted: #687187;
+  --line: #e1e5ed;
+  --chip-bg: #edf1f8;
+  --chip-fg: #40567e;
   --chip-warn-bg: #fdf1dc;
   --chip-warn-fg: #7a4b00;
   --chip-ok-bg: #e3f2ea;
@@ -33,7 +33,7 @@ h1, h2, h4 { color: var(--ink); letter-spacing: -0.01em; }
 [data-testid="stChatMessage"] img { border-radius: 50%; }
 [data-testid="stChatMessage"] { padding: .75rem; }
 [data-testid="stChatMessage"] [data-testid="stButton"] button { min-height: 1.7rem; padding: .1rem .6rem; font-size: .8rem; }
-.st-key-mentor_briefing { background: #f6f9f7; }
+.st-key-mentor_briefing { background: #f6f7f9; }
 .chat-note { text-align: center; color: var(--muted); font-size: .8rem; margin: .4rem 0 .8rem;
              border-top: 1px dashed var(--line); padding-top: .4rem; }
 
@@ -43,20 +43,20 @@ h1, h2, h4 { color: var(--ink); letter-spacing: -0.01em; }
        border-radius: 999px; vertical-align: middle; margin-left: 4px; text-transform: none; }
 .src.team { background: #eef2f0; color: #3d4f49; }
 .src.records { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
-.src.eir { background: #ece8fb; color: #43398f; }
+.src.eir { background: #edf1f9; color: #405e9a; }
 .st-key-ov_head h2 { margin-bottom: 0; padding-bottom: 0; }
 .ov-line { font-size: 1.12rem; color: var(--ink); margin: .1rem 0 .15rem; }
-.st-key-ov_focus, .st-key-ov_start { background: #f6f4fd; border-left: 4px solid #6b5fc7; border-radius: 10px;
+.st-key-ov_focus, .st-key-ov_start { background: #fcf8ef; border-left: 4px solid #e9a22b; border-radius: 10px;
                                      padding: 16px 20px 10px; margin: .7rem 0 .9rem; }
-.st-key-ov_focus h3, .st-key-ov_start h3 { margin: .1rem 0 .3rem; color: #2a2560; }
+.st-key-ov_focus h3, .st-key-ov_start h3 { margin: .1rem 0 .3rem; color: #001e5f; }
 .ov-k { color: var(--muted); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
 .ov-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: .1rem 0 .35rem; }
 .ov-step { font-size: .82rem; padding: 3px 12px; border-radius: 999px; background: var(--chip-bg); color: var(--muted); }
 .ov-step.done { background: var(--chip-ok-bg); color: var(--chip-ok-fg); }
-.ov-step.now { background: #216451; color: #fff; font-weight: 600; }
-.ov-draft { color: #43398f; font-weight: 600; font-size: .85rem; }
-.chip.ai { background: #e8e4fb; color: #43398f; font-weight: 600; letter-spacing: 0; }
-.st-key-ov_add [data-testid="stFileUploaderDropzone"] { border: 2px dashed #216451; background: #f3f8f5; }
+.ov-step.now { background: #001e5f; color: #fff; font-weight: 600; }
+.ov-draft { color: #405e9a; font-weight: 600; font-size: .85rem; }
+.chip.ai { background: #edf1f9; color: #405e9a; font-weight: 600; letter-spacing: 0; }
+.st-key-ov_add [data-testid="stFileUploaderDropzone"] { border: 2px dashed #001e5f; background: #f3f8f5; }
 .st-key-ov_saved { background: #f1f7f3; }
 
 /* Consultant rail and drawer (Mentor page; docs/DECISIONS.md "Consultant drawer"). The page adds its right padding
@@ -83,9 +83,9 @@ h1, h2, h4 { color: var(--ink); letter-spacing: -0.01em; }
 /* Practice (ui/pages/practice.py): home cards, the session, the feedback card. Character colours come from the page. */
 .practice-who { display: flex; gap: 10px; align-items: center; line-height: 1.4; }
 .practice-who img { border-radius: 50%; flex: none; }
-.st-key-practice_recommended { background: #f6f9f7; }
+.st-key-practice_recommended { background: #f6f7f9; }
 [class*="st-key-pcard_"] { min-height: 100%; }
-.practice-knows { background: #f6f9f7; border-radius: 8px; padding: 8px 10px; font-size: .85rem; color: var(--chip-fg);
+.practice-knows { background: #f6f7f9; border-radius: 8px; padding: 8px 10px; font-size: .85rem; color: var(--chip-fg);
                   margin-bottom: .5rem; }
 .st-key-practice_head { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 4px; }
 .st-key-practice_transcript { max-height: calc(100vh - 21rem) !important; min-height: 12rem; }

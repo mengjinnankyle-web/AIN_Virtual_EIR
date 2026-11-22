@@ -6,14 +6,14 @@ so pages never touch raw keys (widget keys aside).
 """
 from .core import (HOME, PRACTICE, AppState, PageContext, account, accounts, app_state, clear_saved_file,
                    close_dialog, close_drawer, close_practice_setup, close_rehearsal, coach, context, dialog, drawer,
-                   file_saved, flash, go_to, leave_venture, nav_key, navigated, next_upload_round, open_dialog,
+                   file_saved, filestore, flash, go_to, leave_venture, nav_key, navigated, next_upload_round, open_dialog,
                    open_drawer, open_practice_setup, open_rehearsal, open_venture, pop_discussion, pop_flash,
                    pop_invite, practice_setup, rehearsal, repo, request_discussion, request_invite, reset, saved_file,
                    sign_in, sign_out, upload_round)
 
 __all__ = ["HOME", "PRACTICE", "AppState", "PageContext", "account", "accounts", "app_state", "clear_saved_file",
            "close_dialog", "close_drawer", "close_practice_setup", "close_rehearsal", "coach", "context", "dialog",
-           "drawer", "file_saved", "flash", "go_to", "leave_venture", "nav_key", "navigated", "next_upload_round",
+           "drawer", "file_saved", "filestore", "flash", "go_to", "leave_venture", "nav_key", "navigated", "next_upload_round",
            "open_dialog", "open_drawer", "open_practice_setup", "open_rehearsal", "open_venture", "pop_discussion",
            "pop_flash", "pop_invite", "practice_setup", "rehearsal", "repo", "request_discussion", "request_invite",
            "reset", "saved_file", "sign_in", "sign_out", "upload_round"]

@@ -1,0 +1,65 @@
+/* Only the signed-out page receives these styles. */
+.stApp:has(.st-key-login_page) { background: #001E5F; }
+[data-testid="stAppViewContainer"]:has(.st-key-login_page) [data-testid="stHeader"] { display: none; }
+.stApp:has(.st-key-login_page) [data-testid="stHeader"] { background: transparent; pointer-events: none; }
+.stApp:has(.st-key-login_page) .block-container { max-width: none; padding: 0; }
+.stApp:has(.st-key-login_page) [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 0; }
+.st-key-login_page { min-height: 100svh; }
+.st-key-login_page h1 a[href^="#"],
+.st-key-login_page h2 a[href^="#"] { display: none !important; }
+.st-key-login_page > [data-testid="stHorizontalBlock"] { gap: 0; align-items: stretch; }
+.st-key-login_page [data-testid="stColumn"] { min-width: 0; }
+.login-hero { position: relative; min-height: 100svh; overflow: hidden; color: #001E5F;
+  background-image: linear-gradient(180deg, #dcebf5 0%, #dcebf5 35%, rgba(235,243,249,.78) 50%, rgba(234,241,245,.40) 70%, rgba(232,239,242,.78) 100%), url("CAMPUS_IMAGE_URI");
+  background-color: #dcebf5; background-size: cover, max(100%, 97.5svh) auto; background-position: center, center bottom; background-repeat: no-repeat; }
+.login-brand { position: relative; display: flex; align-items: center; gap: 22px; padding: 7vh 9% 0; }
+.login-brand img { width: clamp(140px, 18vw, 230px); max-width: 45%; height: auto; mix-blend-mode: multiply; }
+.login-center { border-left: 1px solid #001E5F; padding-left: 22px; line-height: 1.2; }
+.login-center strong { display: block; font-size: clamp(18px, 1.65vw, 24px); font-weight: 750; white-space: nowrap; }
+.login-center span { display: block; margin-top: 4px; font-size: clamp(10px, .85vw, 12px); }
+.login-intro { position: relative; margin: 12vh 9% 0; }
+.login-accent { width: 58px; height: 6px; background: #ffd326; border-radius: 10px; }
+.login-intro h1 { color: #001E5F; font: 700 clamp(48px, 5vw, 76px)/1.15 Georgia, 'Times New Roman', serif; letter-spacing: -2px; padding: 13px 0 0; margin: 0; }
+.login-intro p { color: #596474; font-size: clamp(18px, 1.65vw, 24px); margin: 0; }
+.login-ribbon { position: absolute; bottom: 0; left: 0; width: 100%; height: 10%; background: #ffd326; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.login-ribbon::after { content: ''; position: absolute; inset: 11px 0 0; background: #001E5F; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.st-key-login_form { min-height: 100svh; justify-content: center; padding: 48px clamp(28px, 4vw, 72px); background: #001E5F; gap: 20px; }
+.login-heading { margin-bottom: 12px; }
+.login-heading h2 { color: #fff; font-size: 44px; font-weight: 750; margin: 0 0 20px; padding: 0; line-height: 1.2; }
+.login-heading p { color: #e4eaf5; font-size: 16px; margin: 16px 0 0; }
+.st-key-login_form [data-testid="stWidgetLabel"] p { color: #f0f3fa; font-weight: 600; }
+.st-key-login_form [data-baseweb="select"] > div { background: transparent; color: #f4f6fc; border-color: #7183a3; border-radius: 10px; min-height: 48px; }
+.st-key-login_form [data-baseweb="select"] svg { fill: #f4f6fc; }
+.st-key-login_form [data-testid="stButton"] { margin-top: 9px; }
+.st-key-login_form [data-testid="stButton"] button { background: #ffd326; color: #001E5F; border: 1px solid #ffd326; min-height: 48px; border-radius: 8px; flex-direction: row-reverse; gap: 12px; }
+.st-key-login_form [data-testid="stButton"] button p { font-size: 16px; font-weight: 650; }
+.st-key-login_form [data-testid="stButton"] button:hover { background: #ffe16a; border-color: #ffe16a; }
+.st-key-login_form [data-testid="stButton"] button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .st-key-login_page > [data-testid="stHorizontalBlock"] { flex-direction: column; }
+  .st-key-login_page [data-testid="stColumn"] { width: 100%; flex: auto; }
+  .login-hero { min-height: 460px; background-size: cover, auto 65%; background-position: center, center bottom; }
+  .login-brand { padding-top: 32px; gap: 18px; }
+  .login-center { padding-left: 18px; }
+  .login-intro { margin-top: 70px; }
+  .login-intro h1 { font-size: clamp(42px, 10vw, 60px); letter-spacing: -2px; }
+  .st-key-login_form { min-height: 400px; padding: 48px 8%; }
+}
+
+.st-key-login_form [data-testid="stSelectbox"] [role="group"] { background: transparent; border: 1px solid #7183a3; border-radius: 10px; min-height: 48px; }
+.st-key-login_form [data-testid="stSelectbox"] input { color: #f4f6fc; background: transparent; font-size: 15px; }
+.st-key-login_form [data-testid="stSelectbox"] button { color: #f4f6fc; background: transparent; }
+
+/* Keep the form centered with a restrained measure on wide desktop screens. */
+.st-key-login_form > [data-testid="stElementContainer"] { width: 100%; max-width: 390px; margin-left: auto; margin-right: auto; }
+.st-key-login_form [data-testid="stWidgetLabel"] p { font-size: 13px; }
+@media (min-width: 761px) {
+  .st-key-login_page > [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; }
+}
+@media (max-width: 420px) {
+  .login-brand { gap: 14px; padding-left: 7%; padding-right: 7%; }
+  .login-center { padding-left: 14px; }
+  .login-center strong { font-size: 17px; }
+  .login-intro { margin-left: 7%; margin-right: 7%; }
+  .login-heading h2 { font-size: 36px; }
+}

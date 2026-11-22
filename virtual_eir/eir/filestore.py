@@ -8,6 +8,7 @@ with access control and encryption). Only team members can open them in the app.
 """
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from typing import Protocol
 
@@ -19,6 +20,7 @@ class FileStore(Protocol):
     def put(self, key: str, data: bytes) -> None: ...
     def get(self, key: str) -> bytes: ...  # raises KeyError when missing
     def delete(self, key: str) -> None: ...
+    def delete_project(self, venture_id: str) -> None: ...
 
 
 def _seed(key: str) -> bytes:
@@ -55,6 +57,13 @@ class LocalFileStore:
             raise KeyError(key)
         return path.read_bytes()
 
+    def delete_project(self, venture_id: str) -> None:
+        if not venture_id or Path(venture_id).name != venture_id or venture_id in (".", ".."):
+            raise ValueError("Invalid project ID")
+        folder = self._path(venture_id)
+        if folder.is_dir():
+            shutil.rmtree(folder)
+
     def delete(self, key: str) -> None:
         if not key.startswith(SEED):
             self._path(key).unlink(missing_ok=True)
@@ -78,3 +87,10 @@ class MemoryFileStore:
 
     def delete(self, key: str) -> None:
         self._items.pop(key, None)
+
+    def delete_project(self, venture_id: str) -> None:
+        if not venture_id or "/" in venture_id or venture_id in (".", ".."):
+            raise ValueError("Invalid project ID")
+        for key in list(self._items):
+            if key.startswith(venture_id + "/"):
+                del self._items[key]

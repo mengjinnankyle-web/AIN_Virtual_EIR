@@ -593,6 +593,8 @@ def test_the_mentors_practice_suggestion_opens_the_setup_with_its_settings():
 
 # ---- projects, the menu and its dialogs ----
 def create_project(at, name, traction=Traction.NOT_YET, goal=Goal.SHAPE):
+    if at.session_state["app_state"].dialog != "create_project":
+        click(at, "New Project")
     prefix = f"create_project_{at.session_state['app_state'].account_id}"
     at.text_input(key=f"{prefix}_name").input(name)
     at.text_input(key=f"{prefix}_description").input("Share idle lab equipment")
@@ -624,6 +626,41 @@ def test_create_a_project_with_the_recommended_mentor_and_invite_a_teammate(demo
     click(at, "Join project")
     assert s.page == "Mentor" and s.venture_id == v.id and v.member_for_account("bob") is not None
     assert "Let's start by listing the labs we know." in visible_text(at)
+
+
+def test_create_project_back_restores_all_answers_and_subsequent_edits():
+    at = sign_in("priya")
+    click(at, "New Project")
+    prefix = "create_project_priya"
+    fields = {
+        "name": "text_input",
+        "description": "text_input",
+        "traction": "radio",
+        "goal": "radio",
+        "stage": "selectbox",
+        "type": "selectbox",
+        "background": "selectbox",
+        "ip": "checkbox",
+    }
+    at.checkbox(key=f"{prefix}_ip").check()
+    for field in ("stage", "type", "background"):
+        widget = at.selectbox(key=f"{prefix}_{field}")
+        widget.select_index(1)
+    create_project(at, "Lab Share", traction=Traction.YES, goal=Goal.IMPROVE)
+    expected = dict(at.session_state[f"{prefix}_pending"])
+    for round_number in range(2):
+        click(at, "Back")
+        for field, widget_type in fields.items():
+            # Fetch the current widget collection after each rerender.
+            collection = getattr(at, widget_type)
+            assert collection(key=f"{prefix}_{field}").value == expected[field]
+        if round_number == 0:
+            expected.update(name="Lab Share revised", description="Updated description", ip=False)
+            at.text_input(key=f"{prefix}_name").input(expected["name"])
+            at.text_input(key=f"{prefix}_description").input(expected["description"])
+            at.checkbox(key=f"{prefix}_ip").uncheck()
+            click(at, "Next: choose your Virtual EIR")
+            assert at.session_state[f"{prefix}_pending"] == expected
 
 
 def test_a_human_eir_brief_is_shared_only_with_consent():
@@ -669,3 +706,50 @@ def test_staff_sees_the_directory_but_not_workspaces():
     assert "Venture directory" in " ".join(title.value for title in at.title)
     assert "Campus Loop" in visible_text(at) and "LumaSense" in visible_text(at)
     assert not any(button.key and button.key.startswith("open_") for button in at.button)
+
+
+def test_project_directory_search_and_modal_entry():
+    at = sign_in("alice")
+    assert not any(t.label == "Project name" for t in at.text_input)
+    assert any(b.key == "open_V-CAMPUS" for b in at.button)
+    at.text_input(key="project_search_alice").input("no matching venture here").run()
+    ok(at)
+    assert not any(b.key and b.key.startswith("open_") for b in at.button)
+    assert any("No projects match" in i.value for i in at.info)
+    at.text_input(key="project_search_alice").input("campus").run()
+    assert any(b.key == "open_V-CAMPUS" for b in at.button)
+    assert not any(w.key == "project_stage_alice" for w in at.selectbox)
+    click(at, "New Project")
+    assert any(t.label == "Project name" for t in at.text_input)
+    click(at, "Next: choose your Virtual EIR")
+    assert any(e.value == "Enter a project name." for e in at.error)
+    assert not any(b.label == "Start with Launch" for b in at.button)
+
+
+def test_owner_can_cancel_and_confirm_project_deletion():
+    at = sign_in("alice")
+    v = venture(at)
+    assert v.owner_account_id == "alice"
+    click(at, key="delete_project_V-CAMPUS")
+    assert at.button(key="confirm_delete_V-CAMPUS").disabled
+    click(at, "Cancel")
+    assert venture(at).id == "V-CAMPUS"
+    click(at, key="delete_project_V-CAMPUS")
+    at.text_input(key="delete_name_V-CAMPUS").input("wrong").run()
+    assert at.button(key="confirm_delete_V-CAMPUS").disabled
+    at.text_input(key="delete_name_V-CAMPUS").input(v.name).run()
+    click(at, key="confirm_delete_V-CAMPUS")
+    assert not any(b.key == "open_V-CAMPUS" for b in at.button)
+    with pytest.raises(KeyError):
+        venture(at)
+
+
+def test_member_has_no_delete_action_and_deleted_workspace_returns_to_lobby():
+    at = open_campus("bob")
+    at.session_state["repo"].delete("V-CAMPUS")
+    at.run()
+    ok(at)
+    assert at.session_state["app_state"].venture_id is None
+    assert any("no longer available" in i.value for i in at.info)
+    at = sign_in("bob")
+    assert not any(b.key == "delete_project_V-CAMPUS" for b in at.button)

@@ -209,3 +209,8 @@ def lead_view_of_practice(v: Venture, r: Rehearsal) -> str:
              f"The student's note: {r.shared_note}" if r.shared_note else "",
              "This was practice with an AI character: nothing in it is evidence."]
     return "\n".join(line for line in lines if line)
+
+
+def is_owner(account: Account, v: Venture) -> bool:
+    """Ownership requires an explicit account ID and current project membership."""
+    return can_open(account, v) and bool(v.owner_account_id) and v.owner_account_id == account.id
