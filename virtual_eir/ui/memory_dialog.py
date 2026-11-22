@@ -14,18 +14,9 @@ from ui import state
 def render(ctx: state.PageContext) -> None:
     v = ctx.venture
     st.write("Review what your team has recorded and find earlier discussions with their sources.")
-    a, b, c = st.columns(3)
+    a, b = st.columns(2)
     a.metric("Saved messages", len(v.conversation))
-    b.metric("Daily summaries", len(v.day_summaries))
-    c.metric("Assumptions", len(v.hypotheses))
-
-    st.markdown("**Current project records**")
-    st.write(v.focus.text or "Your team has not chosen a focus yet.")
-    for hypothesis in v.hypotheses[:8]:
-        st.write(f"• {hypothesis.statement}")
-        st.caption(f"{hypothesis.rung.plain} · {hypothesis.status.value}")
-    st.caption("Current records guide your Virtual EIR. Earlier statements remain attributed history; "
-               "a retrieved statement does not become new evidence.")
+    b.metric("Assumptions", len(v.hypotheses))
 
     st.markdown("**Find an earlier discussion**")
     if v.ip_sensitive:
