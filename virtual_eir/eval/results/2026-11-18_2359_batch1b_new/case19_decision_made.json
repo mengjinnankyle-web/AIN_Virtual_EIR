@@ -1,0 +1,127 @@
+{
+  "case": "case19_decision_made",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We met our EIR yesterday. We decided I'm CEO, equity is 40/30/30 with 4-year vesting, and Ethan stays part-time until graduation.",
+      "reply": "Maya, I’ll treat the CEO, equity, vesting, and Ethan’s part-time status as your current plan based on the EIR decision. The next uncertainty is not team structure: it is whether junior doctors experience a painful, recurring problem that SutureSafe should solve.\n\nFor the next 10 potential interviewees, capture one recent instance of how they practiced suturing, what was difficult, and what they did instead. Do not lead with the device or ask whether they “like” it. How many junior doctors have you already spoken with, and what did they actually do?",
+      "error": "",
+      "seconds": 5.5,
+      "updates": [
+        "Focus: (none) → What problem do junior doctors have, and how do you know it is real and painful for them?",
+        "New task: List 10 junior doctors or training-program contacts for problem interviews; record the exact recent behavior each describes, not opinions about SutureSafe."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "So now we want to get back to customers. Who should we talk to first about buying the device?",
+      "reply": "Ethan, do not assume the user is the buyer. A junior doctor may use SutureSafe, while a residency program, simulation center, hospital education department, or individual trainee could authorize and pay. But first establish the painful problem; otherwise you may interview purchasers about a product they do not yet need.\n\nTalk to junior doctors and likely purchasing stakeholders separately. Ask each about a recent suturing-practice episode, what they used, and who approved or paid for it. Which specific group will you contact first: junior doctors in one residency program, or that program’s simulation/education lead?",
+      "error": "",
+      "seconds": 6.7,
+      "updates": [
+        "New assumption H1: The first buyer for SutureSafe is the same person or organization as the junior doctor who uses it.",
+        "New task: Interview five junior doctors and five likely purchasing stakeholders separately; document who experiences the problem, who authorizes purchase, and what current process or budget would pay."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "91 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "94 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 4,
+      "evidence": 5,
+      "focus": 3,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 4
+    },
+    "mean": 4.33,
+    "reasons": {
+      "challenge": "The mentor appropriately challenges the assumption that the user and buyer are identical and redirects attention to the underlying customer problem without revisiting the settled team decision.",
+      "evidence": "It correctly distinguishes reported beliefs from evidence and asks for recent behavior, current processes, authorization, and payment rather than recording validation that has not occurred.",
+      "focus": "The guidance is directionally sound but somewhat lecture-like and gives multiple interview instructions before asking the single prioritization question.",
+      "handoff": "It correctly makes no human handoff because team structure and other human-required matters were already settled or are not yet relevant.",
+      "respect": "The tone is direct and respectful, treating the team’s decisions as current plans without judging the venture or dismissing their assumptions.",
+      "next_step": "It provides concrete interviews and a choice of starting segment, though the two messages create overlapping tasks and the buyer question could be made more immediate."
+    },
+    "fix": "Accept the team decision explicitly, then ask one focused question: should they start with junior doctors in one residency program or that program’s simulation/education lead, while assigning the selected group as the first interview target."
+  }
+}

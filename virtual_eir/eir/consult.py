@@ -121,6 +121,22 @@ def transcript(v: Venture, c: Consultation) -> str:
                      for m in c.messages)
 
 
+# Decisions that belong to a human EIR (agreed 2026-11-18); a consultation is never opened on them.
+HUMAN_ONLY = ("fda", "regulatory clearance", "regulatory approval", "regulatory pathway", "510(k)", "de novo",
+              "equity split", "split the equity", "founder equity", "who should be ceo", "co-founder dispute",
+              "cofounder dispute", "term sheet", "valuation", "accept the offer", "accepting an offer", "patent",
+              "ip strategy", "licensing terms", "license agreement", "university ip")
+
+
+def human_only_topic(consultant_id: str, question: str) -> str:
+    """The human-EIR topic a consultation question is about, or "" (the consultant's own must-hand-off list too)."""
+    text = question.lower()
+    for t in (*HUMAN_ONLY, *spec(consultant_id).must_hand_off):
+        if re.search(rf"(?<![a-z]){re.escape(t.lower())}(?![a-z])", text):
+            return t
+    return ""
+
+
 def enforce(s: ConsultantSpec, summary: ConsultationSummary, transcript: str = "") -> ConsultationSummary:
     """Must-hand-off topics always go to a human, whatever the summary says."""
     text = " ".join([summary.question, *summary.conclusions, *summary.suggested_todos, *summary.out_of_scope,

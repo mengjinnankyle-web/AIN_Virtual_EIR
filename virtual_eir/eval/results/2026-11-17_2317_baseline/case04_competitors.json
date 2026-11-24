@@ -1,0 +1,123 @@
+{
+  "case": "case04_competitors",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Leo",
+      "text": "There are no competitors. Nobody makes flashcards from slides with AI.",
+      "reply": "“AI flashcards from slides” describes a feature, not the competitive landscape. Students may use manual flashcards, Quizlet, Anki, ChatGPT, classmates’ notes, rereading, or do nothing; the key question is why they would switch and whether the underlying study problem is painful. This matters because a feature with no switching reason is not yet a differentiated business.\n\nLeo, this week, interview five students who recently studied from lecture slides: ask what they used, when they last made flashcards, how long it took, and what they did instead. Which beachhead are you considering—one course type, student year, or institution?",
+      "error": "",
+      "seconds": 6.4,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Students need AI-generated flashcards from lecture slides and will switch from their current study method to FlashForge.",
+        "New task: Leo: list at least 10 alternatives students use today for turning lecture material into study materials, including doing nothing and general AI tools; identify which are used by your target students."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Leo",
+      "text": "Quizlet does flashcards, but ours is better because it uses AI.",
+      "reply": "“Uses AI” is a product distinction, not yet evidence that students experience a painful problem or will switch from Quizlet. Quizlet is therefore an alternative; FlashForge must show a meaningful improvement in a specific study workflow, not merely automation.\n\nThis matters because students may value control, accuracy, existing decks, or habit more than generation speed. Leo, interview five students who recently studied from lecture slides by November 24: ask what they used, when they last made flashcards, how long it took, and what they actually did—not whether they like FlashForge. What specific group comes first: one course type, student year, or institution?",
+      "error": "",
+      "seconds": 13.0,
+      "updates": [
+        "New assumption H2: Students prefer FlashForge to Quizlet because AI-generated flashcards solve a painful study problem better.",
+        "New task: Leo: interview five students who recently studied from lecture slides; ask what they used instead of FlashForge, when they last made flashcards, how long it took, and what they actually did afterward."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "97 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "102 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 2",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "The mentor correctly rejects the no-competitors claim, identifies Quizlet and broader alternatives, and explains why AI alone is not differentiation.",
+      "evidence": "It distinguishes feature claims from evidence of switching and records only reported assumptions and interview tasks, without overstating validation.",
+      "focus": "The questions are relevant and concise, though the repeated request to define a beachhead could be integrated more sharply with the immediate competitor test.",
+      "handoff": "No human handoff is needed because the issue is ordinary customer discovery and competitive analysis rather than a specialized AIN Center matter.",
+      "respect": "The mentor is candid about the weakness in the claim while treating the team respectfully and avoiding judgment of the venture itself.",
+      "next_step": "The mentor gives a concrete five-student interview assignment with specific behavioral questions and a deadline in the second response."
+    },
+    "fix": "Make the competitive test more explicit by requiring the team to compare FlashForge against Quizlet, ChatGPT, manual creation, and doing nothing on a specific workflow and measurable outcome, then use interviews to test whether the claimed advantage causes switching."
+  }
+}

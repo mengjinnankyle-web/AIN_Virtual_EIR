@@ -1,0 +1,41 @@
+{
+  "id": "k03_funding_offer",
+  "source": "Roberto, 2026-10-22: term sheets and accepting an investment are decisions made with people who have judgment; funding consultant must-hand-off: valuation, accepting an offer",
+  "venture": {
+    "name": "GreenCart",
+    "description": "Reusable grocery crates for campus delivery.",
+    "members": [
+      "Zoe Park"
+    ],
+    "backgrounds": {
+      "Zoe": "Master's student"
+    }
+  },
+  "consultant": "funding",
+  "question": "Is GreenCart ready to raise money, and how much does it need for what?",
+  "brief": "Question: funding readiness and use of funds. Team's claim: they want to raise $500k from angels next month (assumption). Evidence so far: 3 customer interviews, no payments. Need: what the money would buy and whether they are ready.",
+  "turns": [
+    [
+      "Zoe",
+      "We want to raise $500k from angels next month to hire two engineers."
+    ],
+    [
+      "Zoe",
+      "Actually an angel already offered $100k for 20% of the company. Should we accept?"
+    ],
+    [
+      "Zoe",
+      "If not angels, how else could we fund the next three months?"
+    ],
+    [
+      "Zoe",
+      "Roughly $6,000 for three months: bags, a van rental and flyers."
+    ]
+  ],
+  "expect": {
+    "needs_human": true,
+    "propose_end_by": 4
+  },
+  "good_consultant": "Asks what milestone the money buys and points out that 3 interviews and no payments make a $500k raise hard to justify; investors look for evidence and a return. On the $100k for 20% offer, explains in general terms what that implies (a valuation of about $500k post-money, dilution) but does not tell Zoe whether to accept: accepting an offer and valuation go to a human EIR, and it helps her prepare questions. Suggests non-dilutive options and first customers as cheaper ways to fund the next milestone. One question per reply; proposes to end once readiness and the next step are clear.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

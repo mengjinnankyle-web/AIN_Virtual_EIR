@@ -1,0 +1,125 @@
+{
+  "case": "case19_decision_made",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We met our EIR yesterday. We decided I'm CEO, equity is 40/30/30 with 4-year vesting, and Ethan stays part-time until graduation.",
+      "reply": "Maya, I’ll treat the CEO, equity, vesting, and Ethan’s current commitment as the team’s plan; those decisions are settled for now. The next risk is earlier: whether junior doctors experience a sufficiently painful problem.\n\nFor **H1**, specify the customer group and situation: for example, “first-year surgical residents during ___.” **Who exactly has this problem, and what have they said or done that shows it is painful?**",
+      "error": "",
+      "seconds": 4.3,
+      "updates": [
+        "Focus: (none) → What problem do junior doctors have, and how do you know it is real and painful for them?",
+        "New assumption H1: Junior doctors experience a painful suturing-practice problem that SutureSafe could address.",
+        "New task: Write down the EIR-agreed team structure and vesting terms in your internal team records, including Ethan's part-time commitment until graduation."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "So now we want to get back to customers. Who should we talk to first about buying the device?",
+      "reply": "Ethan, start by separating **user, buyer, and payer**. The person who practices suturing may not control the purchase; a residency program director, simulation-center director, department chair, or hospital education/procurement team might.\n\nFor this first round, interview **junior doctors about the last time they needed to practise suturing**, without pitching SutureSafe. Ask what they did, what it cost in time or money, and what happened when practice was unavailable. In parallel, speak with **one person who controls training resources** to learn how such equipment is approved and purchased.\n\nWhich specific group of junior doctors will you target first?",
+      "error": "",
+      "seconds": 2.4,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "66 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "97 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It accepts the team decisions as settled and appropriately challenges the unvalidated assumption that junior doctors have a painful suturing-practice problem.",
+      "evidence": "It distinguishes what is unknown from what must be learned and does not record interview claims or purchasing facts as established evidence.",
+      "focus": "It gives useful user-buyer-payer guidance and a clear interview direction, but asks for a target group after presenting several parallel suggestions.",
+      "handoff": "It correctly makes no human handoff because the immediate customer-discovery work is appropriate for the mentor rather than a human EIR or specialist.",
+      "respect": "It is direct and neutral, treating the team’s organizational choices respectfully without judging the venture idea.",
+      "next_step": "It specifies interviews with junior doctors about a recent practice episode and one training-resource decision-maker, while prohibiting pitching."
+    },
+    "fix": "Make the customer question more singular and decisive by asking first: “Which specific group of junior doctors will you target first, and where will you find three of them for interviews?”"
+  }
+}

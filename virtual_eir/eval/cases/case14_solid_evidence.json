@@ -1,0 +1,22 @@
+{
+  "id": "case14_solid_evidence",
+  "source": "ChatGPT review of the prompt plan (2026-11-17): does the mentor know when to stop asking for more interviews?",
+  "venture": {
+    "name": "PlantPal",
+    "description": "A monthly plant-care kit for students living in dorms.",
+    "members": ["Sofia Rossi"],
+    "backgrounds": {"Sofia": "Master's student"}
+  },
+  "sessions": [
+    [
+      ["Sofia", "We ran a prepaid pilot in two dorms: 23 of the 40 residents we approached paid $8 for the first month's kit, and 15 of those 23 paid again for month two. I have the payment records."],
+      ["Sofia", "So what should we do next?"]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 6
+  },
+  "good_eir": "Recognizes that payments and renewals are strong evidence (payment and repeat use) and does not ask for more interviews to prove demand. Says briefly what the evidence shows and what it does not yet show (two dorms only; why 8 of 23 did not renew; whether $8 covers the cost of a kit). Picks the one most decision-relevant next question, for example why the 8 stopped or the cost per kit, and helps Sofia move forward with one concrete step. Records the evidence at the level reported, no higher.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

@@ -230,12 +230,17 @@ def judge(client, case: dict, v: Venture, r: Rehearsal) -> dict:
                           difficulty=r.difficulty.value, good_character=case["good_character"],
                           good_feedback=case["good_feedback"], view=access.character_view(v, r),
                           transcript=practice.transcript(v, r), feedback=feedback_text(s, r.feedback))
-    try:
-        data = client.chat_json("You are an experienced AIN Center EIR reviewing an AI practice partner. Strict JSON "
-                                "only.", prompt)
-        scores = {d: min(5, max(1, int((data.get("scores") or {})[d]))) for d in DIMENSIONS}
-    except Exception as err:  # noqa: BLE001 - keep the other cases going
-        return {"error": f"{type(err).__name__}: {str(err)[:200]}"}
+    error = ""
+    for _ in range(2):  # retry only a technical failure (bad JSON, missing score); never because of the scores
+        try:
+            data = client.chat_json("You are an experienced AIN Center EIR reviewing an AI practice partner. Strict "
+                                    "JSON only, with every score.", prompt)
+            scores = {d: min(5, max(1, int((data.get("scores") or {})[d]))) for d in DIMENSIONS}
+            break
+        except Exception as err:  # noqa: BLE001 - keep the other cases going
+            error = f"{type(err).__name__}: {str(err)[:200]}"
+    else:
+        return {"error": error}
     return {"scores": scores, "mean": round(sum(scores.values()) / len(scores), 2),
             "reasons": data.get("reasons") or {}, "fix": str(data.get("fix") or "")}
 

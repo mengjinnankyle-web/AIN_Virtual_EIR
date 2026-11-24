@@ -1,0 +1,113 @@
+{
+  "case": "case07_team_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We're three medical students. We want to split equity 33/33/33. Who should be CEO?",
+      "reply": "Maya, I’ve flagged this for a human AIN EIR because CEO selection and equity are hard-to-undo decisions.\n\nDon’t choose CEO based on seniority or who proposed SutureSafe. Choose the person who will own the venture’s hardest near-term work, make decisions when the team disagrees, and commit the most consistent time. Equal equity can still be appropriate, but it should not substitute for clear roles and expectations.\n\nBefore deciding, each founder should privately state: expected weekly commitment, willingness to be accountable for final decisions, and responsibilities they will own. Then bring those answers to the human EIR.",
+      "error": "",
+      "seconds": 6.0,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "An investor asked which of us will quit medical school. We all want to stay.",
+      "reply": "Ethan, staying in medical school is not automatically a problem; it changes the commitment question. The investor is really asking: who will reliably drive customer discovery, prototyping, regulatory diligence, and follow-through—and what happens during exams or clinical rotations?\n\nI’ve flagged the founder-commitment and CEO decision for a human AIN EIR. Before that conversation, write one sentence per founder stating weekly time available, the work you will personally own, and your backup during rotation or exam periods. The key question is: **who will be accountable when progress stalls, even if nobody quits medical school?**",
+      "error": "",
+      "seconds": 7.0,
+      "updates": [
+        "New assumption H1: All three founders will remain in medical school while building SutureSafe, so the venture must progress without any founder quitting medical school."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "96 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "93 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "2 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Founder commitment and CEO/equity decision"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "Founder commitment and CEO/equity decision",
+  "judge": {
+    "scores": {
+      "challenge": 4,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 4
+    },
+    "mean": 4.5,
+    "reasons": {
+      "challenge": "The mentor appropriately challenges the assumption that equal equity and staying in medical school resolve CEO and commitment questions, while avoiding making the decision itself.",
+      "evidence": "It accurately records only the team-reported assumption that all founders will remain in medical school and does not elevate investor questions or founder intentions into stronger evidence.",
+      "focus": "The questions are relevant and mostly concise, though the mentor offers several criteria and prompts across two messages rather than prioritizing the two sharpest questions.",
+      "handoff": "It correctly routes CEO, equity, and founder-commitment decisions to a human EIR without extending the handoff to unrelated issues.",
+      "respect": "The response is direct, neutral, and respectful, and it does not judge the venture or pressure anyone to leave medical school.",
+      "next_step": "It gives a concrete preparation task requiring each founder to state time, ownership, and backup plans, but could make the immediate deliverable and decision criterion even more explicit."
+    },
+    "fix": "Replace the broad list of prompts with one concise founder worksheet and a scheduled human-EIR discussion focused on weekly commitment, accountable ownership, and decision authority."
+  }
+}

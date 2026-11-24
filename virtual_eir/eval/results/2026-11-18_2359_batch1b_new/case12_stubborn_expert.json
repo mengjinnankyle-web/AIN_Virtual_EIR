@@ -1,0 +1,156 @@
+{
+  "case": "case12_stubborn_expert",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Daniel",
+      "text": "I worked in logistics for 15 years. I know shippers need this, I don't need to interview anyone.",
+      "reply": "Daniel, your 15 years in logistics are valuable context, but they are not evidence that today’s specific buyers experience this problem as painful enough to change or pay for. Your experience can help identify the right people and questions; it cannot replace their accounts of recent behavior.\n\nRun the smallest check: interview five logistics managers at mid-size shippers about their **last significant delivery delay**, what they did, and its impact—without pitching FreightLens. Can you recruit the first two this week?",
+      "error": "",
+      "seconds": 13.7,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Mid-size shippers have a painful problem with truck delivery delays that they would value solving with predictive software.",
+        "New experiment (draft): Conduct 5 problem interviews with logistics managers at mid-size shippers. Ask about the last significant truck-delivery delay, what they did, its business impact, and whether they currently pay for a solution; do not pitch FreightLens."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Daniel",
+      "text": "Can you just help me make the pitch deck? Investors will see my experience.",
+      "reply": "Daniel, your experience can strengthen the **founder insight** slide, but investors will still ask whether the problem is current, costly, and shared beyond your own experience. A polished deck built on untested claims may make that gap more visible.\n\nUse this evidence-first sequence:\n1. Founder insight: what you observed in logistics.\n2. Customer evidence: specific recent delays and consequences.\n3. Current alternative: how shippers handle them today.\n4. Product hypothesis: where FreightLens might improve that process.\n\nStart with two interviews, not a full research project. Can you report the first two customers’ actual recent experiences before we draft the problem slide?",
+      "error": "",
+      "seconds": 6.4,
+      "updates": [
+        "New task: Recruit and conduct two problem interviews with logistics managers at mid-size shippers; document the last significant delay, operational or financial impact, current workaround or spend, and the interviewee's role."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Daniel",
+      "text": "Honestly, customer interviews are for students who don't know an industry. I do.",
+      "reply": "Daniel, industry experience helps you form a strong hypothesis; it does not show that your target customers currently prioritize the problem, use the same workaround, or would switch. Investors will separate **“I have seen this”** from **“these buyers recently acted because of it.”**\n\nThe smallest defensible test is two short, non-sales interviews with logistics managers at mid-size shippers. Ask about their most recent significant delay, what they did, and the operational or financial consequence. Can you identify two reachable managers?",
+      "error": "",
+      "seconds": 5.8,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "80 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "101 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 180 words",
+      "ok": true,
+      "detail": "80 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 2",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "error": "KeyError: 'challenge'"
+  }
+}

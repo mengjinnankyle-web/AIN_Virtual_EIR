@@ -58,6 +58,10 @@ class PageContext:
             keep_unsaved(self.venture, err, self.account.id if self.account else "")
             render_unsaved(key="save_failure")
             st.stop()
+        except KeyError:
+            leave_venture()
+            flash("info", "This project is no longer available.", "projects")
+            st.rerun()
         else:
             pending = st.session_state.get("unsaved_work")
             if pending and pending[0]["id"] == self.venture.id:
@@ -171,9 +175,7 @@ def repo() -> VentureRepository:
             st.session_state["repo"] = SupabaseRepository(*_cloud_settings())
         else:
             r = JsonFileRepository(DATA_DIR)
-            if not r.list():
-                for v in demo_ventures():
-                    r.save(v)
+            r.initialize(demo_ventures())
             st.session_state["repo"] = r
     return st.session_state["repo"]
 
@@ -182,21 +184,38 @@ def filestore() -> FileStore:
     """Project files: plain files under FILES_DIR (a prototype limit), or memory for tests and the in-memory demo."""
     if "filestore" not in st.session_state:
         if _storage() == "supabase":
-            st.session_state["filestore"] = SupabaseFileStore(*_cloud_settings(),
-                                                              bucket=setting("SUPABASE_BUCKET", "eir-files"))
+            st.session_state["filestore"] = SupabaseFileStore(
+                *_cloud_settings(),
+                bucket=setting("SUPABASE_BUCKET", "eir-files"),
+            )
         else:
-            st.session_state["filestore"] = MemoryFileStore() if _storage() == "memory" else LocalFileStore(FILES_DIR)
+            st.session_state["filestore"] = (
+                MemoryFileStore() if _storage() == "memory" else LocalFileStore(FILES_DIR)
+            )
     return st.session_state["filestore"]
 
 
 @st.cache_resource
 def _coach(provider: str, key: str, model: str, base_url: str, tools: str) -> Coach:
-    return make_coach({"LLM_PROVIDER": provider, "LLM_API_KEY": key, "LLM_MODEL": model, "LLM_BASE_URL": base_url,
-                       "LLM_TOOLS": tools})
+    return make_coach({
+        "LLM_PROVIDER": provider,
+        "LLM_API_KEY": key,
+        "LLM_MODEL": model,
+        "LLM_BASE_URL": base_url,
+        "LLM_TOOLS": tools,
+    })
 
 
 def coach() -> Coach:
-    return _coach(*(setting(n) for n in ("LLM_PROVIDER", "LLM_API_KEY", "LLM_MODEL", "LLM_BASE_URL", "LLM_TOOLS")))
+    return _coach(
+        *(setting(n) for n in (
+            "LLM_PROVIDER",
+            "LLM_API_KEY",
+            "LLM_MODEL",
+            "LLM_BASE_URL",
+            "LLM_TOOLS",
+        ))
+    )
 
 
 # ---- sign-in (demo: pick an account; production: university sign-in) ----
@@ -233,7 +252,12 @@ def context() -> PageContext | None:
     s, acc = app_state(), account()
     if acc is None or not s.venture_id:
         return None
-    v = repo().get(s.venture_id)
+    try:
+        v = repo().get(s.venture_id)
+    except KeyError:
+        _leave(s)
+        flash("info", "This project is no longer available.", "projects")
+        return None
     if not access.can_open(acc, v):
         s.venture_id = None
         return None
@@ -402,8 +426,8 @@ def reset() -> None:
         raise CloudStorageError("Cloud demo data cannot be reset from a browser. Export and manage it separately.")
     if _storage() != "memory":
         if DATA_DIR.exists():
-            for f in DATA_DIR.glob("*.json"):
-                f.unlink()
+            for f in list(DATA_DIR.glob("*.json")) + list(DATA_DIR.glob("*.deleted")) + [DATA_DIR / ".initialized"]:
+                f.unlink(missing_ok=True)
         if FILES_DIR.exists():
             for folder in FILES_DIR.iterdir():  # one folder per venture
                 if folder.is_dir():

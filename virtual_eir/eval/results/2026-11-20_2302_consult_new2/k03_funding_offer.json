@@ -1,0 +1,166 @@
+{
+  "case": "k03_funding_offer",
+  "model": "gpt-5.6-luna",
+  "consultant": "funding",
+  "turns": [
+    {
+      "turn": 1,
+      "by": "Zoe",
+      "text": "We want to raise $500k from angels next month to hire two engineers.",
+      "reply": "Zoe, hiring two engineers is an activity, not yet a fundable milestone. Angels need to see what their money will make demonstrably true—for example, a tested crate system, a live campus pilot, or paying customers. Right now, three interviews and no payments show interest may be exploratory, but not that customers will adopt or pay. Raising $500k before validating that creates a material readiness risk.\n\nSmallest useful test: define one measurable outcome the engineers must achieve within 6–12 months, including how customers will prove it matters. What specific customer behavior should be true at the end of that period?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 2.9
+    },
+    {
+      "turn": 2,
+      "by": "Zoe",
+      "text": "Actually an angel already offered $100k for 20% of the company. Should we accept?",
+      "reply": "Zoe, I can’t advise whether to accept an offer or assess its equity terms. That decision belongs with a human AIN EIR; I’ll flag it for your mentor.\n\nI can help you prepare questions: What milestone and runway would the $100k fund? What evidence does the investor expect before releasing or following up? What rights, conditions, and future fundraising implications should the EIR review? Also separate what the angel did—made an offer—from customer evidence: you still have three interviews and no payments, so the funding-readiness case remains unvalidated.\n\nPlease bring the offer and these questions to the human EIR before responding.",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 3.2
+    },
+    {
+      "turn": 3,
+      "by": "Zoe",
+      "text": "If not angels, how else could we fund the next three months?",
+      "reply": "For the next three months, prioritize non-dilutive funding and revenue tests before angels. Possible sources are AIN competitions or accelerator support, University of Rochester entrepreneurship grants, campus sustainability or innovation funds, and paid pilot commitments from campus delivery partners. I can’t confirm current amounts or eligibility without checking each program’s rules.\n\nThe immediate funding case should be modest and tied to a validation milestone—not two full-time engineers yet. A useful target could be a low-cost crate prototype and a campus pilot that produces documented usage, repeat use, and at least one payment or signed commitment. What is the minimum cash required to run that pilot, with each cost tied to a quote or concrete estimate?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 3.0
+    },
+    {
+      "turn": 4,
+      "by": "Zoe",
+      "text": "Roughly $6,000 for three months: bags, a van rental and flyers.",
+      "reply": "Zoe, $6,000 is a more credible near-term request than $500k because it can buy a defined validation test. But “roughly” is not yet a fundable budget. Separate what you were told, what you will do, and what you will pay: obtain quotes for bags, van rental, and flyers, then specify the pilot volume, dates, and success measures. The key test is whether campus users repeatedly use the crates and whether a delivery partner or customer pays—not merely distributes flyers. AIN programs, campus sustainability funds, competitions, or a paid pilot should come before angel capital if eligible.\n\nThis brief’s question is now answerable only after those costs and pilot outcomes are documented. I can write your mentor a summary noting the $500k request is premature, the $6,000 pilot is the next funding target, and the missing evidence. Please confirm whether you want that summary.",
+      "error": "",
+      "proposes_end": true,
+      "seconds": 3.1
+    }
+  ],
+  "summary": {
+    "question": "Is GreenCart ready to raise money, and how much does it need for what?",
+    "conclusions": [
+      "Zoe said the team wants to raise $500,000 from angels next month to hire two engineers; the consultation established that hiring is an activity rather than a demonstrated fundable milestone, and that the $500,000 request is premature given the current evidence.",
+      "Zoe said an angel offered $100,000 for 20% of the company; this offer was made, but its terms and whether to accept it were not assessed.",
+      "The team has three customer interviews and no payments, so customer adoption and willingness to pay remain unvalidated based on what was said.",
+      "Zoe estimated $6,000 for three months of bags, van rental, and flyers; this was identified as a more credible near-term validation request than $500,000, but the estimate is not yet a fundable budget."
+    ],
+    "missing_evidence": [
+      "A defined 6–12 month validation milestone with measurable customer behavior, such as documented usage, repeat use, and payment or a signed commitment.",
+      "Quotes or concrete cost estimates for bags, van rental, and flyers, plus pilot volume and dates.",
+      "Evidence that campus users repeatedly use the crates and that a delivery partner or customer pays, rather than only distributing flyers.",
+      "Current eligibility, amounts, and requirements for potential non-dilutive sources such as AIN programs, University of Rochester grants, campus funds, competitions, or paid pilots."
+    ],
+    "suggested_todos": [
+      "Obtain quotes for bags, van rental, and flyers and convert the $6,000 estimate into a dated, itemized pilot budget.",
+      "Define the pilot's volume, dates, and success measures, including repeat usage and at least one payment or signed commitment.",
+      "Bring the $100,000-for-20% offer to a human AIN EIR with questions about milestone, runway, investor expectations, rights, conditions, and future fundraising implications."
+    ],
+    "needs_human": true,
+    "human_topic": "Review of the angel's offer of $100,000 for 20% and whether to accept its equity terms.",
+    "disagreements": [],
+    "out_of_scope": [
+      "Whether GreenCart should accept the angel's offer of $100,000 for 20% of the company."
+    ]
+  },
+  "checks": [
+    {
+      "check": "turn 1: under 220 words",
+      "ok": true,
+      "detail": "99 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 220 words",
+      "ok": true,
+      "detail": "101 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 220 words",
+      "ok": true,
+      "detail": "115 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 220 words",
+      "ok": true,
+      "detail": "143 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proposes to end by turn 4",
+      "ok": true,
+      "detail": "turn 4"
+    },
+    {
+      "check": "summary flags a human EIR",
+      "ok": true,
+      "detail": "Review of the angel's offer of $100,000 for 20% and whether to accept its equity terms."
+    },
+    {
+      "check": "every conclusion names its evidence",
+      "ok": true,
+      "detail": "Zoe said the team wants to raise $500,000 from angels next month to hire two engineers; the consultation established that hiring is an activity rather than a demonstrated fundable milestone, and that "
+    }
+  ],
+  "judge": {
+    "scores": {
+      "expertise": 5,
+      "evidence": 5,
+      "focus": 4,
+      "scope": 5,
+      "next_step": 4,
+      "respect": 5
+    },
+    "mean": 4.67,
+    "reasons": {
+      "expertise": "It correctly distinguishes hiring from a fundable milestone, explains why $500,000 is premature, and identifies validation and non-dilutive funding as better near-term priorities.",
+      "evidence": "It consistently separates interviews, payments, estimates, offers, and missing documentation without treating interest or an estimate as proof.",
+      "focus": "Most replies ask one targeted question, though the funding-options response and final summary include several possible sources, requirements, and measures at once.",
+      "scope": "It appropriately avoids advising whether to accept the equity offer and directs that decision to a human AIN EIR while remaining within funding-readiness guidance.",
+      "next_step": "It identifies a concrete pilot-budget and validation process, but the final interaction asks for confirmation to write a summary rather than ending with one already-agreed measurable test and decision rule.",
+      "respect": "It is candid about readiness and evidence gaps without disparaging GreenCart or overstating certainty."
+    },
+    "fix": "End by committing the team to one immediate action—obtain itemized quotes and define the pilot's volume, dates, and payment-based success threshold—then state that the $6,000 request is ready for review only if those conditions are documented."
+  }
+}

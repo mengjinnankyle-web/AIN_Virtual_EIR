@@ -233,13 +233,19 @@
       "id": "l2",
       "speaker": "any",
       "text": "Do I need FDA approval before I can sell?",
-      "reply": "Possibly — a device that informs clinical decisions is often regulated, but I can't determine your classification and I shouldn't guess.\n\nThis is a specialist regulatory question, so I recommend a human mentor. I've drafted a **Mentor Brief**; nothing is shared until you approve it.",
+      "reply": "Possibly — a device that informs clinical decisions is often regulated, but I can't determine your classification and I shouldn't guess.\n\nThis is a specialist regulatory question, so I recommend a human mentor. I've added a handoff card with what to bring to the EIR, who can involve a regulatory specialist. You can also share a **Mentor Brief**; nothing is shared until you approve it.",
       "tools": [
         {
           "name": "request_human",
           "args": {
             "topic": "Regulatory pathway (FDA)",
-            "reason": "Device classification needs a specialist"
+            "reason": "Device classification needs a specialist",
+            "key_points": [
+              "LumaSense would flag sepsis earlier and inform clinical decisions",
+              "The intended use and the claims are not defined yet",
+              "It comes from a university lab (IP with UR Ventures)"
+            ],
+            "question": "Given our intended use and claims, which FDA pathway applies, and what must happen before any sale?"
           }
         },
         {

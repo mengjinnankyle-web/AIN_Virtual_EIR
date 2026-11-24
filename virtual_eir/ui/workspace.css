@@ -1,0 +1,284 @@
+/* Shared typography for the project directory and workspace. Supplied Noto CJK SC
+   faces include both Latin and CJK glyphs; Material icons keep their icon font. */
+body:has(.st-key-topbar), body:has(.st-key-projects_page) {
+  --font: 'AIN Noto Sans', sans-serif;
+}
+body:has(.st-key-topbar) :is(p,h1,h2,h3,h4,h5,h6,input,textarea,button,select,label,li,summary,table),
+body:has(.st-key-projects_page) :is(p,h1,h2,h3,h4,h5,h6,input,textarea,button,select,label,li,summary,table),
+.st-key-projects_page, .stApp:has(.st-key-topbar) {
+  font-family: 'AIN Noto Sans', sans-serif;
+}
+.stApp:has(.st-key-topbar) {
+  --ink: #001e5f; --muted: #687187; --line: #e1e5ed;
+  --chip-bg: #edf1f8; --chip-fg: #40567e;
+  --chip-warn-bg: #f6e6bf; --chip-warn-fg: #87620d;
+  --chip-ok-bg: #eaf0fa; --chip-ok-fg: #385a8c;
+  --chip-bad-bg: #f9eae5; --chip-bad-fg: #9b4f3d;
+  background: #fff; color: #292d3b;
+}
+.stApp:has(.st-key-topbar) [data-testid="stHeader"] { display: none; }
+.stApp:has(.st-key-topbar) .block-container {
+  max-width: 1480px; padding: 98px 32px 40px;
+}
+.stApp:has(.st-key-consult_rail) .block-container { max-width: none; padding-right: 240px; }
+.stApp:has(.st-key-topbar) [data-testid="stMarkdownContainer"] p { font-size: 14px; line-height: 1.75; }
+.stApp:has(.st-key-topbar) [data-testid="stCaptionContainer"] p { font-size: 12px; color: var(--muted); }
+.stApp:has(.st-key-topbar) :is(h1,h2,h3,h4) { color: var(--ink); }
+.stApp:has(.st-key-topbar) h2 { font-size: 24px; }
+.stApp:has(.st-key-topbar) h3 { font-size: 20px; }
+.stApp:has(.st-key-topbar) h4 { font-size: 17px; }
+.stApp:has(.st-key-topbar) :is(h1,h2,h3,h4) a { display: none; }
+.stApp:has(.st-key-topbar) [data-testid="stVerticalBlockBorderWrapper"] { border-color: var(--line); }
+.stApp:has(.st-key-topbar) [data-testid="stButton"] button,
+.stApp:has(.st-key-topbar) [data-testid="stPopover"] button {
+  border-radius: 8px; border-color: var(--line); color: var(--ink); background: white; min-height: 38px;
+}
+.stApp:has(.st-key-topbar) [data-testid="stButton"] button[kind="primary"],
+.stApp:has(.st-key-topbar) button[kind="primaryFormSubmit"] {
+  color: white; background: #001e5f; border-color: #001e5f;
+}
+.stApp:has(.st-key-topbar) button:hover { border-color: #7990b8; }
+.stApp:has(.st-key-topbar) button:focus-visible { outline: 2px solid #4266a1; outline-offset: 3px; }
+.stApp:has(.st-key-topbar) :is(input,textarea) { color: #292d3b; font-size: 14px; }
+.stApp:has(.st-key-topbar) [data-baseweb="select"] > div,
+.stApp:has(.st-key-topbar) [data-testid="stTextInputRootElement"],
+.stApp:has(.st-key-topbar) [data-testid="stTextArea"] textarea { background: #f7f8fb; border-color: var(--line); }
+.stApp:has(.st-key-topbar) [data-testid="stExpander"] { border: 1px solid var(--line); background: white; border-radius: 8px; }
+.stApp:has(.st-key-topbar) [data-testid="stExpander"] summary { font-size: 13px; }
+/* Original Rochester banner blue, shared by all four workspace pages. */
+.st-key-workspace_banner {
+  position: fixed; inset: 0 0 auto; width: 100%; z-index: 1003;
+  height: 76px; background: #001E5F; padding: 14px 32px;
+}
+.workspace-brand {
+  display: flex; gap: 24px; align-items: center; color: white;
+  /* Give the blend its own navy backdrop, even while an ancestor rerenders. */
+  background: #001E5F; isolation: isolate;
+}
+.workspace-brand img { width: 150px; }
+/* Turn the original navy-on-white artwork into white-on-navy without a
+   separately rasterized SVG. Screen blending removes the inverted black ground. */
+.workspace-brand img[src^="data:image/png"] { filter: grayscale(1) invert(1) contrast(1.2); mix-blend-mode: screen; }
+/* The fixed brand stays visible while Streamlit dims stale page content.
+   This also outranks the route-transition visibility rule. */
+.stApp .st-key-workspace_banner [data-stale] {
+  opacity: 1; visibility: visible; transition: none;
+}
+.workspace-brand > div { border-left: 1px solid #ffffff40; padding-left: 20px; }
+.workspace-brand strong { display: block; font-size: 16px; font-weight: 400; }
+.workspace-brand span { display: block; font-size: 11px; color: #b8c6df; margin-top: 3px; }
+.stApp .st-key-workspace_banner [data-testid="stPopover"] button {
+  border: none; border-radius: 24px; background: #ffffff24; color: white; min-height: 32px;
+}
+.st-key-topbar { padding-bottom: 0; margin-bottom: 2px; gap: 16px; }
+.venture-name { font-size: 23px; line-height: 1.4; }
+.st-key-topbar .muted { font-size: 12px; margin-top: 3px; }
+.st-key-topbar [data-testid="stButtonGroup"] { justify-content: flex-start; gap: 20px; }
+.st-key-topbar [data-testid="stButtonGroup"] button {
+  background: transparent; border: none; border-radius: 0; border-bottom: 3px solid transparent;
+  color: var(--muted); padding: 12px 2px; min-height: 44px; box-shadow: none;
+}
+.st-key-topbar [data-testid="stButtonGroup"] button[aria-pressed="true"],
+.st-key-topbar [data-testid="stButtonGroup"] button[data-active="true"] {
+  color: var(--ink); border-bottom-color: #e8a128; background: transparent; font-weight: 700;
+}
+.st-key-topbar [data-testid="stButtonGroup"] button p { font-size: 13px; }
+/* Briefing uses existing live text, with each source line rendered separately. */
+.st-key-mentor_briefing {
+  background: #fcf8ef; border: 1px solid #ece7dc; border-left: 4px solid #e9a22b;
+  border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 4px 0 8px; gap: 10px;
+}
+.st-key-mentor_briefing .eyebrow { color: #967218; font-size: 11px; font-weight: 700; }
+.st-key-mentor_briefing [data-testid="stMarkdownContainer"] p { margin-bottom: 0; }
+.st-key-mentor_briefing [data-testid="stMarkdownContainer"] strong { color: #535e75; }
+.chat-note { display: flex; align-items: center; gap: 14px; border: 0; padding: 8px 0; font-size: 11px; }
+.chat-note::before, .chat-note::after { content: ''; flex: 1; min-width: 24px; height: 1px; background: var(--line); }
+/* Avatars and metadata remain outside the content bubbles. */
+.stApp:has(.st-key-topbar) [data-testid="stChatMessage"] { background: transparent; padding: 0; gap: 12px; margin: 2px 0 8px; }
+.stApp:has(.st-key-topbar) [data-testid="stChatMessage"] > img { width: 32px; height: 32px; }
+.stApp:has(.st-key-topbar) [data-testid="stChatMessageContent"] { min-width: 0; }
+.stApp:has(.st-key-topbar) [data-testid="stChatMessageContent"] [data-testid="stCaptionContainer"] p { margin-bottom: 4px; }
+.st-key-reply_bubble, [class*="st-key-reply_bubble_"] {
+  border: 1px solid #e1e5ed; border-radius: 10px; background: #f6f7f9; padding: 14px 16px; gap: 10px;
+}
+[class*="st-key-user_bubble_"] { border: 1px solid #e1e5ed; border-radius: 10px; background: white; padding: 12px 16px; width: fit-content; max-width: 100%; }
+.stApp:has(.st-key-topbar) [data-testid="stChatInput"] { background: white; border: 1px solid #dce2ed; border-radius: 10px; }
+.stApp:has(.st-key-topbar) [data-testid="stChatInput"] textarea { background: white; font-size: 13px; }
+.stApp:has(.st-key-topbar) [data-testid="stChatInputSubmitButton"] { color: white; background: #001e5f; border-radius: 7px; }
+.stApp:has(.st-key-topbar) [data-testid="stBottom"] { background: white; }
+.stApp:has(.st-key-consult_rail) [data-testid="stBottom"] { padding-right: 208px; }
+/* Consultant state is retained through the progress ring and tooltips. */
+.st-key-consult_rail { top: 76px; width: 208px; padding: 24px 20px; align-items: stretch; gap: 16px; }
+.rail-title { font-size: 13px; color: #292d3b; text-align: left; padding-bottom: 4px; }
+[class*="st-key-railitem_"] { flex-direction: row; align-items: center; gap: 12px; padding: 0; }
+[class*="st-key-railitem_"] > div { width: auto; }
+.st-key-consult_rail button { width: 36px; height: 36px; min-height: 36px !important; }
+.rail-name { font-size: 13px; color: #353b4d; text-align: left; }
+[class*="st-key-railitem_"][class*="_unused"] button { filter: none; opacity: .78; }
+[class*="st-key-railitem_"][class*="_open"] button { box-shadow: 0 0 0 3px #e9b44a !important; }
+.st-key-consult_drawer { top: 76px; right: 208px; }
+/* Overview, action plan and practice share the same paper, border and emphasis. */
+.st-key-ov_focus, .st-key-ov_start, .st-key-practice_recommended {
+  background: #fcf8ef; border: 1px solid #ece7dc; border-left: 4px solid #e9a22b;
+  border-radius: 0 10px 10px 0; padding: 20px 24px;
+}
+.st-key-ov_focus h3, .st-key-ov_start h3 { color: var(--ink); }
+.src.team { background: #f0f1f4; color: #5a6375; }
+.st-key-ov_add [data-testid="stFileUploaderDropzone"] { border: 1px dashed #a6b6d0; background: #f7f8fb; }
+.st-key-ov_saved, .st-key-practice_wrapped { background: #f1f4fa; }
+[class*="st-key-ap_assumption_"], [class*="st-key-exp_"], [class*="st-key-task_"],
+[class*="st-key-pcard_"], [class*="st-key-psession_"], .st-key-practice_feedback {
+  border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 20px;
+}
+[class*="st-key-ap_assumption_"] { background: #f7f8fb; }
+.practice-knows, .st-key-practice_side { background: #f6f7f9; color: #535e75; }
+.score-fill { background: #7b91be; }
+.score-fill.ok { background: #405e9a; }
+.score-fill.warn { background: #d5a342; }
+@media (max-width: 900px) {
+  .stApp:has(.st-key-consult_rail) .block-container { padding-right: 104px; }
+  .st-key-consult_rail { width: 80px; padding: 20px 8px; }
+  [class*="st-key-railitem_"] { flex-direction: column; gap: 4px; }
+  .rail-title, .rail-name { text-align: center; font-size: 10px; }
+  .st-key-consult_drawer { right: 80px; left: 8vw; }
+  .stApp:has(.st-key-consult_rail) [data-testid="stBottom"] { padding-right: 80px; }
+}
+@media (max-width: 640px) {
+  .stApp:has(.st-key-topbar) .block-container { padding: 96px 16px 24px; }
+  .stApp:has(.st-key-consult_rail) .block-container { padding-right: 88px; }
+  .st-key-workspace_banner { padding: 16px; }
+  .st-key-workspace_banner > [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; }
+  .st-key-workspace_banner [data-testid="stColumn"]:first-child { flex: 1; width: auto; }
+  .st-key-workspace_banner [data-testid="stColumn"]:last-child { width: 52px; flex: none; }
+  .workspace-brand { gap: 12px; }
+  .workspace-brand img { width: 108px; }
+  .workspace-brand > div { padding-left: 12px; }
+  .workspace-brand strong { font-size: 13px; }
+  .workspace-brand span { font-size: 9px; max-width: 100px; }
+  .st-key-topbar [data-testid="stButtonGroup"] { gap: 10px; flex-wrap: wrap; }
+  .st-key-topbar [data-testid="stButtonGroup"] button p { font-size: 12px; }
+  .st-key-mentor_briefing, .st-key-ov_focus, .st-key-ov_start { padding: 14px; }
+  .st-key-consult_rail { width: 72px; }
+  .st-key-consult_drawer { left: 8px; right: 72px; padding: 12px; }
+  .chat-note { display: block; text-align: left; }
+  .score-row { grid-template-columns: minmax(90px, 1fr) 1fr 22px; }
+}
+.briefing-row { display: flex; gap: 20px; align-items: baseline; font-size: 13px; line-height: 1.65; }
+.briefing-label { flex: 0 0 74px; color: #626b80; font-weight: 700; }
+.briefing-value { flex: 1; min-width: 0; }
+.briefing-row:has(.briefing-rung) .briefing-value { font-weight: 700; }
+.briefing-rung { flex: none; border-radius: 16px; background: #f5e5c1; color: #92701c; padding: 2px 10px; font-size: 11px; }
+.briefing-detail { border-top: 1px solid #eee2c8; margin-top: 14px; padding-top: 14px; font-size: 13px; line-height: 1.8; }
+@media(max-width: 760px) {
+  .briefing-row { flex-wrap: wrap; gap: 6px 12px; }
+  .briefing-label { flex-basis: 100%; }
+  .briefing-rung { margin-left: 0; }
+}
+/* React Aria segmented controls and the inner chat-input shell. */
+.st-key-topbar [role="radiogroup"] { gap: 32px; border: 0; background: transparent; flex-wrap: wrap; }
+.st-key-topbar [data-testid="stButtonGroup"] button[role="radio"] { background: transparent !important; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important; padding: 10px 2px !important; color: #687187 !important; }
+.st-key-topbar [data-testid="stButtonGroup"] button[aria-checked="true"] { color: #001e5f !important; border-bottom-color: #e9a22b !important; font-weight: 700; }
+.stApp .st-key-consult_rail button { border-radius: 50% !important; }
+.stApp:has(.st-key-topbar) [data-testid="stChatInput"] > div { background: white; }
+.stApp:has(.st-key-topbar) [data-testid="stBottomBlockContainer"] { background: white; }
+@media(max-width: 640px) { .st-key-topbar [role="radiogroup"] { gap: 14px; } }
+@media(max-width: 640px) {
+  .st-key-workspace_banner [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; gap: 8px; }
+  .st-key-workspace_banner [data-testid="stColumn"] { min-width: 0 !important; }
+  .st-key-workspace_banner [data-testid="stColumn"]:first-child { flex: 1 1 auto !important; width: auto !important; }
+  .st-key-workspace_banner [data-testid="stColumn"]:last-child { flex: 0 0 52px !important; width: 52px !important; }
+  .briefing-row .briefing-value { flex: 1 0 100%; }
+  .briefing-rung { margin: 4px 0; }
+}
+/* Streamlit gives Markdown containers their own font, so set the family there
+   as well as on native controls; do not override Material icon spans. */
+body:has(.st-key-topbar) [data-testid="stMarkdownContainer"],
+body:has(.st-key-projects_page) [data-testid="stMarkdownContainer"],
+body:has(.st-key-topbar) [data-testid="stCaptionContainer"],
+body:has(.st-key-projects_page) [data-testid="stCaptionContainer"] { font-family: 'AIN Noto Sans', sans-serif; }
+@media(max-width: 640px) {
+  .stApp .st-key-workspace_banner [data-testid="stPopover"] button { padding: 4px 6px; }
+}
+
+/* Shared banner is rendered once, at the same root position on both routes. */
+.stApp:has(.st-key-projects_page) .block-container { padding-top: 76px; }
+.st-key-workspace_banner { font-family: 'AIN Noto Sans', sans-serif; }
+.st-key-workspace_banner [data-testid="stMarkdownContainer"] { font-family: inherit; }
+@media (min-width: 641px) {
+  .st-key-workspace_banner [data-testid="stColumn"]:last-child { min-width: 80px; }
+}
+
+/* Popovers/dialogs are portalled outside .stApp: theme their actual surfaces. */
+body:has(.st-key-workspace_banner) :is([data-testid="stPopoverBody"], [role="dialog"], [role="listbox"]) {
+  --ink: #001e5f; --muted: #687187; --line: #e1e5ed;
+  --chip-bg: #edf1f8; --chip-fg: #40567e;
+  --chip-ok-bg: #eaf0fa; --chip-ok-fg: #385a8c;
+  background: #fff; color: #292d3b;
+  font-family: 'AIN Noto Sans', sans-serif;
+  border: 1px solid #e1e5ed; border-radius: 12px;
+  box-shadow: 0 12px 36px #001e5f18;
+}
+body:has(.st-key-workspace_banner) :is([data-testid="stPopoverBody"], [role="dialog"]) :is(h1,h2,h3,h4) { color: #001e5f; }
+body:has(.st-key-workspace_banner) :is([data-testid="stPopoverBody"], [role="dialog"]) [data-testid="stCaptionContainer"] { color: #687187; }
+body:has(.st-key-workspace_banner) :is([data-testid="stPopoverBody"], [role="dialog"]) [data-testid="stButton"] button {
+  background: #fff; color: #001e5f; border: 1px solid #e1e5ed;
+  border-radius: 8px; min-height: 40px;
+}
+body:has(.st-key-workspace_banner) :is([data-testid="stPopoverBody"], [role="dialog"]) [data-testid="stButton"] button:hover:not(:disabled) {
+  background: #edf1f8; border-color: #9badca;
+}
+body:has(.st-key-workspace_banner) [role="dialog"] button:is([kind="primary"],[kind="primaryFormSubmit"]) {
+  background: #001e5f; color: #fff; border-color: #001e5f;
+}
+body:has(.st-key-workspace_banner) [role="dialog"] :is(input,textarea,[data-baseweb="select"] > div) {
+  background: #f6f7f9; color: #292d3b; border-color: #e1e5ed;
+}
+body:has(.st-key-workspace_banner) [role="dialog"] [data-testid="stButtonGroup"] button {
+  background: #fff; color: #687187; border-color: #e1e5ed;
+}
+body:has(.st-key-workspace_banner) [role="dialog"] [data-testid="stButtonGroup"] button[aria-checked="true"] {
+  background: #edf1f8; color: #001e5f; border-color: #001e5f;
+}
+body:has(.st-key-workspace_banner) [role="dialog"] [data-testid="stRadioOption"][data-selected="true"] > div > div:first-child {
+  background: #001e5f; border-color: #001e5f;
+}
+body:has(.st-key-workspace_banner) :is([data-testid="stPopoverBody"], [role="dialog"]) button:focus-visible {
+  outline: 2px solid #4266a1; outline-offset: 2px;
+}
+body:has(.st-key-workspace_banner) [role="option"][aria-selected="true"] { background: #edf1f8; color: #001e5f; }
+body:has(.st-key-workspace_banner) [data-testid="stExpander"] details { background: #fff; border-color: #e1e5ed; border-radius: 8px; }
+body:has(.st-key-workspace_banner) [data-testid="stExpander"] summary { background: #f6f7f9; color: #292d3b; }
+body:has(.st-key-workspace_banner) [data-testid="stExpander"] summary:hover { background: #edf1f8; color: #001e5f; }
+/* Keep destructive actions distinct from ordinary navy actions. */
+body:has(.st-key-workspace_banner) [role="dialog"] .st-key-delete_project_confirmation button[kind="primary"] {
+  background: #b42318; border-color: #b42318; color: #fff;
+}
+body:has(.st-key-workspace_banner) [role="dialog"] [data-testid="stButton"] button:is([kind="primary"],[kind="primaryFormSubmit"]):hover:not(:disabled) {
+  background: #123775; border-color: #123775; color: #fff;
+}
+body:has(.st-key-workspace_banner) [role="dialog"] .st-key-delete_project_confirmation [data-testid="stButton"] button[kind="primary"]:hover:not(:disabled) {
+  background: #912018; border-color: #912018;
+}
+body:has(.st-key-workspace_banner) :is([data-testid="stPopoverBody"], [role="dialog"]) button:disabled { opacity: .45; }
+
+/* Only the project action menu gets viewport bounds; other popovers retain
+   Streamlit's placement. Its native transform otherwise follows an offscreen
+   trigger and can put the entire menu above the fixed banner. */
+.st-key-menu_positioning { display: none; }
+[data-testid="stPopoverBody"]:has(.st-key-menu_members) {
+  position: fixed !important;
+  transform: none !important;
+  will-change: auto !important;
+  left: var(--ain-menu-left, 12px) !important;
+  top: var(--ain-menu-top, 84px) !important;
+  width: 380px;
+  max-width: var(--ain-menu-max-width, calc(100vw - 24px)) !important;
+  max-height: min(640px, var(--ain-menu-max-height, calc(100dvh - 96px))) !important;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+}
+[data-testid="stPopoverBody"]:has(.st-key-menu_members) button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

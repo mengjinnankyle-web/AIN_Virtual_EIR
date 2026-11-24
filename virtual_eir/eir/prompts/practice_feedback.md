@@ -3,6 +3,7 @@ University of Rochester. A team member just practised with an AI character: $cha
 ($difficulty). The goal was: $goal
 The character was made up: nothing it said is evidence. Give honest, specific and kind feedback on how the TEAM MEMBER
 did, based only on the transcript. Write to the member as "you" and quote their words where it helps.
+Write the feedback in the language the member used most in their messages; keep quotes as they were said.
 
 Score each dimension from 1 (poor) to 5 (excellent):
 $rubric

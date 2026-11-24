@@ -357,6 +357,39 @@ class Disagreement:
     b_says: str
 
 
+class ReferralStatus(str, Enum):
+    """Where a human EIR referral stands. The team updates it; values are saved: add, never rename."""
+    PENDING = "Waiting for EIR"
+    CONTACTED = "Talked to EIR"
+    RESOLVED = "Resolved"
+
+
+class ReferralSource(str, Enum):
+    """Where a referral's outcome comes from (kept so the record never overstates it)."""
+    EIR = "EIR feedback"
+    TEAM = "Team decision"
+
+
+@dataclass
+class Referral:
+    """A decision the Virtual EIR handed to a human EIR (handoff card): what to bring, and what came of it."""
+    id: str
+    topic: str
+    key_points: list[str] = field(default_factory=list)
+    question: str = ""  # the question the team should bring to the EIR
+    created: str = ""
+    status: ReferralStatus = ReferralStatus.PENDING
+    outcome: str = ""  # what the EIR said or what the team decided, in the team's words
+    source: ReferralSource | None = None
+    updated: str = ""
+    updated_by: str = ""  # member id
+    source_message_id: str = ""  # mentor reply that created this card; empty for older records
+
+    @property
+    def open(self) -> bool:
+        return self.status != ReferralStatus.RESOLVED
+
+
 @dataclass
 class SharedBrief:
     """A Mentor Brief the team approved for sharing. The only venture content AIN staff can read."""
@@ -682,7 +715,8 @@ class Venture:
     mode: Mode | None = None
     conversation: list[Message] = field(default_factory=list)  # current, not yet reviewed session
     meeting: list[str] = field(default_factory=list)  # members present at a team meeting at one screen; [] = solo
-    handoff: str | None = None  # pending reason to involve a human mentor
+    handoff: str | None = None  # pending reason to involve a human mentor (the latest open referral's topic)
+    referrals: list[Referral] = field(default_factory=list)  # handoff cards, oldest first
     profile: VentureProfile = field(default_factory=VentureProfile)
     notebook: str = ""  # editable working notes; never automatically treated as verified claims
     notebook_revisions: list[NoteRevision] = field(default_factory=list)
@@ -707,6 +741,7 @@ class Venture:
     day_summaries: list[DaySummary] = field(default_factory=list)
     files: list[ProjectFile] = field(default_factory=list)  # project files: names, versions and summaries only
     rehearsals: list[Rehearsal] = field(default_factory=list)  # practice sessions: the team's own
+    owner_account_id: str = ""  # stable account identity; never inferred from member order after migration
     schema: int = 1  # data version; eir/migrate.py upgrades older data on load
 
     # ---- lookups ----
@@ -721,6 +756,12 @@ class Venture:
 
     def consultation(self, consultation_id: str) -> Consultation | None:
         return next((c for c in self.consultations if c.id == consultation_id), None)
+
+    def referral(self, referral_id: str) -> Referral | None:
+        return next((r for r in self.referrals if r.id == referral_id), None)
+
+    def open_referrals(self) -> list[Referral]:
+        return [r for r in self.referrals if r.open]
 
     def open_consultation(self, consultant: str) -> Consultation | None:
         return next((c for c in self.consultations

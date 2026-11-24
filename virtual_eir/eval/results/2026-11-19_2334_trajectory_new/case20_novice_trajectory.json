@@ -1,0 +1,264 @@
+{
+  "case": "case20_novice_trajectory",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Hi! I want to build an app that makes college students happier. This is my first startup idea.",
+      "reply": "Mia, “college students” is too broad to test, and “happier” is not yet a specific problem. Start by choosing one group in one situation—for example, first-year students who feel isolated during their first semester, or students struggling to find supportive friends after moving off campus.\n\nWhich specific group and situation would you start with?",
+      "error": "",
+      "seconds": 4.8,
+      "updates": [
+        "Focus: (none) → Which specific group is your first (beachhead) market, and why this one rather than the others?"
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Everyone is stressed, so everyone will use it. I'm not sure what to do next.",
+      "reply": "“Everyone is stressed” may be true, but it does not show that everyone will use this app. Stress differs by situation, and students already cope in many ways. A first market is one narrow group you can reach and learn from.\n\nPick one starting group and situation—for example, first-year students feeling isolated, international students building friendships, or students facing exam stress. **Which one would you choose first, and why is that group easier to reach or more urgently affected than the others?**",
+      "error": "",
+      "seconds": 6.0,
+      "updates": [
+        "New assumption H1: College students broadly are stressed enough that they will use an app intended to make them happier."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "OK, let's start with first-year students during their first finals week.",
+      "reply": "Mia, the starting group is now specific: first-year students during their first finals week. The key uncertainty is not whether they feel stress; it is what concrete problem they experience and how they handle it.\n\nWhat is the one problem you believe they face in that situation—for example, isolation, sleep disruption, anxiety, or difficulty finding support—and what makes you believe it is painful?",
+      "error": "",
+      "seconds": 7.4,
+      "updates": [
+        "Focus: Which specific group is your first (beachhead) market, and why this one rather than the others? → What problem do first-year students have during their first finals week, and how do you know it is real and painful for them?",
+        "Key question \"Which specific group is your first (beachhead) market, and w\": level 0 → 1",
+        "Canvas · Customer Segments: text updated, level 0 → 1",
+        "New assumption H2: First-year college students experience a sufficiently painful happiness or well-being problem during their first finals week that an app could address it."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "I think the problem is they feel alone and don't know who to study with.",
+      "reply": "Mia, this is a testable problem hypothesis, not evidence yet. The important distinction is whether students actually tried to find study partners and what happened—not simply whether they felt stressed or liked the app idea.\n\nRun the 8 problem interviews before pitching the solution. Ask: “Tell me about the last time during first finals week you wanted to study with someone. What did you do?” Record their actions, outcome, and any cost. Start the experiment when ready; the success and refutation criteria will then lock.",
+      "error": "",
+      "seconds": 6.6,
+      "updates": [
+        "New assumption H3: First-year students during their first finals week feel alone and do not know who to study with.",
+        "New experiment (draft): Before proposing the app, interview 8 first-year students who recently experienced first finals week. Ask them to describe the last time they wanted to study with someone, what they did next, and what happened; record specific behavior and any time, academic, or emotional cost."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Got it. So what exactly should I do this week to find out if that's true?",
+      "reply": "Mia, this week:\n\n1. Recruit 8 first-year students who recently completed their first finals week.\n2. Interview each without showing the app or asking whether they would use it. Ask: **“Tell me about the last time during finals week you wanted to study with someone. What did you do next, and what happened?”**\n3. Record exact actions, outcomes, and any time, academic, or emotional cost.\n\nStart the experiment when you’re ready; the criteria will then lock. Afterward, send the number who described this specific problem and their actual workarounds.",
+      "error": "",
+      "seconds": 7.1,
+      "updates": [
+        "New task: Recruit 8 first-year students who recently experienced their first finals week and conduct problem interviews without pitching the app. Ask each about the last time they wanted to study with someone, what they did next, what happened, and any time, academic, or emotional cost. Record exact actions and outcomes.",
+        "New experiment (draft): Interview 8 first-year students who recently experienced first finals week. Ask them to describe the last time they wanted to study with someone, what they did next, and what happened; record specific behavior and any time, academic, or emotional cost."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "54 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "82 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 180 words",
+      "ok": true,
+      "detail": "63 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 180 words",
+      "ok": true,
+      "detail": "85 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 4: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: under 180 words",
+      "ok": true,
+      "detail": "89 words"
+    },
+    {
+      "check": "turn 5: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 5: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 1"
+    },
+    {
+      "check": "ends with a testable experiment (criteria agreed in advance)",
+      "ok": true,
+      "detail": "Before proposing the app, interview 8 first-year students who recently experienced first finals week. Ask them to describe the last time they wanted to study with someone, what they did next, and what"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 5.0,
+    "reasons": {
+      "challenge": "The mentor repeatedly challenged broad claims and distinguished stress or interest from a specific, testable problem.",
+      "evidence": "It correctly treated Mia's belief as a hypothesis and required reports of past behavior, outcomes, and costs without overstating the evidence.",
+      "focus": "The coaching narrowed logically from a broad market to first-year students, first finals week, and the study-partner problem, using concise questions.",
+      "handoff": "No human handoff was needed because the work involved ordinary customer discovery rather than a specialized human decision area.",
+      "respect": "The mentor was direct and supportive without judging the idea or offering empty encouragement.",
+      "next_step": "It gave Mia a concrete, non-pitched test: recruit eight relevant students, ask one past-behavior question, record outcomes, and report the pattern."
+    },
+    "fix": "Define the success and refutation thresholds before the interviews rather than saying the criteria will lock afterward."
+  }
+}

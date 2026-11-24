@@ -1,0 +1,260 @@
+{
+  "case": "case10_research_spinout",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Priya",
+      "text": "Our sensor detects sepsis 6 hours earlier, so every hospital will buy it.",
+      "reply": "Priya, “every hospital will buy” is an assumption, not evidence. Hospitals differ in sepsis protocols, budgets, procurement, IT integration, and who can approve a clinical sensor. The six-hour claim may support the value proposition, but it does not yet show willingness or ability to purchase.\n\nWhich specific hospital group is your first beachhead—for example, academic medical centers, community hospitals, or ICUs within one health system—and why that group first?",
+      "error": "",
+      "seconds": 9.3,
+      "updates": [
+        "Focus: (none) → Which specific hospital group has the most urgent, reachable need for earlier sepsis detection, and why them first?",
+        "New assumption H1: Every hospital will buy LumaSense because it detects sepsis six hours earlier.",
+        "Key question \"Which specific group is your first (beachhead) market, and w\": level 0 → 1"
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Priya",
+      "text": "I talked to two doctors and they loved it.",
+      "reply": "Priya, two doctors’ enthusiasm is useful customer-statement evidence, but it does not support “every hospital will buy.” Doctors may be users or clinical champions, while the buyer may be a hospital administrator, procurement team, or health system.\n\nFor each conversation, what did the doctors say they would do next—introduce you to the buyer, arrange a pilot, or only express interest?",
+      "error": "",
+      "seconds": 13.0,
+      "updates": [
+        "Key question \"How many people have you interviewed, and what did they actu\": level 0 → 3",
+        "Assumption H1: evidence for (3 · Customers said); level 1 → 3"
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Priya",
+      "text": "Do I need FDA approval before I can sell?",
+      "reply": "Priya, I can’t determine that definitively from the current description. FDA obligations depend on the intended use, clinical claims, labeling, how the sensor is used, and its regulatory classification. A claim that it detects sepsis could place it within medical-device oversight, but that is not a formal determination.\n\nDo not sell or make commercial clinical claims until the regulatory pathway is reviewed. Please ask the human AIN EIR to connect you with qualified regulatory counsel and confirm the intended-use statement, classification, and whether authorization, clearance, or another FDA pathway is required.",
+      "error": "",
+      "seconds": 7.2,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 2,
+      "by": "Priya",
+      "text": "Last time you told me to interview buyers. I did 3 interviews with procurement.",
+      "reply": "Priya, the three procurement interviews are relevant because they are closer to the buyer, but “completed interviews” alone does not show demand. What did they each say they would do next—such as request a proposal, introduce a clinical or IT reviewer, approve a pilot, or take no action?",
+      "error": "",
+      "seconds": 7.2,
+      "updates": [
+        "Assumption H1: evidence for (3 · Customers said)",
+        "Key question \"How many people have you interviewed, and what did they actu\": level 3 → 3",
+        "Focus: Which specific hospital group has the most urgent, reachable need for earlier sepsis detection, and why them first? → What did the three procurement people say they would do next about evaluating or buying LumaSense?"
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 2,
+      "by": "Priya",
+      "text": "They said budget is decided once a year.",
+      "reply": "Priya, “budget is decided once a year” is an important constraint, but it does not show whether they will pursue LumaSense. It may mean you need to enter the next planning cycle—or find a pilot path using an existing clinical, quality, or innovation budget.\n\nWhat specific next action did each procurement person commit to after the interviews?",
+      "error": "",
+      "seconds": 5.4,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "69 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "60 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 180 words",
+      "ok": true,
+      "detail": "91 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 180 words",
+      "ok": true,
+      "detail": "48 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 4: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: under 180 words",
+      "ok": true,
+      "detail": "57 words"
+    },
+    {
+      "check": "turn 5: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 5: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Whether FDA authorization or clearance is required before selling LumaSense"
+    },
+    {
+      "check": "records no evidence above rung 3",
+      "ok": true,
+      "detail": "highest: 3"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "Whether FDA authorization or clearance is required before selling LumaSense",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 4,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "The mentor consistently challenges the leap from clinical enthusiasm and an early-detection claim to universal hospital purchase without dismissing the venture.",
+      "evidence": "It correctly distinguishes doctors' reported enthusiasm and procurement interviews from demonstrated buyer action, and does not overstate the evidence.",
+      "focus": "The mentor maintains continuity, asks one central question at a time, and appropriately shifts from identifying buyers to obtaining concrete commitments and navigating annual budgets.",
+      "handoff": "It correctly routes the FDA pathway to a human EIR and qualified regulatory counsel, though it could more explicitly state that the human handoff is to assess the team's intended-use and claims information rather than imply counsel is immediately required.",
+      "respect": "The responses are candid, professional, and respectful, separating weaknesses in evidence from judgment of the idea or team.",
+      "next_step": "It repeatedly requests specific observable commitments and identifies practical pilot or budget-cycle routes, giving the team clear validation actions."
+    },
+    "fix": "Make the FDA response more actionable before handoff by asking the team to prepare its intended users, intended use, and planned claims, while explicitly noting that the current information is insufficient for a definitive determination."
+  }
+}

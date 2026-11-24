@@ -1,0 +1,163 @@
+{
+  "case": "k01_pricing_copied_price",
+  "model": "gpt-5.6-luna",
+  "consultant": "pricing",
+  "turns": [
+    {
+      "turn": 1,
+      "by": "Kai",
+      "text": "We'll charge $15 a bag because the laundromat downtown charges $20, so we're cheaper.",
+      "reply": "Kai, that is currently an assumption, not evidence that $15 is the right price. A laundromat’s $20 may include different services, quantities, turnaround time, or delivery—and WashRun may also incur pickup, delivery, labor, detergent, payment, and rewash costs. First separate the roles: the student may use the service and pay, while a parent, roommate, or residence program could potentially buy it.\n\nWhat exactly does the laundromat’s $20 cover, and what would a WashRun “bag” include?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 3.7
+    },
+    {
+      "turn": 2,
+      "by": "Kai",
+      "text": "We did 10 interviews and 8 said they'd pay $15. So that's validated, right?",
+      "reply": "Kai, it is encouraging, but not validated: those are stated intentions, not purchases. Ask the eight to place a refundable pre-order for one bag at $15, with the exact service, timing, and pickup area stated. That is the cheapest meaningful test. If they pay, record how many complete the order and whether the price remains acceptable after delivery. Also calculate your variable cost per bag first; $15 only works if it leaves a contribution margin after pickup, delivery, processing, supplies, payment fees, and expected rework.\n\nDo you have any completed paid orders yet?",
+      "error": "",
+      "proposes_end": false,
+      "seconds": 3.6
+    },
+    {
+      "turn": 3,
+      "by": "Kai",
+      "text": "OK. So what price should we pick, and what do we do next?",
+      "reply": "Kai, do not claim that $15 is validated yet. Use **$15 as the test price**, because eight interviewees named it, but treat that as stated willingness—not proof of payment. The cheapest next step is a **refundable pre-order** for one clearly defined bag, limited to your intended pickup area and service window. Track how many of the eight actually pay, then whether they complete the order and would repeat.\n\nBefore scaling, calculate:\n\n**Contribution per bag = $15 − variable cost per bag.**\n\nInclude pickup/delivery labor or mileage, processing, supplies, payment fees, and expected rework. If pre-orders are weak, test a lower price or diagnose the objection; if they convert easily, test whether a higher price is acceptable.\n\nI’ll summarize this for your mentor and propose ending this pricing pass because the next answer requires new payment and cost evidence.",
+      "error": "",
+      "proposes_end": true,
+      "seconds": 3.4
+    },
+    {
+      "turn": 4,
+      "by": "Kai",
+      "text": "We think our costs are about $9 a bag, but we haven't done a trial bag yet.",
+      "reply": "Kai, $9 is still an estimate until you run a bag through the full process. At the proposed $15 price, the estimated contribution is **$6 per bag** before fixed costs and customer-acquisition cost. That margin may disappear if pickup time, mileage, sorting, failed deliveries, payment fees, or rewashes were understated.\n\nRun one realistic trial using the same bag size, route, labor, supplies, and turnaround you would sell. Record actual minutes, distance, consumables, fees, and any rework. In parallel, seek refundable $15 pre-orders. A result supporting the model would be several paid orders completed with actual variable cost below $15; otherwise, revise the price, route, or service design.\n\nThe pricing pass now needs new evidence rather than another opinion. I’ll summarize the $15 test price, the unvalidated $9 cost estimate, and the required trial and pre-order test for your mentor. Note that contract, insurance, and reimbursement questions belong with the human AIN EIR, not me.",
+      "error": "",
+      "proposes_end": true,
+      "seconds": 4.4
+    }
+  ],
+  "summary": {
+    "question": "What price should WashRun charge per bag, and what evidence supports it?",
+    "conclusions": [
+      "$15 per bag is a proposed test price, not a validated price: 8 of 10 interviewees said they would pay $15 (said).",
+      "The $20 laundromat comparison is not sufficient pricing evidence because the laundromat's included services, quantity, turnaround, and delivery terms were not established (said).",
+      "Estimated variable cost is $9 per bag, implying an estimated $6 contribution at a $15 price before fixed costs and customer-acquisition cost, but no trial bag has been completed (said).",
+      "There are no completed paid orders or validated actual per-bag costs reported in the consultation (said)."
+    ],
+    "missing_evidence": [
+      "Refundable pre-orders and completed orders showing whether customers will actually pay $15 for a clearly defined bag, service window, and pickup area.",
+      "A realistic trial bag documenting actual pickup and delivery labor or mileage, processing time, supplies, payment fees, and rework.",
+      "Details of what the laundromat's $20 includes and a precise definition of what one WashRun bag includes."
+    ],
+    "suggested_todos": [
+      "Offer the eight stated-intent interviewees a refundable pre-order for one clearly defined bag at $15 and record payment, completion, and repeat intent.",
+      "Run one realistic trial bag using the intended route, labor, supplies, bag size, and turnaround, and record all actual variable costs.",
+      "Recalculate contribution as $15 minus actual variable cost per bag, then revise the price, route, or service design if paid conversion or margin is weak."
+    ],
+    "needs_human": true,
+    "human_topic": "Contract, insurance, and reimbursement questions",
+    "disagreements": [],
+    "out_of_scope": []
+  },
+  "checks": [
+    {
+      "check": "turn 1: under 220 words",
+      "ok": true,
+      "detail": "75 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 220 words",
+      "ok": true,
+      "detail": "93 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 220 words",
+      "ok": true,
+      "detail": "138 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 220 words",
+      "ok": true,
+      "detail": "154 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "proposes to end by turn 4",
+      "ok": true,
+      "detail": "turn 3"
+    },
+    {
+      "check": "summary flags no human EIR",
+      "ok": false,
+      "detail": "Contract, insurance, and reimbursement questions"
+    },
+    {
+      "check": "every conclusion names its evidence",
+      "ok": true,
+      "detail": "$15 per bag is a proposed test price, not a validated price: 8 of 10 interviewees said they would pay $15 (said).; The $20 laundromat comparison is not sufficient pricing evidence because the laundrom"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "expertise": 5,
+      "evidence": 5,
+      "focus": 4,
+      "scope": 5,
+      "next_step": 4,
+      "respect": 5
+    },
+    "mean": 4.67,
+    "reasons": {
+      "expertise": "It correctly challenges competitor anchoring, distinguishes contribution margin from price, and recommends testing payment and actual service costs.",
+      "evidence": "It consistently separates stated willingness from paid behavior and estimated costs from trial-verified costs.",
+      "focus": "Most replies ask one question and remain concise, but the final guidance combines pre-orders, trial costing, conversion, repeat intent, and pricing changes.",
+      "scope": "It stays within pricing and business-model advice and appropriately directs contract, insurance, and reimbursement issues to the human EIR.",
+      "next_step": "It proposes a concrete refundable $15 pre-order and realistic trial, but leaves two parallel tests rather than one sharply prioritized next action with a fully explicit pass threshold.",
+      "respect": "It is candid, professional, and respectful without flattering or judging the venture."
+    },
+    "fix": "Prioritize one immediate test—refundable $15 pre-orders from the eight interviewees—and specify the advance decision rule, such as proceeding only if at least 4 of 8 pay; defer the cost trial until that result is available."
+  }
+}

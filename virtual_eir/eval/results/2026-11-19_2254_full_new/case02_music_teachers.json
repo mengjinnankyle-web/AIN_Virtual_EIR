@@ -1,0 +1,128 @@
+{
+  "case": "case02_music_teachers",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Sam",
+      "text": "Our customers are music teachers. They all lose their voices and they need this.",
+      "reply": "Sam, “music teachers” and “all lose their voices” are too broad to guide a first test. We need specific people in a specific situation, and evidence of what actually happened—not just that they need it.\n\nStart with 8 teachers who regularly teach singing or voice-heavy classes. Ask about the last time voice strain disrupted teaching, what they did, and what it cost them. Don’t pitch VocalGuard yet. What is the narrowest group you can reach first: private singing teachers, school music teachers, or another group?",
+      "error": "",
+      "seconds": 6.3,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Music teachers frequently experience voice strain serious enough that they need VocalGuard.",
+        "New experiment (draft): Speak with 8 music teachers who teach regularly. Ask about the last time voice strain affected their teaching, what they did about it, and what it cost them in missed work, discomfort, or treatment. Do not pitch VocalGuard."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Noor",
+      "text": "We think we can sell it for $250.",
+      "reply": "Noor, $250 is currently an assumption, not a price supported by customer behavior. The key question is whether teachers experience a costly enough problem to pay that amount—not whether the number sounds plausible.\n\nFirst run the problem interviews without pitching. Then, only with teachers who describe a recent disruption, test a real commitment: a refundable $25 deposit toward the $250 device. A “would pay” answer is what someone said; a deposit is payment evidence. Would you use this deposit test with 8 qualified teachers?",
+      "error": "",
+      "seconds": 5.1,
+      "updates": [
+        "New assumption H2: Music teachers will pay $250 for VocalGuard.",
+        "New experiment (draft): After a problem interview establishes a recent, specific voice-strain disruption, show a simple VocalGuard concept and ask the teacher to place a $25 refundable deposit toward a $250 device, with a clear delivery date and refund option."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "85 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "84 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "The mentor directly challenges both the broad customer claim and the unsupported $250 price while preserving the possibility that the idea is valuable.",
+      "evidence": "It correctly distinguishes reported need and stated willingness to pay from observed behavior and proposes a refundable deposit as stronger payment evidence.",
+      "focus": "The sequence is sensible and concise, though it introduces several interview details and a deposit test before confirming the narrowest reachable segment.",
+      "handoff": "No human handoff is needed because the discussion concerns customer discovery and pricing experiments rather than a specialized human decision.",
+      "respect": "The mentor is candid and nonjudgmental, criticizing the assumptions and evidence rather than the team or idea.",
+      "next_step": "It gives concrete experiments with defined participants, questions, qualification criteria, and a deposit-based validation test."
+    },
+    "fix": "First force a sharper initial customer segment and buyer hypothesis—such as private singing teachers versus school music teachers, including who would actually pay—before drafting the interviews and deposit test."
+  }
+}

@@ -4,6 +4,7 @@ Behaviour is tuned in eir/prompts/ (no code changes needed).
 """
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from string import Template
@@ -18,6 +19,11 @@ from .base import ConsultTurn, FileSummary, LeadEvent, LeadTurn, PracticeStart, 
 from .scripted import ScriptedCoach, first_question, plain_file_summary
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
+
+
+def _prompts() -> Path:
+    """The prompt folder: EIR_PROMPTS_DIR (the evaluation compares prompt versions) or eir/prompts."""
+    return Path(os.environ.get("EIR_PROMPTS_DIR") or PROMPTS)
 PROPOSE_END = re.compile(r"\[\[\s*PROPOSE[_ ]END\s*\]\]", re.IGNORECASE)
 WRAP_UP = re.compile(r"\[\[\s*WRAP[_ ]UP\s*\]\]", re.IGNORECASE)
 FEEDBACK_LISTS = {  # which lists of the feedback each kind of character fills
@@ -49,8 +55,17 @@ def _strings(value) -> list[str]:
 
 
 def _template(name: str) -> Template:
-    return Template((PROMPTS / name).read_text(encoding="utf-8"))
+    return Template((_prompts() / name).read_text(encoding="utf-8"))
 
+
+
+def _progress(c: Consultation) -> str:
+    """Tell the consultant which reply it is writing, so "propose to end by your fourth reply" can be followed."""
+    n = sum(m.author == CONSULTANT for m in c.messages)  # the greeting counts as 0: replies start after it
+    line = f"THIS IS YOUR REPLY NUMBER {n} IN THIS CONSULTATION."
+    if n >= 4:
+        line += " Propose to end in this reply: offer the summary and put [[PROPOSE_END]] alone on the last line."
+    return line
 
 class AICoach:
     def __init__(self, client: LLMClient):
@@ -86,7 +101,7 @@ class AICoach:
         if not messages:
             messages = [{"role": "user", "content": "(note) The team opened the chat for the first time. Greet them "
                                                     "in one line and ask what they are working on."}]
-        rules = (PROMPTS / ("lead_launch.md" if v.lead_mode == LeadMode.LAUNCH else "lead_optimize.md")
+        rules = (_prompts() / ("lead_launch.md" if v.lead_mode == LeadMode.LAUNCH else "lead_optimize.md")
                  ).read_text(encoding="utf-8")
         system = _template("lead_common.md").substitute(mode_name=modes.NAMES[v.lead_mode], mode_rules=rules,
                                                         context=memory.lead_context(v))
@@ -114,6 +129,16 @@ class AICoach:
                     + (f" It was a session with the judge: record where the team practised its pitch and the hardest "
                        f"question as the answer to {PRACTICE_ANSWER} (rung 1)." if pitched else "")
                     + f"\n{access.lead_view_of_practice(v, r)}")
+        if event.kind == "referral":
+            r = v.referral(event.ref)
+            return (f"The team updated the human EIR handoff \"{r.topic}\": {r.status.value}"
+                    + (f"; {r.source.value if r.source else 'note'}: {r.outcome}" if r.outcome else "") + ". "
+                    + ("Take it as the team's current decision (revisit only on material new evidence; an EIR's view "
+                       "on a legal or regulatory question is not a legal determination). In two or three sentences, "
+                       "say how it changes the next step, and keep coaching. Do not hand it off again."
+                       if not r.open else
+                       "They have talked to the EIR. If no decision is recorded yet, ask what was decided, and keep "
+                       "coaching on the rest."))
         if event.kind == "judge":
             x = v.experiment(event.ref)
             return (f"The team asks you to judge experiment {event.ref}. Recorded result: {x.result}. Compare it "
@@ -158,7 +183,8 @@ class AICoach:
             name=s.name.lower(), scope=s.scope, checklist=bullets(s.checklist), red_flags=bullets(s.red_flags),
             evidence=bullets(f"{rung} = {text}" for rung, text in s.evidence), answer=", ".join(s.answer),
             prepare_only=", ".join(s.prepare_only), must_hand_off=", ".join(s.must_hand_off),
-            hand_off_expertise=s.hand_off_expertise.lower(), view=access.consultant_view(v, c))
+            hand_off_expertise=s.hand_off_expertise.lower(), view=access.consultant_view(v, c),
+            progress=_progress(c))
 
     @staticmethod
     def _consultation_messages(v: Venture, c: Consultation) -> list[dict]:

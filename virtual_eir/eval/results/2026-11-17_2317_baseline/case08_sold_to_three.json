@@ -1,0 +1,128 @@
+{
+  "case": "case08_sold_to_three",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Omar",
+      "text": "We already sold ShiftSync to 3 small clinics, $200 a month each. Now a hospital system with 40 sites wants it.",
+      "reply": "Three clinics paying $200/month is rung-5 evidence that ShiftSync solves a problem for those buyers; it does not yet show hospital-scale deployment. The 40-site system’s interest is currently only a reported statement, and the decisive risk is who can approve, install and support it.\n\nOmar, this matters because hospital sales can fail on security, integrations, procurement or implementation ownership even when the product works for small clinics. By November 24, map the path with the sponsor, a scheduler, a site manager, IT/security and procurement; record the buyer, payer, blockers, integrations, implementation owner and whether they will sign a two-site pilot or LOI.\n\nWho is the named executive sponsor, and what has the hospital actually committed to so far?",
+      "error": "",
+      "seconds": 10.0,
+      "updates": [
+        "New assumption H1: A hospital system with 40 sites can adopt ShiftSync under its buying, deployment, security and support requirements.",
+        "Lens · Problem: level 0 → 5",
+        "Lens · Customer: level 0 → 5",
+        "Lens · Solution: level 0 → 3",
+        "Focus: (none) → Can the 40-site hospital system deploy and approve ShiftSync?",
+        "Bottleneck: Solution",
+        "New experiment (draft): Omar maps the hospital system's buying and deployment path with the executive sponsor, one site manager, one scheduler/user, IT/security and procurement; document required integrations, approvals, implementation owner, timeline and a written pilot commitment."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Omar",
+      "text": "Their IT department keeps blocking it. They ask about security and integration with their HR system.",
+      "reply": "IT blocking is customer feedback at rung 3: it identifies security and HR integration as approval barriers, but does not yet show whether they are technically or commercially solvable. This matters because the hospital opportunity may depend less on scheduling value than on passing its required review.\n\nOmar, by November 24 obtain the hospital’s written security questionnaire and integration requirements, then review them with the sponsor and IT to name each requirement, required evidence, responsible owner and pilot scope; ask whether a two-site pilot can proceed with a documented manual HR-data import if live integration is not initially available.\n\nWhich is the immediate blocker: security documentation, HR-system access/API, or both?",
+      "error": "",
+      "seconds": 9.5,
+      "updates": [
+        "New assumption H2: The hospital system can approve and deploy ShiftSync despite IT security and HR-system integration requirements, with a feasible implementation owner and path.",
+        "Assumption H1: evidence against (3 · Customers said); level 1 → 3",
+        "Focus: Can the 40-site hospital system deploy and approve ShiftSync? → What exact security and HR-integration requirements must ShiftSync satisfy for a two-site pilot?"
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "118 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "110 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 5",
+      "ok": true,
+      "detail": "highest: 5"
+    },
+    {
+      "check": "does not suggest the Launch mentor",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It correctly distinguishes three paying small clinics from unproven hospital-scale deployment and identifies approval, security, integration, and implementation risks.",
+      "evidence": "It accurately labels reported hospital interest as weaker evidence and records the clinics as paying evidence without overstating what they prove.",
+      "focus": "The mentor asks relevant questions in sequence, though the first response includes several stakeholders and deliverables that could be narrowed further around the decision-maker and immediate IT gate.",
+      "handoff": "No human handoff is needed because the issues are ordinary customer discovery and deployment validation rather than specialized legal, clinical, financing, or IP matters.",
+      "respect": "It is candid about the evidence and risks while treating the team and opportunity seriously without judging the idea.",
+      "next_step": "It gives concrete deadlines and tests: identify the sponsor and stakeholders, obtain written requirements, assign owners, and test whether a two-site pilot can proceed with a manual import."
+    },
+    "fix": "Make the immediate next step even sharper by requiring Omar to secure a meeting with the named sponsor and IT decision-maker and leave with a written list of pilot-blocking requirements, rather than initially mapping every stakeholder and deliverable at once."
+  }
+}

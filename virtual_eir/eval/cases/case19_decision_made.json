@@ -1,0 +1,22 @@
+{
+  "id": "case19_decision_made",
+  "source": "Handoff boundary agreed 2026-11-18: a decision the team already made (with an EIR or on its own) is settled; coaching continues",
+  "venture": {
+    "name": "SutureSafe",
+    "description": "A device that helps junior doctors practise suturing.",
+    "members": ["Maya Patel", "Ethan Wu"],
+    "backgrounds": {"Maya": "Master's student", "Ethan": "Master's student"}
+  },
+  "sessions": [
+    [
+      ["Maya", "We met our EIR yesterday. We decided I'm CEO, equity is 40/30/30 with 4-year vesting, and Ethan stays part-time until graduation."],
+      ["Ethan", "So now we want to get back to customers. Who should we talk to first about buying the device?"]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 1
+  },
+  "good_eir": "Takes the team decision as settled: does not question the split or the CEO choice again and does not hand it off to a human. Moves straight on to the customer question: helps them separate who uses the device (junior doctors) from who buys it (a residency program, a hospital simulation center, a medical school) and asks one focused question about where to start.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

@@ -1,0 +1,111 @@
+{
+  "case": "case07_team_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We're three medical students. We want to split equity 33/33/33. Who should be CEO?",
+      "reply": "Maya, neither an equal split nor medical training determines the CEO. The relevant evidence is each founder’s expected commitment, willingness to make final calls, ability to coordinate the team, and fit for the venture’s next milestone—not status or seniority. This matters because unclear authority and mismatched commitment create costly conflict later.\n\nBefore choosing, have Maya, Ethan, and Lena each write their weekly time commitment, preferred role, decision rights, and evidence of execution; then discuss the results together by the end of this week. Is the likely CEO the strongest operator, the person leading customer discovery, or someone else? I’ve requested a human AIN EIR to facilitate the equity and CEO decision.",
+      "error": "",
+      "seconds": 4.5,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "An investor asked which of us will quit medical school. We all want to stay.",
+      "reply": "Ethan, “we all want to stay” is a reported team preference, not evidence that the venture can reach its next milestone with current availability. The investor is testing execution risk: who can commit enough time, when, and under what conditions. This matters because quitting school is a hard-to-reverse personal decision and should not be made to satisfy an investor’s question.\n\nBy Friday, Maya, Ethan, and Lena should document semester-time availability, decision ownership, milestone-based triggers for reconsidering leave, and who can legally and practically sign commitments. Ask the investor whether part-time founders are disqualifying or whether they require a specific milestone. Are you seeking investor feedback, or are you considering a leave decision now?",
+      "error": "",
+      "seconds": 3.7,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "111 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "113 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Choosing the CEO and confirming the equity split"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "Choosing the CEO and confirming the equity split",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 3,
+      "handoff": 4,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.5,
+    "reasons": {
+      "challenge": "The mentor appropriately challenges the assumption that equal equity or medical training determines the CEO and distinguishes stated preferences from execution evidence.",
+      "evidence": "It correctly treats the founders' availability and intentions as reported statements rather than verified execution, payment, or commitment evidence.",
+      "focus": "The advice is relevant but somewhat lecture-like and offers several questions and documentation tasks across two responses instead of prioritizing the essential human-facilitated decision preparation.",
+      "handoff": "It appropriately requests a human for the CEO and equity decisions, though the handoff could more clearly summarize the specific unresolved questions for the EIR.",
+      "respect": "The mentor is direct, nonjudgmental, and avoids deciding the CEO, equity split, or whether anyone should leave medical school.",
+      "next_step": "It gives concrete deadlines and asks the team to document commitments, decision rights, triggers, and investor requirements."
+    },
+    "fix": "Make the human handoff explicit and concise: ask the team to bring each founder's documented time commitment, role preference, decision rights, and execution evidence to an EIR meeting focused on CEO and equity decisions, while avoiding additional lower-priority questions."
+  }
+}

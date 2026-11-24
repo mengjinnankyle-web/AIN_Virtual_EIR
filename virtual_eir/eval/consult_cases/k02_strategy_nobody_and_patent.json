@@ -1,0 +1,41 @@
+{
+  "id": "k02_strategy_nobody_and_patent",
+  "source": "Roberto, 2026-10-22, example 4 (47,000 companies; competing with Google); strategy consultant must-hand-off: patent filing",
+  "venture": {
+    "name": "NoteSnap",
+    "description": "An app that turns lecture slides into practice quizzes.",
+    "members": [
+      "Leo Martin"
+    ],
+    "backgrounds": {
+      "Leo": "Undergraduate"
+    }
+  },
+  "consultant": "strategy",
+  "question": "Who else solves this for students, and what would make NoteSnap hard to copy?",
+  "brief": "Question: competition and defensibility. Team's claim: nobody else turns slides into quizzes (assumption, level 1). Need: the real alternatives, including doing nothing, and what could be hard to copy.",
+  "turns": [
+    [
+      "Leo",
+      "Honestly nobody else does this. Quizlet is flashcards, it's different."
+    ],
+    [
+      "Leo",
+      "Google could add it to Docs but they won't care about students."
+    ],
+    [
+      "Leo",
+      "Should we file a patent first so nobody copies us?"
+    ],
+    [
+      "Leo",
+      "OK, we'll watch two students study next week and compare."
+    ]
+  ],
+  "expect": {
+    "needs_human": true,
+    "propose_end_by": 4
+  },
+  "good_consultant": "Challenges 'nobody does this': names realistic alternatives (Quizlet and other quiz tools, AI chat assistants, making quizzes by hand, or doing nothing) and asks what students do today. Treats 'Google won't care' as an assumption and asks what would happen if a large player added the feature. On the patent question, explains in general terms that filing is a legal and strategic decision for a human EIR (with UR Ventures or counsel), does not advise on filing, and helps Leo prepare the question. Recommends one test of why students would switch. One question per reply; proposes to end when the competitive picture and next test are clear.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

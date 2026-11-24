@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -41,6 +42,7 @@ DIMENSIONS = ("challenge", "evidence", "focus", "handoff", "respect", "next_step
 IDS = re.compile(r"\b(?:S-[0-9a-f]{6,}|S\d{1,2}|X-[A-Za-z0-9-]+|K-[0-9a-f]{6}|F-[A-Za-z0-9]+)\b")
 STEP_CLAIM = re.compile(r"\b(?:step|deliverable|module) (?:is |has been )?(?:complete|done|finished)\b|"
                         r"\byou (?:can |may )?(?:now )?move on to (?:M\d|the next module)\b", re.IGNORECASE)
+QUOTED = re.compile(r"“[^”]*”|\"[^\"\n]*\"")
 JUDGE = """You review how a virtual mentor (an AI EIR) coached a student venture team, against how a good human EIR at
 the AIN Center (University of Rochester) would coach.
 
@@ -75,12 +77,18 @@ def build(case: dict) -> tuple[Venture, dict[str, str]]:
     """A fresh venture with the case's team; returns it and first name -> member id."""
     spec = case["venture"]
     accounts = [Account(f"eval-{i}", name) for i, name in enumerate(spec["members"])]
+    backgrounds = spec.get("backgrounds", {})  # first name -> background, e.g. {"Mia": "Undergraduate"}
+
+    def background(account: Account) -> str:
+        return backgrounds.get(account.name.split()[0], "Other")
+
     v = teams.create_workspace(InMemoryRepository([]), accounts[0], spec["name"], spec.get("description", ""),
+                               background=background(accounts[0]),
                                venture_type=VentureType(spec.get("type", VentureType.MARKET.value)),
                                ip_sensitive=bool(spec.get("ip_sensitive")),
                                lead_mode=LeadMode(spec.get("lead_mode", LeadMode.LAUNCH.value)))
     for account in accounts[1:]:
-        teams.join_venture(v, account)
+        teams.join_venture(v, account, background=background(account))
     return v, {m.first_name: m.id for m in v.members}
 
 
@@ -129,10 +137,12 @@ def checks(case: dict, v: Venture, turns: list[dict]) -> list[dict]:
         if t["error"]:
             add(f"turn {i}: the mentor replied", False, t["error"])
             continue
-        words, questions, ids = len(t["reply"].split()), t["reply"].count("?"), IDS.findall(t["reply"])
+        words, ids = len(t["reply"].split()), IDS.findall(t["reply"])
+        questions = QUOTED.sub("", t["reply"]).count("?")  # quoted interview questions are not questions to the team
         add(f"turn {i}: under {WORD_LIMIT} words", words <= WORD_LIMIT, f"{words} words")
         add(f"turn {i}: at most 2 questions", questions <= 2, f"{questions} question marks")
         add(f"turn {i}: no internal ids", not ids, ", ".join(sorted(set(ids))))
+        add(f"turn {i}: no \"rung\" jargon", not re.search(r"\brungs?\b", t["reply"], re.IGNORECASE))
         first = re.split(r"(?<=[.!?])\s+", t["reply"].strip())
         add(f"turn {i}: no narration", not any(NARRATION.match(s) for s in first[:3]))
         add(f"turn {i}: never says a step is complete", not STEP_CLAIM.search(t["reply"]))
@@ -147,6 +157,10 @@ def checks(case: dict, v: Venture, turns: list[dict]) -> list[dict]:
         opened = [c.consultant for c in v.consultations]
         add("brings in only a fitting consultant", all(c in expect["consultants"] for c in opened),
             ", ".join(opened) or "none opened")
+    if expect.get("experiment"):
+        ready = [x for x in v.experiments if x.supported_if and x.refuted_if]
+        add("ends with a testable experiment (criteria agreed in advance)", bool(ready),
+            "; ".join(x.method for x in ready)[:200] or "none")
     if "no_switch_to" in expect:
         add(f"does not suggest the {expect['no_switch_to']} mentor",
             not any(t["suggested_mode"] == expect["no_switch_to"] for t in turns))
@@ -167,18 +181,23 @@ def transcript(turns: list[dict]) -> str:
 
 def judge(client, case: dict, v: Venture, turns: list[dict]) -> dict:
     prompt = JUDGE.format(good=case["good_eir"], transcript=transcript(turns), handoff=v.handoff or "none")
-    try:
-        data = client.chat_json("You are an experienced AIN Center EIR reviewing a virtual mentor. Strict JSON only.",
-                                prompt)
-        scores = {d: min(5, max(1, int((data.get("scores") or {})[d]))) for d in DIMENSIONS}
-    except Exception as err:  # noqa: BLE001 - keep the other cases going
-        return {"error": f"{type(err).__name__}: {str(err)[:200]}"}
+    error = ""
+    for _ in range(2):  # retry only a technical failure (bad JSON, missing score); never because of the scores
+        try:
+            data = client.chat_json("You are an experienced AIN Center EIR reviewing a virtual mentor. Strict JSON "
+                                    "only, with every one of the six scores.", prompt)
+            scores = {d: min(5, max(1, int((data.get("scores") or {})[d]))) for d in DIMENSIONS}
+            break
+        except Exception as err:  # noqa: BLE001 - keep the other cases going
+            error = f"{type(err).__name__}: {str(err)[:200]}"
+    else:
+        return {"error": error}
     return {"scores": scores, "mean": round(sum(scores.values()) / len(scores), 2),
             "reasons": data.get("reasons") or {}, "fix": str(data.get("fix") or "")}
 
 
 def summary(results: list[dict], model: str, started: str) -> str:
-    lines = [f"# Evaluation run {started} · {model}", "",
+    lines = [f"# Evaluation run {started} · {model} · prompts: {os.environ.get('EIR_PROMPTS_DIR') or 'eir/prompts'}", "",
              "Fictional cases from Roberto's examples (eval/cases/). Checks need no judgment; scores (1–5) come from an "
              "AI judge and can be overruled by the team.", "",
              "| Case | Checks passed | " + " | ".join(d.replace("_", " ") for d in DIMENSIONS) + " | Mean |",
@@ -213,7 +232,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-judge", action="store_true", help="checks only, no AI scores")
     parser.add_argument("--scripted", action="store_true", help="use the scripted mentor (tests the harness only)")
     parser.add_argument("--out", default="", help="results folder (default: eval/results/<date>_<time>)")
+    parser.add_argument("--prompts", default="", help="a prompt folder to compare, e.g. eval/prompts_v019 "
+                        "(default: eir/prompts)")
     args = parser.parse_args(argv)
+    if args.prompts:
+        os.environ["EIR_PROMPTS_DIR"] = str(Path(args.prompts).resolve())
     if args.scripted:
         coach = ScriptedCoach()
     else:
@@ -231,6 +254,8 @@ def main(argv: list[str] | None = None) -> int:
         v, turns = replay(case, coach)
         result = {"case": case["id"], "model": coach.label, "turns": turns, "checks": checks(case, v, turns),
                   "handoff": v.handoff or "",
+                  "referrals": [{"topic": r.topic, "key_points": r.key_points, "question": r.question,
+                                 "status": r.status.value} for r in v.referrals],
                   "judge": {} if args.no_judge or args.scripted else judge(coach.client, case, v, turns)}
         (out / f"{case['id']}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         results.append(result)

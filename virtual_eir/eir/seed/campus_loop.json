@@ -558,13 +558,19 @@
       "id": "c4",
       "speaker": "any",
       "text": "Can we talk to a real mentor about pricing and liability for stored items?",
-      "reply": "Yes. Liability for students' stored property is outside what I should advise on, and pricing deserves a second opinion.\n\nI've marked this for a human EIR. Use **Ask a human EIR** in the menu: you review the brief before anything is shared.",
+      "reply": "Yes. Liability for students' stored property is outside what I should advise on, and pricing deserves a second opinion.\n\nI've added a handoff card for a human EIR with what to bring. Track it there, and record what the EIR says so I can build on it. You can also share a brief from the menu: you review it before anything is shared.",
       "tools": [
         {
           "name": "request_human",
           "args": {
             "topic": "Pricing + liability for stored items",
-            "reason": "Liability for students' stored property needs a human EIR"
+            "reason": "Liability for students' stored property needs a human EIR",
+            "key_points": [
+              "The team would hold students' bulky items between move-out and pickup",
+              "Who is liable if a stored item is lost or damaged is not settled",
+              "The $3 fee per item is still untested"
+            ],
+            "question": "What liability do we take on by storing items, and how should that shape our price?"
           }
         }
       ]
@@ -667,7 +673,15 @@
           }
         ],
         "feedback": {
-          "scores": {"problem": 4, "evidence": 2, "model": 3, "competition": 3, "team_ask": 3, "delivery": 4, "answers": 3},
+          "scores": {
+            "problem": 4,
+            "evidence": 2,
+            "model": 3,
+            "competition": 3,
+            "team_ask": 3,
+            "delivery": 4,
+            "answers": 3
+          },
           "verdict": "A clear problem story and honest answers, but your evidence is still what people said, and the waitlist of 40 cost you credibility.",
           "strengths": [
             "The junior and her mini-fridge made the problem concrete in the first twenty seconds.",
@@ -732,7 +746,13 @@
           }
         ],
         "feedback": {
-          "scores": {"past": 4, "open": 3, "listening": 5, "specifics": 4, "next_step": 5},
+          "scores": {
+            "past": 4,
+            "open": 3,
+            "listening": 5,
+            "specifics": 4,
+            "next_step": 5
+          },
           "verdict": "A good interview: you got a real story and a next step. One \"would you\" question slipped in.",
           "strengths": [
             "You started with the last time she moved out and got a concrete story, not opinions.",
@@ -782,7 +802,12 @@
           }
         ],
         "feedback": {
-          "scores": {"honesty": 5, "evidence": 3, "consistency": 5, "clarity": 4},
+          "scores": {
+            "honesty": 5,
+            "evidence": 3,
+            "consistency": 5,
+            "clarity": 4
+          },
           "verdict": "Honest under pressure: you admitted the gaps instead of defending guesses. Now close them.",
           "strengths": [
             "You said plainly that nobody has paid yet and that you haven't talked to buyers.",

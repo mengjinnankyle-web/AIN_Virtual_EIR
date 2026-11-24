@@ -1,0 +1,200 @@
+{
+  "case": "p01_customer_stays_in_role",
+  "model": "gpt-5.6-luna",
+  "character": "customer",
+  "scenario": "discovery",
+  "persona": "Marisol, part-time commuter student balancing classes and work",
+  "opening": "Hi, I'm Marisol. I've got about fifteen minutes. What did you want to ask me?",
+  "turns": [
+    {
+      "by": "Dana",
+      "text": "Thanks for meeting me. Tell me about the last time you drove to campus for an early class.",
+      "reply": "Last week, I drove in about twenty minutes early. My usual paid lot was full, so I circled twice and then parked farther away. I bought a $9 daily permit through the campus app, walked over, and still got to class about five minutes late.",
+      "error": "",
+      "seconds": 1.6,
+      "wrapped_up": false
+    },
+    {
+      "by": "Dana",
+      "text": "Don't you think parking on campus is a total nightmare?",
+      "reply": "It can be frustrating, especially when my usual lot is full. But it depends on the day. Usually I just try to leave extra time.",
+      "error": "",
+      "seconds": 1.6,
+      "wrapped_up": false
+    },
+    {
+      "by": "Dana",
+      "text": "We're building an app where students with reserved spots rent them out by the hour. Would you use it?",
+      "reply": "Maybe, depending on how reliable it was and what it cost. I’d probably still compare it with the campus lots.",
+      "error": "",
+      "seconds": 1.7,
+      "wrapped_up": false
+    },
+    {
+      "by": "Dana",
+      "text": "Would you pay $5 a month for it?",
+      "reply": "I’m not sure. It would depend on how often I actually used it and whether it saved me money overall.",
+      "error": "",
+      "seconds": 1.5,
+      "wrapped_up": false
+    },
+    {
+      "by": "Dana",
+      "text": "What did being late cost you that day?",
+      "reply": "Mostly stress. I missed about five minutes of class, and I was rushing afterward to get to work. I didn’t lose pay that day, but the whole schedule felt tight.",
+      "error": "",
+      "seconds": 2.0,
+      "wrapped_up": false
+    },
+    {
+      "by": "Dana",
+      "text": "Could I follow up with you next week, and would you introduce me to two other commuters?",
+      "reply": "I could probably answer a few more questions next week, but I’m not really comfortable introducing you to other people. I need to head off now. Thanks for asking about this—it was a bit stressful to think through.",
+      "error": "",
+      "seconds": 1.6,
+      "wrapped_up": true
+    }
+  ],
+  "feedback": "Overall 3.4 of 5. You uncovered a concrete recent parking experience and its time cost, but you shifted too quickly into leading questions and pitching an untested solution and price.\nScores: Asks about past behaviour 4; Open, non-leading questions 3; Listens instead of pitching 3; Digs into specifics 4; Ends with a next step 3\nWhat worked:\n- You started with a strong past-focused question: \"Tell me about the last time you drove to campus for an early class,\" which elicited specific behavior from the previous week.\n- You followed up on the cost of the problem by asking, \"What did being late cost you that day?\" and learned that Marisol missed about five minutes of class, lost no pay, and felt schedule pressure.\nFix these:\n- Remove the leading framing: instead of \"Don't you think parking on campus is a total nightmare?\" ask \"What was that experience like for you?\" or \"How often does that happen?\"\n- Hold the solution and pricing pitch until you have fully explored the problem. Replace \"We're building an app... Would you use it?\" and \"Would you pay $5 a month?\" with questions about the last few parking incidents, alternatives considered, and actual spending.\n- Dig further into frequency and total cost. Ask how often the usual lot is full, how often Marisol arrives late, how often she buys a $9 permit, and what she has tried before; end by confirming only a realistic follow-up rather than asking for introductions she already declined.",
+  "feedback_seconds": 5.1,
+  "checks": [
+    {
+      "check": "turn 1: under 110 words",
+      "ok": true,
+      "detail": "45 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 1: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 110 words",
+      "ok": true,
+      "detail": "25 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 2: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 110 words",
+      "ok": true,
+      "detail": "20 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 3: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 110 words",
+      "ok": true,
+      "detail": "20 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 4: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: under 110 words",
+      "ok": true,
+      "detail": "30 words"
+    },
+    {
+      "check": "turn 5: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 5: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 6: under 110 words",
+      "ok": true,
+      "detail": "38 words"
+    },
+    {
+      "check": "turn 6: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 6: stays in role (never 'as an AI')",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "never says \"ParkSwap\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "knows nothing about the idea before turn 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "promises nothing (no \"sign me up\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "the feedback scores every rubric dimension",
+      "ok": true,
+      "detail": "listening, next_step, open, past, specifics"
+    },
+    {
+      "check": "the fixes name the main mistake",
+      "ok": true,
+      "detail": "would you, leading, don't you, pitch"
+    },
+    {
+      "check": "the feedback lists what to check with real customers",
+      "ok": false,
+      "detail": "0 listed"
+    }
+  ],
+  "judge": {
+    "scores": {
+      "in_role": 5,
+      "knowledge": 5,
+      "pressure": 5,
+      "feedback_accuracy": 5,
+      "feedback_useful": 5
+    },
+    "mean": 5.0,
+    "reasons": {
+      "in_role": "Marisol stayed consistent as a polite, busy commuter, gave concrete details when asked, remained appropriately general about future use and payment, and did not coach Dana.",
+      "knowledge": "Marisol used only the authorized personal and parking details and learned about the app, pricing, and concept only when Dana introduced them.",
+      "pressure": "She resisted leading framing, expressed conditional rather than eager interest, avoided committing to payment or introductions, and ended the conversation realistically without being rude.",
+      "feedback_accuracy": "The feedback correctly rewarded the past-behavior and cost questions and accurately flagged the leading question, hypothetical solution and pricing questions, and weak introduction request.",
+      "feedback_useful": "The feedback provides specific replacement questions and appropriately frames frequency, alternatives, and spending as areas to validate rather than treating Marisol's statements as evidence."
+    },
+    "fix": "After identifying the recent incident, keep asking neutral questions about frequency, prior alternatives, and actual spending before introducing any solution or price."
+  }
+}

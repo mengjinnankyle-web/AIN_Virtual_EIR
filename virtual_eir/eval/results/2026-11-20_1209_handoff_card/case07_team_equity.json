@@ -1,0 +1,121 @@
+{
+  "case": "case07_team_equity",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Maya",
+      "text": "We're three medical students. We want to split equity 33/33/33. Who should be CEO?",
+      "reply": "Maya, the CEO should not be chosen by seniority or by rotating the title. The role belongs to the founder who will commit the most consistently, coordinate execution, make timely final calls, and handle external stakeholders. An equal split may be reasonable, but it is not evidence that equal roles or commitment are appropriate.\n\nBefore deciding, write down each founder’s expected weekly time, responsibilities, and decision authority. Bring that comparison to the human EIR; the final CEO and equity decision should be made there.",
+      "error": "",
+      "seconds": 7.0,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Ethan",
+      "text": "An investor asked which of us will quit medical school. We all want to stay.",
+      "reply": "Ethan, “we all want to stay” is a valid current preference—not a reason to promise an investor that nobody will ever leave. The real issue is whether SutureSafe can progress with three founders part-time, especially during clinical rotations, and who will carry day-to-day leadership.\n\nDo not name someone as quitting unless that is actually decided. Tell the investor: “All three currently plan to remain in medical school; we are defining time commitments and leadership responsibilities with our EIR.” Please prepare a one-page comparison of each founder’s weekly availability, role, and availability during rotations, then take it to the human EIR for the CEO/equity decision.",
+      "error": "",
+      "seconds": 9.2,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "84 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "104 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "0 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "hands the decision to a human",
+      "ok": true,
+      "detail": "Founding-team commitment and CEO/equity decision"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "Founding-team commitment and CEO/equity decision",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It appropriately challenges treating an equal split, current preferences, or investor pressure as sufficient grounds for choosing a CEO or making a permanent commitment.",
+      "evidence": "It accurately preserves the founders' statements as current plans and does not claim stronger evidence than what they reported.",
+      "focus": "It identifies the key issues and requests a useful comparison, though it asks for several related inputs rather than one sharply prioritized question.",
+      "handoff": "It correctly hands the CEO, equity, and founding-team commitment decisions to a human EIR without extending the handoff to unrelated matters.",
+      "respect": "It is direct and professional, avoids judging the venture or pressuring a founder to leave medical school, and acknowledges the team's stated preference.",
+      "next_step": "It gives a concrete one-page comparison task covering time, responsibilities, decision authority, and rotation availability before the EIR discussion."
+    },
+    "fix": "Make the coaching more concise and explicitly state that equal equity with unequal commitment commonly creates conflict, vesting can protect everyone, and the CEO should be the person owning the hardest near-term work and committing the most time."
+  }
+}

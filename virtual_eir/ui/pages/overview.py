@@ -23,7 +23,7 @@ import streamlit as st
 
 from eir import actions, files, modes, overview, questioning, roadmap, teams
 from eir.models import EIR, Experiment, FileKind, LeadMode, Module, ReviewState, Verdict
-from ui import state
+from ui import referrals, state
 from ui.components import chip, chips, evidence_popover, md, source_tag, when
 
 PREVIEW_CHARS = 1500
@@ -145,8 +145,7 @@ def _focus_card(ctx: state.PageContext) -> None:
             who = overview.set_by(v, c.next.created_by)
             _line("Next step", _next_line(v, c.next) + (f" Planned by {who}." if who and who != "your Virtual EIR"
                                                         else ""))
-        if v.handoff:
-            st.info(f"Your Virtual EIR suggests a human EIR for: {md(v.handoff)}", icon=":material/support_agent:")
+        referrals.render(ctx, "overview")
         label, page, icon = CTA[c.cta]
         other = ("Ask your Virtual EIR", state.HOME) if page != state.HOME else ("Open the Action Plan", "Action Plan")
         with st.container(horizontal=True, gap="small"):

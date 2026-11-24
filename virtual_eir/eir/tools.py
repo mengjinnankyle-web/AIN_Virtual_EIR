@@ -68,6 +68,8 @@ class ToolBox:
     groups: list[str] = field(default_factory=list)  # change groups made this turn (the Undo buttons)
     opened: list[str] = field(default_factory=list)  # consultations opened this turn
     handoff: str = ""
+    handoff_points: list[str] = field(default_factory=list)  # key points for the handoff card
+    handoff_question: str = ""  # the question the team should bring to the EIR
     suggested_mode: LeadMode | None = None
     suggested_practice: str = ""  # a practice session the mentor suggests (a button under its reply)
     log: list[tuple[str, dict, str]] = field(default_factory=list)  # (action, arguments, result)
@@ -264,6 +266,10 @@ def _complete_task(box: ToolBox, a: dict, g: str) -> str:
 
 def _open_consultation(box: ToolBox, a: dict, g: str) -> str:
     cid = str(_need(a, "consultant"))
+    topic = consult.human_only_topic(cid, str(a.get("question") or ""))
+    if topic:
+        raise ToolError(f"\"{topic}\" is a decision for a human AIN EIR, not a consultant. Call request_human "
+                        "instead, give your own analysis, and keep coaching on the rest.")
     c = consult.start(box.v, cid, _need(a, "question"), _need(a, "brief"), by=EIR,
                       file_ids=tuple(box.file_ids(a, "file_ids")))
     box.opened.append(c.id)
@@ -273,7 +279,11 @@ def _open_consultation(box: ToolBox, a: dict, g: str) -> str:
 
 def _request_human(box: ToolBox, a: dict, g: str) -> str:
     box.handoff = str(_need(a, "topic"))
-    return "Noted: the team can share a brief with a human AIN EIR from the menu"
+    points = a.get("key_points") or []
+    box.handoff_points = [str(p).strip() for p in (points if isinstance(points, list) else [points]) if str(p).strip()][:4]
+    box.handoff_question = str(a.get("question") or "").strip()
+    return ("Noted: a handoff card for a human AIN EIR appears under your reply. The team tracks it there and records "
+            "what the EIR said; keep coaching on everything else.")
 
 
 def _suggest_mode_switch(box: ToolBox, a: dict, g: str) -> str:
@@ -382,10 +392,17 @@ def _tools() -> dict[str, Tool]:
                            file_ids={"type": "array", "items": TEXT},
                            consultant={"type": "string", "enum": [c.id for c in consult.consultants()]})),
              _open_consultation),
-        Tool(ToolSpec("request_human", "Flag that this needs a human AIN EIR: team or equity, who is CEO, term sheets "
-                      "or valuation, IP strategy, FDA pathway, founder distress, ethically gray pivots, disagreement "
-                      "with faculty, or the team asks for a person.",
-                      _obj(["topic", "reason"], topic=TEXT, reason=TEXT)), _request_human),
+        Tool(ToolSpec("request_human", "Hand a decision to a human AIN EIR: team or equity, who is CEO, co-founder "
+                      "disputes, term sheets or valuation, graduation, university IP, whether a regulator must clear "
+                      "the product (e.g. FDA), ethically gray pivots, disagreement with faculty, or the team asks for "
+                      "a person. Only when the team is deciding it now or asks you to settle it now, not for a topic "
+                      "mentioned for the future. Not a consultant.",
+                      _obj(["topic", "reason"], topic=TEXT, reason=TEXT,
+                           key_points={"type": "array", "items": TEXT,
+                                       "description": "2 or 3 short facts from the conversation the EIR needs"},
+                           question={"type": "string",
+                                     "description": "the one question the team should bring to the EIR"})),
+             _request_human),
         Tool(ToolSpec("suggest_mode_switch", "Suggest the other lead mentor: Optimize when customers already did "
                       "something and every canvas block is graded; Launch when you find no customer behavior yet. "
                       "The team decides. Suggest Optimize at most once.",

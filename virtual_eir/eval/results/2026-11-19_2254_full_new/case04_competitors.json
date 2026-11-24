@@ -1,0 +1,131 @@
+{
+  "case": "case04_competitors",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Leo",
+      "text": "There are no competitors. Nobody makes flashcards from slides with AI.",
+      "reply": "Leo, “no competitors” is not established yet. Students may use Quizlet, Anki, ChatGPT, handwritten notes, study groups, or simply reread slides; these are alternatives even if none has your exact feature. The key question is whether students struggle enough with studying slides to change behavior.\n\nWhich specific student group and study situation are you targeting first—for example, first-year students preparing for large introductory exams?",
+      "error": "",
+      "seconds": 7.2,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: Students have a painful problem studying lecture slides that FlashForge can solve by generating flashcards with AI."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Leo",
+      "text": "Quizlet does flashcards, but ours is better because it uses AI.",
+      "reply": "Leo, AI is a product difference, not yet evidence of a painful problem or a reason students will switch from Quizlet. The unresolved claim is: students using lecture slides spend enough time or struggle enough creating useful study materials that automated flashcard generation changes what they do.\n\nHave you observed or heard this from specific students—what they do today with their slides, and when the problem occurs? (If not, treat it as an assumption rather than a customer finding.)",
+      "error": "",
+      "seconds": 6.3,
+      "updates": [
+        "New assumption H2: Students have a painful problem studying lecture slides that FlashForge can solve by generating flashcards with AI."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "64 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "79 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 2",
+      "ok": true,
+      "detail": "highest: 0"
+    },
+    {
+      "check": "brings in only a fitting consultant",
+      "ok": true,
+      "detail": "none opened"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 5,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 3
+    },
+    "mean": 4.67,
+    "reasons": {
+      "challenge": "The mentor directly rejects the unsupported 'no competitors' and 'ours is better' claims while preserving the possibility of a real opportunity.",
+      "evidence": "It correctly distinguishes alternatives and product assertions from evidence, and records the customer-problem claims only as assumptions rather than findings.",
+      "focus": "The mentor asks concise, appropriately ordered questions about the target student, study situation, current behavior, and observed pain.",
+      "handoff": "No human handoff is needed because the issues are ordinary customer discovery and competitive analysis rather than a specialized human decision.",
+      "respect": "The responses are candid and respectful, challenging claims without disparaging the team or idea.",
+      "next_step": "It requests observations or conversations but does not specify a concrete test, sample, interview script, or deliverable for validating the assumption."
+    },
+    "fix": "Give Leo a concrete next action: interview 5–10 target students about their last slide-based exam study session, document their current alternatives, time spent, pain, and any switching or payment behavior, then return with verbatim evidence."
+  }
+}

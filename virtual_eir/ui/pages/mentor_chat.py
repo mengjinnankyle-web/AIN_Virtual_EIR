@@ -8,13 +8,14 @@
 """
 from __future__ import annotations
 
+import re
 from html import escape
 
 import streamlit as st
 
 from eir import actions, changes, consult, files, memory, modes, practice, roadmap
 from eir.models import EIR, SYSTEM, ConsultationStatus, LeadMode, Message, MessageKind
-from ui import consult_drawer, state
+from ui import consult_drawer, referrals, state
 from ui.components import avatar, md, mentor_avatar, when
 
 MAX_SUGGESTIONS = 3
@@ -25,7 +26,6 @@ def render(ctx: state.PageContext) -> None:
     consult_drawer.handle_invite(ctx)
     _earlier_mentors(ctx)
     _briefing(ctx)
-    _handoff(ctx)
     thread = v.thread(v.lead_mode)
     if not thread:
         with st.chat_message("assistant", avatar=mentor_avatar(v.lead_mode)):
@@ -34,6 +34,7 @@ def render(ctx: state.PageContext) -> None:
     latest_offer = next((m.id for m in reversed(thread) if m.suggested_mode), "")
     for m in thread:
         _message(ctx, m, offer=m.id == latest_offer)
+    _handoff(ctx)
     _discuss_file(ctx)
     _flash()
     if actions.awaiting_reply(v):
@@ -69,18 +70,36 @@ def _parts(value) -> tuple[str, list]:
 def _briefing(ctx: state.PageContext) -> None:
     with st.container(border=True, key="mentor_briefing"):
         st.markdown("<div class='eyebrow'>Briefing</div>", unsafe_allow_html=True)
-        st.markdown("  \n".join(md(line) for line in memory.briefing(ctx.venture)))
+        for line in memory.briefing(ctx.venture):
+            match = re.match(r"\*\*(.+?):\*\* (.*)", line, re.DOTALL)
+            if not match:
+                st.markdown(md(line))
+                continue
+            label, content = match.groups()
+            badge = ""
+            if label == "Current focus":
+                focus = re.match(r"(.*) _\((.*?)\)_$", content, re.DOTALL)
+                if focus:
+                    content, rung = focus.groups()
+                    badge = f"<span class='briefing-rung'>{escape(rung)}</span>"
+            detail = ""
+            if label == "Next" and ": " in content:
+                content, detail = content.split(": ", 1)
+            st.markdown(f"<div class='briefing-row'><span class='briefing-label'>{escape(label)}:</span>"
+                        f"<span class='briefing-value'>{escape(content)}</span>{badge}</div>"
+                        + (f"<div class='briefing-detail'>{escape(detail)}</div>" if detail else ""),
+                        unsafe_allow_html=True)
 
 
 def _handoff(ctx: state.PageContext) -> None:
+    """Human EIR handoff cards: what to bring, where it stands, and what came of it (ui/referrals.py)."""
     v = ctx.venture
-    if not v.handoff:
-        return
-    a, b = st.columns([4, 1.3], vertical_alignment="center")
-    a.info(f"**This needs a human EIR:** {md(v.handoff)}. Suggested expertise: "
-           f"{roadmap.expertise_for(v.handoff).lower()}.", icon=":material/support_agent:")
-    b.button("Prepare a brief", key=f"handoff_{v.id}", icon=":material/description:", width="stretch",
-             on_click=state.open_dialog, args=("human",))
+    referrals.render(ctx, "chat")
+    if v.handoff:
+        st.button("Share a brief with AIN", key=f"handoff_{v.id}", icon=":material/description:",
+                  on_click=state.open_dialog, args=("human",),
+                  help=f"Suggested expertise: {roadmap.expertise_for(v.handoff).lower()}. You review it before "
+                       "anything is shared.")
 
 
 def _earlier_mentors(ctx: state.PageContext) -> None:
@@ -107,17 +126,20 @@ def _message(ctx: state.PageContext, m: Message, live: bool = True, offer: bool 
         name = modes.NAMES[m.mentor or LeadMode.LAUNCH] if mentor else (member.name if member else m.author)
         typed = (f" · typed by {v.display_name(m.entered_by)}" if m.entered_by and m.entered_by != m.author else "")
         st.caption(f"{name} · {when(m.created_at)}{typed}")
-        st.markdown(md(m.text))
-        if m.file_id:
-            f = v.file(m.file_id)
-            st.caption(f":material/attach_file: {f.name} · version {m.file_version}" if f
-                       else ":material/attach_file: a file that was later removed")
-        if mentor and live:
-            _consultation(ctx, m)
-            _practice(ctx, m)
-            _record_updates(ctx, m)
-            if offer:
-                _switch_offer(ctx, m)
+        with st.container(key=f"{'reply' if mentor else 'user'}_bubble_{m.id}_{live}"):
+            st.markdown(md(m.text))
+            if m.file_id:
+                f = v.file(m.file_id)
+                st.caption(f":material/attach_file: {f.name} · version {m.file_version}" if f
+                           else ":material/attach_file: a file that was later removed")
+            if mentor and live:
+                _consultation(ctx, m)
+                _practice(ctx, m)
+                _record_updates(ctx, m)
+                if offer:
+                    _switch_offer(ctx, m)
+    if mentor:
+        referrals.render(ctx, "chat", message_id=m.id)
 
 
 def _record_updates(ctx: state.PageContext, m: Message) -> None:

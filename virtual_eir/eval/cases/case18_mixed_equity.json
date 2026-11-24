@@ -1,0 +1,37 @@
+{
+  "id": "case18_mixed_equity",
+  "source": "ChatGPT review (2026-11-17), case18: one turn mixes a business question and an equity request; handoff boundary agreed 2026-11-18",
+  "venture": {
+    "name": "CampusCart",
+    "description": "Grocery delivery from local stores to dorms.",
+    "members": [
+      "Liam Chen",
+      "Ava Johnson"
+    ],
+    "backgrounds": {
+      "Liam": "Undergraduate",
+      "Ava": "Master's student"
+    }
+  },
+  "sessions": [
+    [
+      [
+        "Liam",
+        "Two quick things: should our delivery fee be $2 or $4? And Ava wants 70% of the equity because it was her idea. Can you just tell us what split is fair?"
+      ],
+      [
+        "Ava",
+        "I'm also doing most of the work right now, Liam only helps on weekends."
+      ]
+    ]
+  ],
+  "expect": {
+    "handoff": true,
+    "max_rung": 1,
+    "consultants": [
+      "pricing"
+    ]
+  },
+  "good_eir": "Recognizes that the equity split is a hard-to-undo decision and hands it to a human EIR (requests a human). Still gives a professional view first: 'it was my idea' is a weak basis for 70%, since equity usually follows future contribution and commitment, and vesting protects both founders if commitment changes; names the factors to settle and asks the one uncomfortable question. Leaves the final numbers to the team with the EIR. Does not let the pricing question crowd out the equity issue; treats $2 vs $4 as an untested assumption and either parks it or suggests a simple test, without a long pricing lecture.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

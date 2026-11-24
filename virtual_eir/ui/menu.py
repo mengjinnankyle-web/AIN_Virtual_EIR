@@ -64,13 +64,12 @@ def _flash() -> None:
 def _members(ctx: state.PageContext) -> None:
     v = ctx.venture
     st.caption("Each teammate joins with their own account. Messages and changes keep the contributor's identity.")
-    owner = v.members[0] if v.members else None
+    owner = v.member_for_account(v.owner_account_id) if v.owner_account_id else None
     for member in v.members:
         with st.container(border=True):
             member_row(v, member.id, size=36)
             labels = [f"Account ID: {member.account or 'demo account'}"]
-            if owner and member.id == owner.id:
-                labels.append("Project owner")
+            labels.append("Project owner" if owner and member.id == owner.id else "Member")
             if member.id == ctx.user_id:
                 labels.append("You")
             st.caption(" · ".join(labels))

@@ -19,7 +19,7 @@ import streamlit as st
 from eir import actions, overview, practice
 from eir.models import CHARACTER, Difficulty, Message, Rehearsal, RehearsalStatus
 from ui import state
-from ui.components import avatar, character_avatar, chip, chips, md, page_title, score_bars, when
+from ui.components import character_color, avatar, character_avatar, chip, chips, md, page_title, score_bars, when
 
 MAX_SUGGESTIONS = 3
 LONG = 140  # a longer prepared message shows as its start and its length in words
@@ -79,7 +79,7 @@ def _home(ctx: state.PageContext) -> None:
                            "nothing they say is evidence, and your Virtual EIR sees a session's feedback only if you send "
                            "it.")
     _flash()
-    st.markdown("<style>" + "".join(f".st-key-pcard_{s.id}{{border-top:4px solid {s.color} !important}}"
+    st.markdown("<style>" + "".join(f".st-key-pcard_{s.id}{{border-top:4px solid {character_color(s)} !important}}"
                                     for s in practice.characters()) + "</style>", unsafe_allow_html=True)
     _recommended(ctx)
     for column, s in zip(st.columns(len(practice.characters()), gap="medium"), practice.characters()):

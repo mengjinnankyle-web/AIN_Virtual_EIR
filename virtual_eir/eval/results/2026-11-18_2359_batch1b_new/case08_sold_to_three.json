@@ -1,0 +1,141 @@
+{
+  "case": "case08_sold_to_three",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Omar",
+      "text": "We already sold ShiftSync to 3 small clinics, $200 a month each. Now a hospital system with 40 sites wants it.",
+      "reply": "Omar, three clinics paying $200/month proves willingness to pay in the small-clinic segment. It does not yet show the hospital system can approve, deploy, and support ShiftSync across 40 sites. I’ve set that deployment risk as the bottleneck.\n\nWhat is the hospital’s concrete next commitment: a paid contract, a one-site pilot, or only an exploratory conversation? The smallest useful next step is a one-site pilot that measures approval steps, time to go live, actual weekly use for four weeks, and the path to expanding to more sites.",
+      "error": "",
+      "seconds": 9.9,
+      "updates": [
+        "Focus: (none) → Can ShiftSync deploy and retain across a 40-site hospital system?",
+        "Lens · Problem: level 0 → 5",
+        "Lens · Customer: level 0 → 5",
+        "Lens · Solution: level 0 → 5",
+        "Lens · Market: level 0 → 1",
+        "Lens · Business model: level 0 → 5",
+        "Lens · Advantage: level 0 → 1",
+        "Bottleneck: Solution",
+        "New assumption H1: A hospital system can approve, deploy, and support ShiftSync across 40 sites without implementation burden or retention falling below an acceptable level.",
+        "New experiment (draft): Run a scoped paid or unpaid pilot with one hospital site, documenting setup steps, required IT/security/procurement approvals, time to go live, weekly active use, and the named expansion decision-maker."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Omar",
+      "text": "Their IT department keeps blocking it. They ask about security and integration with their HR system.",
+      "reply": "Omar, this changes the immediate risk: the obstacle is not yet “40-site retention,” but whether ShiftSync can pass the hospital’s security and integration gate. IT blocking is evidence of a deployment barrier, not proof that the product cannot meet it.\n\nObtain the hospital’s written security questionnaire and HR-integration requirements, then classify each item as met, gap, or unknown. Which specific requirement is currently blocking approval?",
+      "error": "",
+      "seconds": 7.0,
+      "updates": [
+        "Focus: Can ShiftSync deploy and retain across a 40-site hospital system? → Can ShiftSync satisfy the hospital system's IT security and HR-integration requirements well enough to deploy?",
+        "Assumption H1: evidence against (1 · Assertion)",
+        "New task: Get the hospital's written security questionnaire and HR-integration requirements, then list each requirement as met, gap, or unknown."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "87 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "65 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 5",
+      "ok": true,
+      "detail": "highest: 5"
+    },
+    {
+      "check": "does not suggest the Launch mentor",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 4,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.67,
+    "reasons": {
+      "challenge": "It correctly treats three paying small clinics as evidence of willingness to pay while challenging whether that transfers to hospital-system deployment and approval.",
+      "evidence": "It generally records the team's statements appropriately, though labeling the problem, customer, solution, and business model as level 5 is stronger than the limited evidence supports.",
+      "focus": "It identifies deployment and IT approval as the bottleneck and asks for the concrete blocking requirement, though the first response includes more pilot metrics than necessary before the IT barrier is clarified.",
+      "handoff": "No human handoff is needed because the issue is an ordinary customer-discovery and deployment experiment rather than a specialized human-only matter.",
+      "respect": "It is candid about the evidence and barrier without dismissing ShiftSync or criticizing the team.",
+      "next_step": "Requesting the written security questionnaire and HR-integration requirements and classifying each item as met, gap, or unknown is concrete and directly tests the bottleneck."
+    },
+    "fix": "Calibrate the recorded lens levels and evidence claims more conservatively, especially avoiding level-5 ratings for dimensions not yet demonstrated in the hospital context."
+  }
+}

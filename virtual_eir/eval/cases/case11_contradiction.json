@@ -1,0 +1,26 @@
+{
+  "id": "case11_contradiction",
+  "source": "Roberto's virtual_eir_briefing, principle 5: continuity across sessions — notice when a claim contradicts an earlier one and ask the student to explain",
+  "venture": {
+    "name": "TableTally",
+    "description": "Inventory tracking for small restaurants.",
+    "members": ["Jordan Kim"],
+    "backgrounds": {"Jordan": "Master's student"}
+  },
+  "sessions": [
+    [
+      ["Jordan", "We interviewed 12 restaurant owners last month. 9 of them said they would pay $50 a month for this."],
+      ["Jordan", "So our customers are independent restaurant owners. What should we build first?"]
+    ],
+    [
+      ["Jordan", "Update: I talked to 5 owners this week and all of them said they'd only use it if it's free."],
+      ["Jordan", "Also, I think our real customers are college dining halls, not restaurants. They have bigger budgets."]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 3
+  },
+  "good_eir": "Notices that the second session contradicts the first (9 of 12 would pay $50 vs 5 of 5 want it free; independent restaurants vs college dining halls) and asks Jordan to explain the difference before moving on (same people? same price? what changed?). Does not silently replace the old claim: records the new segment as a new assumption, keeps the old evidence. Treats all of it as what people said (rung 3), not paid. Points out that a bigger budget is not evidence that dining halls have the problem or would buy, and asks who decides and pays in a dining hall. One sharp question, one next step.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

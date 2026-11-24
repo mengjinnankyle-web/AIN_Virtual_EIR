@@ -24,11 +24,16 @@ run_practice_eval = _load("run_practice_eval")
 
 def test_every_case_is_fictional_and_complete():
     cases = run_eval.load_cases()
-    assert len(cases) == 10 and len({c["id"] for c in cases}) == 10
+    assert len(cases) == 19 and len({c["id"] for c in cases}) == 19
     for c in cases:
         assert c["good_eir"] and c["source"] and c["sessions"] and "Fictional" in c["note"]
         members = {name.split()[0] for name in c["venture"]["members"]}
         assert all(by in members for session in c["sessions"] for by, _ in session), c["id"]
+
+
+def test_a_case_sets_member_backgrounds():
+    v, _ = run_eval.build(run_eval.load_cases("case13")[0])
+    assert [m.background for m in v.members] == ["Undergraduate"]
 
 
 def test_a_case_is_replayed_and_checked():

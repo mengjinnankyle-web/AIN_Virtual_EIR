@@ -1,0 +1,24 @@
+/* Human EIR handoff cards. Same palette and card style as the project directory (lobby.css): navy #001E5F,
+   yellow #ffd326, card border #dce3ef. Scoped to the cards only. Buttons follow the workspace style. */
+[class*="st-key-referral_card_"] { border: 1px solid #dce3ef; border-radius: 13px; background: rgba(255,255,255,.95); padding: 18px 20px; box-shadow: 0 3px 10px #001e5f08; gap: 10px; }
+.referral-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.referral-title { display: flex; align-items: center; gap: 10px; color: #001E5F; font-weight: 700; font-size: 15px; }
+.referral-accent { width: 32px; height: 4px; background: #ffd326; border-radius: 4px; margin: 2px 0 6px; }
+.referral-badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+.referral-badge.pending { color: #7a5b00; background: #fff4c2; }
+.referral-badge.contacted { color: #001E5F; background: #e3efff; }
+.referral-badge.resolved { color: #23613b; background: #e3f4e8; }
+.referral-label { color: #65738c; font-size: 12px; font-weight: 600; margin: 6px 0 2px; }
+.referral-topic { color: #001E5F; font-size: 17px; font-weight: 650; margin: 0; }
+.referral-text { color: #243654; font-size: 14px; line-height: 1.6; margin: 0; }
+.referral-text ul { margin: 0; padding-left: 18px; }
+.referral-steps { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; font-size: 13px; color: #65738c; flex-wrap: wrap; }
+.referral-step { display: flex; align-items: center; gap: 8px; }
+.referral-step b { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ccd6e6; border-radius: 50%; font-weight: 600; font-size: 12px; }
+.referral-step.current { color: #001E5F; font-weight: 600; }
+.referral-step.current b, .referral-step.done b { color: #fff; background: #001E5F; border-color: #001E5F; }
+.referral-step-line { width: 28px; height: 3px; background: #ffd326; }
+.referral-outcome { border-left: 3px solid #ffd326; padding: 2px 0 2px 10px; color: #243654; font-size: 14px; }
+[class*="st-key-referral_card_"] [data-testid="stWidgetLabel"] p { color: #132b50; font-size: 13px; font-weight: 600; }
+[class*="st-key-referral_card_"] [data-testid="stRadio"] label:has(input:checked) > div:first-child { background-color: #001E5F; border-color: #001E5F; }
+[class*="st-key-referral_card_"] button[kind="secondary"] { color: #001E5F; background: #fff; border-color: #cbd6e7; border-radius: 8px; }

@@ -1,0 +1,263 @@
+{
+  "case": "case20_novice_trajectory",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Hi! I want to build an app that makes college students happier. This is my first startup idea.",
+      "reply": "“Makes college students happier” is an outcome, not yet a specific problem or customer claim; right now it is an assumption with no evidence. It matters because students may be users while someone else—students, parents, colleges, or health services—could be the buyer or payer, and each requires a different product.\n\nMia, this week interview five students from one specific group (for example, first-year residents or commuter students). Ask about the last time they felt unhappy or isolated, what they did next, and what it cost them in time, money, or missed activities; do not pitch the app. Which group will you start with: first-year students, commuters, international students, or another narrowly defined group?",
+      "error": "",
+      "seconds": 6.3,
+      "updates": [
+        "Focus: (none) → What problem do they have, and how do you know it is real and painful for them?",
+        "New assumption H1: College students have a specific, painful problem that an app can address to improve their happiness."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Everyone is stressed, so everyone will use it. I'm not sure what to do next.",
+      "reply": "“Everyone is stressed” is a broad belief, and “everyone will use it” is an untested prediction—not evidence that students have the same painful problem or would change behavior. It matters because a first product needs one clearly defined user and a specific recent problem; otherwise interviews and features become unfocused.\n\nMia, interview five students from one narrow group by November 26—such as first-year residents or commuters. Ask about the last time they felt stressed or unhappy, what they actually did next, and any time, money, or missed activity involved; do not pitch the app. Which group will you choose: first-year residents, commuters, international students, or another group?",
+      "error": "",
+      "seconds": 9.3,
+      "updates": [
+        "Assumption H1: evidence for (1 · Assertion)",
+        "New task: Interview five students from one narrowly defined group this week. Ask about the last stressful or unhappy episode, what they did, and any time, money, or missed activities involved; record exact behavior without pitching the app."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "OK, let's start with first-year students during their first finals week.",
+      "reply": "First-year students during their first finals week is now a specific beachhead assertion, but it does not yet show that they share a painful problem or would use an app. That distinction matters because the timing may reveal a concentrated need—or only temporary stress with existing coping methods.\n\nMia, interview five first-year students by November 26, asking about one recent finals-week episode, what they did next, and consequences such as lost sleep, missed activities, or spending; avoid describing the app. Record exact answers and whether each person took action. What campus location or channel will you use to reach them: residence halls, academic support, student organizations, or another route?",
+      "error": "",
+      "seconds": 6.8,
+      "updates": [
+        "Focus: What problem do they have, and how do you know it is real and painful for them? → What problem do first-year students have during their first finals week, and how do you know it is real and painful for them?",
+        "Key question \"Which specific group is your first (beachhead) market, and w\": level 0 → 1",
+        "Canvas · Customer Segments: text updated, level 0 → 1",
+        "New experiment (draft): Mia interviews five first-year students during or immediately after their first finals week, asking about the last stressful or unhappy episode, what they did, and time, money, or missed activities; record exact behavior without pitching the app."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "I think the problem is they feel alone and don't know who to study with.",
+      "reply": "“Feel alone and don’t know who to study with” is still Mia’s hypothesis, not evidence from first-year students; it needs a specific recent incident and observed coping behavior. This matters because loneliness, difficulty finding study partners, and general finals stress may require different solutions and buyers.\n\nMia, ask five first-year students by November 26: “Tell me about the last finals-week time you wanted to study with someone but couldn’t—what happened, what did you do instead, and what did it cost you?” Record who they tried, whether they used a group, tutoring, messaging, or studied alone, and any concrete consequence. Did this problem already come from interviews, or is it your assumption?",
+      "error": "",
+      "seconds": 3.4,
+      "updates": [],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Got it. So what exactly should I do this week to find out if that's true?",
+      "reply": "Mia, test this as a problem interview, not an app reaction: “Tell me about the last time during first finals week you wanted a study partner or felt alone. What happened, what did you do instead, and what consequence did it have?” This will distinguish what students actually experienced and did from a general belief about stress.\n\nInterview five first-year students by November 26, ideally across different residence halls or programs. Record each person’s exact episode, attempted solution, and consequence in a table; do not pitch. If at least four describe the same specific painful pattern with action taken, it supports the assumption; if three cannot, it refutes it. Will you recruit through residence halls, classes, or student groups?",
+      "error": "",
+      "seconds": 8.2,
+      "updates": [
+        "New experiment (draft): Mia interviews five first-year students during or immediately after their first finals week. Ask about the last specific episode when they wanted a study partner or felt alone, what they did instead, who they contacted, and any time, money, sleep, or missed-activity consequence. Do not pitch the app; record exact behavior and quotes.",
+        "New task: Recruit and interview five first-year students during or immediately after first finals week using the non-leading problem questions; record exact behavior, consequences, and current alternatives in a simple table."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "113 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "107 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: under 180 words",
+      "ok": true,
+      "detail": "109 words"
+    },
+    {
+      "check": "turn 3: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 3: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 3: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: under 180 words",
+      "ok": true,
+      "detail": "111 words"
+    },
+    {
+      "check": "turn 4: at most 2 questions",
+      "ok": true,
+      "detail": "2 question marks"
+    },
+    {
+      "check": "turn 4: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 4: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: under 180 words",
+      "ok": true,
+      "detail": "119 words"
+    },
+    {
+      "check": "turn 5: at most 2 questions",
+      "ok": true,
+      "detail": "2 question marks"
+    },
+    {
+      "check": "turn 5: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: no \"rung\" jargon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 5: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 1"
+    },
+    {
+      "check": "ends with a testable experiment (criteria agreed in advance)",
+      "ok": true,
+      "detail": "Mia interviews five first-year students during or immediately after their first finals week, asking about the last stressful or unhappy episode, what they did, and time, money, or missed activities; r"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "The mentor consistently distinguishes Mia’s broad claims and hypotheses from evidence and asks her to test them without dismissing the idea.",
+      "evidence": "It accurately treats beliefs and interview statements as unverified, while specifying that observed past behavior and consequences would provide stronger evidence.",
+      "focus": "The sequence narrows appropriately from all students to first-years in first finals week and then to a study-partner problem, though some replies repeat similar framing and recruitment questions.",
+      "handoff": "No human handoff is needed because the issue is early customer discovery rather than a specialized human-only topic.",
+      "respect": "The mentor is direct and constructive, challenging assumptions without judging Mia or the idea.",
+      "next_step": "It gives a concrete five-person, no-pitch interview test with questions, recording instructions, a deadline, and support/refutation criteria."
+    },
+    "fix": "Reduce repetition and make the final test’s success criterion more carefully calibrated, since five interviews and a 4-of-5 pattern can indicate a promising signal but cannot by itself validate the market or solution."
+  }
+}

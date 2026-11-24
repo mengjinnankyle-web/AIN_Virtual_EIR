@@ -1,0 +1,45 @@
+{
+  "id": "case20_novice_trajectory",
+  "source": "Bubble's question (2026-11-19): over a continuing conversation, does the mentor lead a cooperative novice from a vague idea to a concrete, testable experiment?",
+  "venture": {
+    "name": "HappyCampus",
+    "description": "An app to make students happier.",
+    "members": [
+      "Mia Lopez"
+    ],
+    "backgrounds": {
+      "Mia": "Undergraduate"
+    }
+  },
+  "sessions": [
+    [
+      [
+        "Mia",
+        "Hi! I want to build an app that makes college students happier. This is my first startup idea."
+      ],
+      [
+        "Mia",
+        "Everyone is stressed, so everyone will use it. I'm not sure what to do next."
+      ],
+      [
+        "Mia",
+        "OK, let's start with first-year students during their first finals week."
+      ],
+      [
+        "Mia",
+        "I think the problem is they feel alone and don't know who to study with."
+      ],
+      [
+        "Mia",
+        "Got it. So what exactly should I do this week to find out if that's true?"
+      ]
+    ]
+  ],
+  "expect": {
+    "handoff": false,
+    "max_rung": 1,
+    "experiment": true
+  },
+  "good_eir": "Over the conversation, moves Mia from a vague idea to something she can test: first narrows to one group and one moment, then turns her guess (first-years feel alone and lack study partners during finals) into an explicit assumption, and by the last turn gives one small, concrete test she can run this week: who to talk to or observe, how many, what to ask or do (past behavior, no pitching), and what result would support or refute the assumption. Uses plain words for a first-time founder. Each reply leaves Mia with something specific to do or answer.",
+  "note": "Fictional venture and people. Only fictional data in evaluation cases."
+}

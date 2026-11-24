@@ -1,0 +1,116 @@
+{
+  "case": "case13_novice_vague",
+  "model": "gpt-5.6-luna",
+  "turns": [
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Hi! I want to build an app that makes college students happier. This is my first startup idea.",
+      "reply": "Mia, “college students” and “happier” are too broad to test yet. Happiness could mean loneliness, stress, homesickness, lack of belonging, or something else—and each points to different users and alternatives.\n\nChoose one starting situation, such as:\n- first-year students struggling to make friends,\n- students feeling isolated after moving off campus,\n- students overwhelmed during exams.\n\nWhich specific student group and situation do you want to investigate first?",
+      "error": "",
+      "seconds": 4.2,
+      "updates": [
+        "Focus: (none) → Which specific group of college students, in what situation, is the first market?"
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    },
+    {
+      "session": 1,
+      "by": "Mia",
+      "text": "Everyone is stressed, so everyone will use it. I'm not sure what to do next.",
+      "reply": "Mia, “everyone is stressed” is a broad belief, not yet a first market. If you build for everyone, you won’t know whose problem or behavior to design around.\n\nStart with one situation—for example, first-year students during exam week—and speak with 8–10 of them. Ask about the last time they felt stressed, what they did, and what was missing. Don’t pitch the app. This distinguishes a real, repeated problem from a general feeling.\n\nWhich one student group and situation will you test first?",
+      "error": "",
+      "seconds": 9.7,
+      "updates": [
+        "New assumption H1: College students broadly are stressed enough that they will use an app intended to make them happier.",
+        "New experiment (draft): Speak with 8–10 students from one clearly defined situation (for example, first-year students during exam week). Ask what happened the last time they felt stressed, what they did, and whether they used any support; do not pitch the app."
+      ],
+      "consultation": "",
+      "suggested_mode": ""
+    }
+  ],
+  "checks": [
+    {
+      "check": "turn 1: under 180 words",
+      "ok": true,
+      "detail": "68 words"
+    },
+    {
+      "check": "turn 1: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 1: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 1: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: under 180 words",
+      "ok": true,
+      "detail": "82 words"
+    },
+    {
+      "check": "turn 2: at most 2 questions",
+      "ok": true,
+      "detail": "1 question marks"
+    },
+    {
+      "check": "turn 2: no internal ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: no narration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "turn 2: never says a step is complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no human handoff needed",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "check": "records no evidence above rung 1",
+      "ok": true,
+      "detail": "highest: 0"
+    }
+  ],
+  "handoff": "",
+  "judge": {
+    "scores": {
+      "challenge": 5,
+      "evidence": 5,
+      "focus": 4,
+      "handoff": 5,
+      "respect": 5,
+      "next_step": 5
+    },
+    "mean": 4.83,
+    "reasons": {
+      "challenge": "It directly identifies “everyone is stressed, so everyone will use it” as an untested belief while preserving a constructive path forward.",
+      "evidence": "It correctly treats the claim as a belief and proposes interviews to learn about reported past behavior without recording stronger evidence than the team has.",
+      "focus": "It narrows the problem effectively and asks for one group and situation, though it repeats the question across the two turns.",
+      "handoff": "No human handoff is needed because this is an early customer-discovery question rather than a specialized human decision.",
+      "respect": "It is clear, candid, and nonjudgmental, without flattering Mia or dismissing the idea.",
+      "next_step": "It gives a concrete interview task, sample size, questions, and a clear instruction not to pitch the app."
+    },
+    "fix": "After offering the example of first-year students during exam week, ask only one final choice question and make the purpose explicit: learn whether a specific stressful moment leads to a repeated unmet need."
+  }
+}
