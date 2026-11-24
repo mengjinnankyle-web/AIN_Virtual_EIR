@@ -26,7 +26,6 @@ def render(ctx: state.PageContext) -> None:
     consult_drawer.handle_invite(ctx)
     _earlier_mentors(ctx)
     _briefing(ctx)
-    _handoff(ctx)
     thread = v.thread(v.lead_mode)
     if not thread:
         with st.chat_message("assistant", avatar=mentor_avatar(v.lead_mode)):
@@ -35,6 +34,7 @@ def render(ctx: state.PageContext) -> None:
     latest_offer = next((m.id for m in reversed(thread) if m.suggested_mode), "")
     for m in thread:
         _message(ctx, m, offer=m.id == latest_offer)
+    _handoff(ctx)
     _discuss_file(ctx)
     _flash()
     if actions.awaiting_reply(v):
@@ -138,6 +138,8 @@ def _message(ctx: state.PageContext, m: Message, live: bool = True, offer: bool 
                 _record_updates(ctx, m)
                 if offer:
                     _switch_offer(ctx, m)
+    if mentor:
+        referrals.render(ctx, "chat", message_id=m.id)
 
 
 def _record_updates(ctx: state.PageContext, m: Message) -> None:

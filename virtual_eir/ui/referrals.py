@@ -12,7 +12,7 @@ from pathlib import Path
 import streamlit as st
 
 from eir import actions
-from eir.models import Referral, ReferralSource, ReferralStatus
+from eir.models import EIR, MessageKind, Referral, ReferralSource, ReferralStatus
 from ui import state
 
 STATUSES = list(ReferralStatus)
@@ -24,14 +24,23 @@ def _css() -> str:
     return (Path(__file__).parent / "referrals.css").read_text(encoding="utf-8")
 
 
-def render(ctx: state.PageContext, where: str) -> None:
-    """The open handoff cards (and, in the chat, the resolved ones folded). `where` keeps widget keys unique."""
+def render(ctx: state.PageContext, where: str, *, message_id: str | None = None) -> None:
+    """Chat cards follow their originating reply; unlinked legacy cards stay accessible at the end."""
     v = ctx.venture
-    open_ = v.open_referrals()
-    resolved = [r for r in v.referrals if not r.open]
+    cards = v.referrals
+    if where == "chat":
+        if message_id is not None:
+            cards = [r for r in cards if r.source_message_id == message_id]
+        else:
+            rendered_ids = {m.id for m in v.conversation if m.author == EIR and m.kind == MessageKind.CHAT}
+            cards = [r for r in cards if r.source_message_id not in rendered_ids]
+    open_ = [r for r in cards if r.open]
+    resolved = [r for r in cards if not r.open]
     if not open_ and not (resolved and where == "chat"):
         return
     st.markdown(f"<style>{_css()}</style>", unsafe_allow_html=True)
+    if where == "chat" and message_id is None:
+        st.caption("Earlier handoffs · original chat message unavailable")
     for r in open_:
         _card(ctx, r, where)
     if resolved and where == "chat":

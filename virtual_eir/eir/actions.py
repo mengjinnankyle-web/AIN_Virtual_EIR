@@ -77,12 +77,14 @@ def share_brief(v: Venture, topic: str, text: str, by: str) -> None:
     v.handoff = None
 
 
-def add_referral(v: Venture, topic: str, key_points: list[str] | None = None, question: str = "") -> Referral:
+def add_referral(v: Venture, topic: str, key_points: list[str] | None = None, question: str = "",
+                 *, source_message_id: str = "") -> Referral:
     """The Virtual EIR hands a decision to a human EIR: a handoff card the team can track. One card per open issue."""
     same = next((r for r in v.open_referrals() if r.topic.strip().lower() == topic.strip().lower()), None)
     if same is not None:
         return same
-    r = Referral(f"R-{uuid4().hex[:6]}", topic.strip(), list(key_points or []), question.strip(), created=today())
+    r = Referral(f"R-{uuid4().hex[:6]}", topic.strip(), list(key_points or []), question.strip(), created=today(),
+                 source_message_id=source_message_id)
     v.referrals.append(r)
     _sync_handoff(v)
     return r
@@ -243,7 +245,7 @@ def _lead_reply(v: Venture, coach: Coach, event: LeadEvent | None = None, files:
                     practice_suggestion=box.suggested_practice)
     v.conversation.append(reply)
     if box.handoff:
-        add_referral(v, box.handoff, box.handoff_points, box.handoff_question)
+        add_referral(v, box.handoff, box.handoff_points, box.handoff_question, source_message_id=reply.id)
     return reply
 
 

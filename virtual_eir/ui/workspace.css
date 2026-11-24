@@ -56,9 +56,9 @@ body:has(.st-key-projects_page) :is(p,h1,h2,h3,h4,h5,h6,input,textarea,button,se
   background: #001E5F; isolation: isolate;
 }
 .workspace-brand img { width: 150px; }
-/* An already open session may still have the old PNG markup when CSS updates.
-   Keep that version integrated too, using the local navy backdrop above. */
-.workspace-brand img[src^="data:image/png"] { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+/* Turn the original navy-on-white artwork into white-on-navy without a
+   separately rasterized SVG. Screen blending removes the inverted black ground. */
+.workspace-brand img[src^="data:image/png"] { filter: grayscale(1) invert(1) contrast(1.2); mix-blend-mode: screen; }
 /* The fixed brand stays visible while Streamlit dims stale page content.
    This also outranks the route-transition visibility rule. */
 .stApp .st-key-workspace_banner [data-stale] {

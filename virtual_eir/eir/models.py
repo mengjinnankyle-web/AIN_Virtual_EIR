@@ -383,6 +383,7 @@ class Referral:
     source: ReferralSource | None = None
     updated: str = ""
     updated_by: str = ""  # member id
+    source_message_id: str = ""  # mentor reply that created this card; empty for older records
 
     @property
     def open(self) -> bool:

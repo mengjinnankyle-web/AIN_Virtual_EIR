@@ -8,19 +8,10 @@ from ui import state
 
 @lru_cache
 def _logo() -> str:
-    source = base64.b64encode((Path(__file__).parent / "assets/login/rochester-logo.png").read_bytes()).decode("ascii")
-    # Preserve the supplied artwork and brightness, converting the background
-    # into alpha inside the image so it never depends on the banner's blend.
-    svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="550" height="136" viewBox="0 0 550 136">'
-        '<defs><filter id="white-logo" x="0" y="0" width="100%" height="100%" '
-        'color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'
-        '0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.2126 -.7152 -.0722 0 1"/>'
-        '</filter></defs>'
-        f'<image width="550" height="136" href="data:image/png;base64,{source}" filter="url(#white-logo)"/>'
-        '</svg>'
-    )
-    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("ascii")).decode("ascii")
+    # Render the source bitmap directly at the browser's device resolution,
+    # avoiding an intermediate filtered SVG rasterization.
+    source = (Path(__file__).parent / "assets/login/rochester-logo.png").read_bytes()
+    return "data:image/png;base64," + base64.b64encode(source).decode("ascii")
 
 
 def render(account) -> None:

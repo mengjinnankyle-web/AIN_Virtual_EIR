@@ -753,3 +753,44 @@ def test_member_has_no_delete_action_and_deleted_workspace_returns_to_lobby():
     assert any("no longer available" in i.value for i in at.info)
     at = sign_in("bob")
     assert not any(b.key == "delete_project_V-CAMPUS" for b in at.button)
+
+
+def test_handoff_card_stays_between_its_reply_and_later_messages():
+    from eir import actions
+    from eir.models import Message, ReferralStatus
+    from eir.seed import script_for
+
+    at = open_campus()
+    line = next(l.text for l in script_for("V-CAMPUS") if l.text.startswith("Can we talk"))
+    send(at, line)
+    v = venture(at)
+    card = v.open_referrals()[-1]
+    reply = v.conversation[-1]
+    assert card.source_message_id == reply.id
+    later = Message("m1", "A later message after the handoff", mentor=v.lead_mode)
+    v.conversation.append(later)
+    at.run()
+    ok(at)
+    text = "\n".join(m.value for m in at.markdown)
+    assert text.index(reply.text) < text.index("Human EIR handoff") < text.index(later.text)
+    assert sum(b.key == f"ref_chat_{card.id}_save" for b in at.button) == 1
+    at.radio(key=f"ref_chat_{card.id}_status").set_value(ReferralStatus.CONTACTED).run()
+    assert at.radio(key=f"ref_chat_{card.id}_status").value == ReferralStatus.CONTACTED
+    actions.update_referral(v, card.id, v.members[0].id, ReferralStatus.RESOLVED, "Agreed with the EIR")
+    at.run()
+    assert any("Resolved human EIR handoffs" in e.label for e in at.expander)
+    assert not any(b.key == f"ref_chat_{card.id}_save" for b in at.button)
+
+
+def test_legacy_handoff_without_message_link_remains_accessible_after_chat():
+    from eir import actions
+    from eir.models import Message
+    at = open_campus()
+    v = venture(at)
+    v.conversation.append(Message("m1", "An earlier chat message", mentor=v.lead_mode))
+    actions.add_referral(v, "Legacy handoff without a source message")
+    at.run()
+    ok(at)
+    text = "\n".join(m.value for m in at.markdown)
+    assert text.index(v.conversation[-1].text) < text.index("Legacy handoff without a source message")
+    assert any("Earlier handoffs" in c.value for c in at.caption)

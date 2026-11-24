@@ -93,6 +93,11 @@ def test_the_demo_handoff_line_fills_a_card():
     actions.mentor_message(v, ScriptedCoach(), member(v), line.text)
     r = v.open_referrals()[-1]
     assert r.topic == "Pricing + liability for stored items" and len(r.key_points) == 3 and r.question
+    assert r.source_message_id == v.conversation[-1].id
+    again = serde.from_dict(Venture, serde.to_dict(v))
+    assert again.referrals[0].source_message_id == r.source_message_id
+    actions.add_referral(v, r.topic, source_message_id="a-later-reply")
+    assert r.source_message_id == v.conversation[-1].id  # repeat requests never move the original card
 
 
 def test_a_consultant_is_never_opened_on_a_human_eir_decision():
